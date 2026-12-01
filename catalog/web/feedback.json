@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "id": "submit-after-required",
+      "kind": "rules",
+      "part": "Demo Sai",
+      "reasons": [
+        "Sai ý tôi"
+      ],
+      "note": "Tôi muốn button disable không phải ẩn cả đi như vậy",
+      "at": "2026-11-30T14:27:09.186Z",
+      "resolved": "2026-11-30: Theo 1A: nút gửi luôn hiện nhưng khoá (aria-disabled), rê chuột/focus hiện bong bóng \"Còn thiếu: …\", bấm thì nhảy tới ô thiếu đầu tiên. Bản Sai giờ là nút disabled câm."
+    },
+    {
+      "id": "required-mark-warm",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "K cần thiết phải ép là màu cam",
+      "at": "2026-11-30T14:32:55.903Z",
+      "resolved": "2026-11-30: chỉ cấm đỏ cho dấu *; trung tính hay cam đều được. Demo Đúng dùng màu chữ phụ."
+    },
+    {
+      "id": "not-color-alone",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "Tôi k đồng ý với quan điểm này lắm vì dùng màu đỏ xanh vàng thế cũng có ưu điểm là gọn gàng dù hơi khó hiểu để label thì rủi ro chữ quá dài và không cùng độ dài. Có thể cân nhắc thêm phương án icon + giải thích cho dễ hiểu",
+      "at": "2026-11-30T14:42:53.400Z",
+      "resolved": "2026-11-30: viết lại: màu kèm icon khác hình (✓ ◷ !), cùng cỡ chấm màu, giải thích khi rê chuột/Tab; không bắt buộc nhãn chữ."
+    },
+    {
+      "id": "disabled-explains-why",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "Dòng gợi ý thêm vào chiếm chỗ và gây khó hiểu không biết là dành cho button nào",
+      "at": "2026-11-30T14:44:51.121Z",
+      "resolved": "2026-11-30: Theo 1A: bỏ dòng gợi ý cạnh nút; lời giải thích nằm trong bong bóng gắn với chính nút (hover/focus, chạm để mở, Esc tắt)."
+    },
+    {
+      "id": "touch-target-size",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "cả nút nhìn hơi to quá nhìn hơi thô",
+      "at": "2026-11-30T14:46:25.190Z",
+      "resolved": "2026-11-30: nút giữ cỡ nhìn thấy nhỏ gọn, chỉ nới vùng bấm vô hình (::before 44×44); demo vẽ vùng bấm bằng viền chấm."
+    },
+    {
+      "id": "no-dead-ends",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "Việc tạo hai dòng button nhìn khá khó chịu",
+      "at": "2026-11-30T14:48:00.246Z",
+      "resolved": "2026-11-30: bản Đúng còn một hàng: một nút chính + link chữ cùng hàng."
+    },
+    {
+      "id": "page-title-matches-nav",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "Không đồng ý với Lịch đăng bee studio nó đang bị ngược tôi mong muốn. Cần thiết bỏ đi cũng được",
+      "at": "2026-11-30T14:49:04.125Z",
+      "resolved": "2026-11-30: người dùng chọn bỏ quy tắc (phương án B), đã loại khỏi skill."
+    },
+    {
+      "id": "keep-input-on-error",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "Nhìn cái button bị nhảy khá khó chịu",
+      "at": "2026-11-30T14:51:55.162Z",
+      "resolved": "2026-11-30: giữ sẵn chỗ cho dòng lỗi dưới ô nên nút không nhảy; thêm ý \"bố cục không nhảy\" vào quy tắc."
+    },
+    {
+      "id": "readable-line-length",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "Không ổn lắm nhìn để quá nhiều khoảng trống cần đề xuất khác",
+      "at": "2026-11-30T14:56:06.911Z",
+      "resolved": "2026-11-30: Theo 2A: cột chữ 50–75 ký tự cộng cột phụ có ích (mục lục, việc cần làm) để lấp màn rộng; màn hẹp thì cột phụ xuống dưới."
+    }
+  ]
+}

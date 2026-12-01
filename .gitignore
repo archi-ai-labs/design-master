@@ -1,0 +1,7 @@
+node_modules
+dist
+evals/runs
+.backup
+.DS_Store
+.claude/settings.local.json
+.dm-owner

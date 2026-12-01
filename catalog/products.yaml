@@ -1,0 +1,28 @@
+# Sản phẩm thiết kế. Mỗi sản phẩm = một skill riêng, một thư viện, một hàng duyệt riêng.
+# Gallery: trang chủ hiện mỗi sản phẩm một thẻ; vào sản phẩm thì có Thư viện, Góp ý, Skill, Tham khảo của riêng nó.
+#   dir    — thư mục dữ liệu trong catalog/ (rules, effects, demo, taxonomy.yaml, feedback.json của sản phẩm đó)
+#   skill  — tên skill sinh ra ở skill/<skill>/
+#   status — live: đã có thư viện · planned: chưa có mục nào (thẻ chỉ ghi cách bắt đầu)
+# Quy tắc dùng chung cho mọi sản phẩm (một ngôn ngữ, màu mang nghĩa, tương phản…) sẽ tách ra khi có sản phẩm thứ hai.
+products:
+  web:
+    vi: "Web UI"
+    icon: "🖥"
+    skill: dm-web
+    dir: web
+    status: live
+    desc: "Giao diện web và app: quy tắc UI và chuyển động"
+  video:
+    vi: "Video"
+    icon: "🎬"
+    skill: dm-video
+    dir: video
+    status: planned
+    desc: "Nhịp dựng, chữ trên hình, chuyển cảnh, phụ đề"
+  game:
+    vi: "Game"
+    icon: "🎮"
+    skill: dm-game
+    dir: game
+    status: planned
+    desc: "HUD, phản hồi khi chơi, menu, hướng dẫn chơi"

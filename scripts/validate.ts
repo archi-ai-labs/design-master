@@ -1,0 +1,227 @@
+/**
+ * Kiểm cả thư viện (quy tắc UI + hiệu ứng): frontmatter, giá trị taxonomy, đủ mục thân, demo, related hai chiều,
+ * autoplay, góp ý, kịch bản eval. Lỗi in dạng `rules/<id>.md: …` / `effects/<id>.md: …`; cảnh báo (⚠) không làm hỏng exit code.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parse } from "yaml";
+import {
+  AUTOPLAY_VERBS, DIR, ROOT, demoPath, hasDemo, interactionsFor, loadEffects, loadFeedback, loadRules, loadTaxonomy, openFeedback, ruleDemoPath,
+  type Effect, type ItemType, type Rule,
+} from "./lib.ts";
+import { leadSentence, sections, verdicts } from "../gallery/ruleSections.ts";
+
+const tax = loadTaxonomy();
+const keys = (k: string) => Object.keys(tax[k] ?? {});
+const errors: string[] = [];
+const warnings: string[] = [];
+const err = (f: string, m: string) => errors.push(`${f}: ${m}`);
+const warn = (f: string, m: string) => warnings.push(`${f}: ${m}`);
+
+const effects = loadEffects();
+const rules = loadRules();
+const effectIds = new Set(effects.map((e) => e.id));
+const ruleIds = new Set(rules.map((r) => r.id));
+const pathOf = (type: ItemType, x: { file: string }) => `${DIR[type]}/${x.file}`;
+
+// ---------- Trường chung của mọi mục ----------
+function checkShared(type: ItemType, x: Effect | Rule) {
+  const f = pathOf(type, x);
+  if (`${x.id}.md` !== x.file) err(f, `id "${x.id}" không khớp tên file`);
+  if (!x.name_vi) err(f, "thiếu name_vi");
+  if (!keys("status").includes(x.status)) err(f, `status="${x.status}" không có trong taxonomy.status`);
+  const allowed = interactionsFor(tax, type);
+  if (!x.interaction) err(f, "thiếu interaction");
+  else if (!allowed.includes(x.interaction)) err(f, `interaction "${x.interaction}" không hợp lệ cho ${DIR[type]} (taxonomy.interactions: ${allowed.join(" | ")})`);
+  // related trỏ được cả hai chiều: quy tắc ↔ hiệu ứng
+  (x.related ?? []).forEach((r) => { if (!ruleIds.has(r) && !effectIds.has(r)) err(f, `related "${r}" không phải quy tắc hay hiệu ứng nào`); });
+  if (x.sources !== undefined && !Array.isArray(x.sources)) err(f, "sources phải là mảng");
+  else (x.sources ?? []).forEach((s) => { if (!/^https:\/\//.test(s.url ?? "")) err(f, `source url không hợp lệ: ${s.url}`); });
+  const ap = x.autoplay;
+  if (ap !== undefined) {
+    if (!Array.isArray(ap)) err(f, "autoplay phải là mảng các bước");
+    else ap.forEach((st, n) => {
+      if (!Array.isArray(st) || !(st[0] in AUTOPLAY_VERBS)) return err(f, `autoplay[${n}] không hợp lệ: ${JSON.stringify(st)}`);
+      if (st.length < AUTOPLAY_VERBS[st[0]]) err(f, `autoplay[${n}] thiếu tham số: ${JSON.stringify(st)}`);
+    });
+    if (x.interaction === "static") err(f, "interaction static không cần autoplay");
+  }
+}
+
+function checkDemoImports(f: string, src: string, allowed: string[]) {
+  const bad = [...src.matchAll(/from\s+["']([^"']+)["']/g)].map((m) => m[1]).filter((m) => !allowed.includes(m));
+  if (bad.length) err(f, `demo import ngoài phạm vi: ${bad.join(", ")}`);
+}
+
+function checkSections(f: string, body: string, required: string[]) {
+  let pos = -1;
+  for (const sec of required) { const i = body.indexOf(sec); if (i < 0) err(f, `thiếu mục "${sec}"`); else if (i < pos) err(f, `mục "${sec}" sai thứ tự`); else pos = i; }
+}
+
+// ---------- Hiệu ứng ----------
+const EFFECT_SECTIONS = ["## Là gì", "## So với bản thuần", "## Khi dùng / khi tránh", "## Thông số", "## Lỗi thường gặp", "## Ghi chú nền tảng"];
+const COMPARE_PARTS = ["**Bản thuần:**", "**Có hiệu ứng:**", "**Tại sao khác:**", "**Khi bản thuần tốt hơn:**"];
+
+for (const e of effects) {
+  const f = pathOf("effect", e);
+  checkShared("effect", e);
+  if (ruleIds.has(e.id)) err(f, `id "${e.id}" trùng với một quy tắc`);
+  for (const k of ["name", "reduced_motion"] as const) if (!e[k]) err(f, `thiếu ${k}`);
+  const one = (field: keyof Effect, taxKey: string) => { if (!keys(taxKey).includes(e[field] as string)) err(f, `${String(field)}="${e[field]}" không có trong taxonomy.${taxKey}`); };
+  const many = (field: keyof Effect, taxKey: string) => {
+    const v = e[field] as string[];
+    if (!Array.isArray(v) || v.length === 0) return err(f, `${String(field)} phải là mảng ≥1`);
+    v.forEach((x) => { if (!keys(taxKey).includes(x)) err(f, `${String(field)} chứa "${x}" không có trong taxonomy.${taxKey}`); });
+  };
+  one("category", "categories"); one("intensity", "intensity"); one("cost", "cost"); one("a11y_risk", "a11y_risk");
+  many("purpose", "purposes"); many("components", "components"); many("platforms", "platforms");
+  for (const s of keys("systems")) {
+    const v = e.systems?.[s];
+    if (!v) err(f, `thiếu systems.${s}`);
+    else { if (!keys("fit").includes(v.fit)) err(f, `systems.${s}.fit "${v.fit}" không hợp lệ`); if (!v.note || v.note.length < 15) err(f, `systems.${s}.note quá ngắn`); }
+  }
+  if (!e.params?.duration || !e.params?.easing) err(f, "params cần duration và easing");
+  if (!Array.isArray(e.sources) || e.sources.length === 0) err(f, "cần ≥1 source");
+  checkSections(f, e.body, EFFECT_SECTIONS);
+  COMPARE_PARTS.forEach((p) => { if (!e.body.includes(p)) err(f, `"So với bản thuần" thiếu ${p}`); });
+  if (!hasDemo(e.id)) err(f, `thiếu catalog/web/demos/${e.id}.tsx`);
+  else {
+    const src = readFileSync(demoPath(e.id), "utf8");
+    if (!/export function Plain\b/.test(src)) err(f, "demo thiếu export function Plain");
+    if (!/export function Animated\b/.test(src)) err(f, "demo thiếu export function Animated");
+    checkDemoImports(f, src, ["react", "motion/react", "../tokens", "./_kit"]);
+  }
+}
+
+// ---------- Quy tắc UI ----------
+const RULE_SECTIONS = ["## Quy tắc", "## Vì sao", "## Sai và đúng", "## Ngoại lệ", "## Cách kiểm"];
+const RULE_COMPARE = ["**Sai:**", "**Đúng:**", "**Tại sao khác:**"];
+
+for (const r of rules) {
+  const f = pathOf("rule", r);
+  checkShared("rule", r);
+  if (effectIds.has(r.id)) err(f, `id "${r.id}" trùng với một hiệu ứng`);
+  if (!r.rule) err(f, "thiếu rule");
+  if (r.rule && r.rule.length > 260) err(f, "rule quá dài (>260 ký tự): đây là câu một dòng cho RULES.md của skill");
+  const one = (v: string, taxKey: string, name: string) => { if (!keys(taxKey).includes(v)) err(f, `${name}="${v}" không có trong taxonomy.${taxKey}`); };
+  one(r.group, "rule_groups", "group"); one(r.kind, "rule_kinds", "kind"); one(r.strength, "strength", "strength"); one(r.origin, "origin", "origin");
+  if (!Array.isArray(r.components)) err(f, "components phải là mảng");
+  else r.components.forEach((x) => { if (!keys("components").includes(x)) err(f, `components chứa "${x}" không có trong taxonomy.components`); });
+  checkSections(f, r.body, RULE_SECTIONS);
+  RULE_COMPARE.forEach((p) => { if (!r.body.includes(p)) err(f, `"Sai và đúng" thiếu ${p}`); });
+  // Định dạng mà trang quy tắc (gallery/ruleSections.ts) cần để đặt Sai/Đúng dưới demo
+  const sec = sections(r.body);
+  const v = verdicts(sec["Sai và đúng"] ?? "");
+  if (!v) err(f, `"Sai và đúng" phải có đúng 3 dòng bắt đầu bằng **Sai:**, **Đúng:**, **Tại sao khác:** theo thứ tự`);
+  else (["wrong", "right", "diff"] as const).forEach((k) => { if (v[k].length < 20) err(f, `"Sai và đúng": phần ${k} quá ngắn`); });
+  const [lead] = leadSentence(sec["Vì sao"] ?? "");
+  if (lead.length > 220) err(f, `câu đầu của "Vì sao" dài ${lead.length} ký tự (>220): câu đầu phải là lý do chính, đứng một mình`);
+  if (r.origin === "proposed" && !(r.sources ?? []).length) err(f, "quy tắc đề xuất (origin: proposed) cần ≥1 nguồn");
+  // Người dùng duyệt bằng mắt: quy tắc giao diện phải có demo Sai/Đúng. Chỉ quy tắc cách làm việc (kind: process) được bỏ demo.
+  if (r.demo === false && r.kind !== "process" && r.status !== "rejected") err(f, "demo: false chỉ dành cho quy tắc quy trình (kind: process); quy tắc giao diện cần khung Sai/Đúng để duyệt");
+  if (r.demo !== false) {
+    if (!existsSync(ruleDemoPath(r.id))) err(f, `thiếu catalog/web/rule-demos/${r.id}.tsx`);
+    else {
+      const src = readFileSync(ruleDemoPath(r.id), "utf8");
+      if (!/export function Wrong\b/.test(src)) err(f, "demo thiếu export function Wrong");
+      if (!/export function Right\b/.test(src)) err(f, "demo thiếu export function Right");
+      checkDemoImports(f, src, ["react", "motion/react", "../tokens", "../demos/_kit"]);
+    }
+  }
+}
+
+// ---------- Kịch bản autoplay của hiệu ứng (gallery/autoplay.ts, chỉ đọc) ----------
+// File này có thể đang được sửa: không tìm thấy thì chỉ cảnh báo.
+{
+  const AP = "gallery/autoplay.ts";
+  const path = join(ROOT, AP);
+  const src = existsSync(path) ? readFileSync(path, "utf8") : "";
+  const block = (name: string) => src.match(new RegExp(`export const ${name}\\b[^=]*=\\s*\\{([\\s\\S]*?)\\n\\};`))?.[1];
+  const scripts = block("SCRIPTS");
+  if (scripts === undefined) warn(AP, "không tìm thấy `export const SCRIPTS = { … };` để kiểm key");
+  else for (const [, id] of scripts.matchAll(/^\s*"([^"]+)"\s*:/gm)) {
+    if (!effectIds.has(id)) warn(AP, `SCRIPTS["${id}"] không phải id hiệu ứng nào${ruleIds.has(id) ? " (là quy tắc: khai autoplay trong frontmatter)" : ""}`);
+  }
+  const cycle = src.match(/export const AUTO_CYCLE\b[^=]*=\s*\{([^}]*)\}/)?.[1];
+  if (cycle !== undefined) for (const [, id] of cycle.matchAll(/"([^"]+)"\s*:/g)) if (!effectIds.has(id)) warn(AP, `AUTO_CYCLE["${id}"] không phải id hiệu ứng nào`);
+}
+
+// ---------- Kịch bản eval: id tồn tại; id mong đợi không bị "avoid" cho đúng hệ thống đó ----------
+{
+  const sc = parse(readFileSync(join(ROOT, "evals/scenarios.yaml"), "utf8")) as { scenarios: { id: string; brief_system: string; expect_any?: string[]; expect_all?: string[]; forbid?: string[] }[] };
+  const byId = new Map(effects.map((e) => [e.id, e]));
+  for (const s of sc.scenarios) {
+    for (const x of [...(s.expect_any ?? []), ...(s.expect_all ?? []), ...(s.forbid ?? [])]) if (!byId.has(x)) err(`evals/${s.id}`, `id "${x}" không có trong thư viện`);
+    for (const x of [...(s.expect_any ?? []), ...(s.expect_all ?? [])]) { const f = byId.get(x)?.systems[s.brief_system]?.fit; if (f === "avoid") err(`evals/${s.id}`, `mong đợi "${x}" nhưng thư viện ghi avoid cho ${s.brief_system}`); }
+    for (const x of s.forbid ?? []) { const f = byId.get(x)?.systems[s.brief_system]?.fit; if (f === "recommended") err(`evals/${s.id}`, `cấm "${x}" nhưng thư viện ghi recommended cho ${s.brief_system}`); }
+  }
+}
+
+// ---------- Góp ý: trỏ tới mục có thật; mục đang "changes" phải còn ít nhất một góp ý mở ----------
+{
+  const fb = loadFeedback();
+  for (const f of fb) {
+    const ok = f.kind === "rules" ? ruleIds.has(f.id) : f.kind === "effects" ? effectIds.has(f.id) : false;
+    if (!ok) err("feedback.json", `góp ý ${f.at} trỏ tới ${f.kind}/${f.id} không tồn tại`);
+  }
+  const all: [ItemType, Effect | Rule][] = [...effects.map((e) => ["effect", e] as [ItemType, Effect]), ...rules.map((r) => ["rule", r] as [ItemType, Rule])];
+  for (const [type, x] of all) if (x.status === "changes" && !openFeedback(fb, x.id).length) err(pathOf(type, x), "status: changes nhưng không còn góp ý mở nào trong feedback.json: đưa về draft");
+}
+
+// ---------- Góp ý từ các dự án (reports.jsonl do scripts/report.mjs ghi, trạng thái ở reports-state.json) ----------
+{
+  const RF = "catalog/web/reports.jsonl", SF = "catalog/web/reports-state.json";
+  const ids = new Set<string>();
+  const lines = existsSync(join(ROOT, RF)) ? readFileSync(join(ROOT, RF), "utf8").split("\n") : [];
+  lines.forEach((line, i) => {
+    if (!line.trim()) return;
+    let r: Record<string, unknown>;
+    try { r = JSON.parse(line); } catch { return err(`${RF}:${i + 1}`, "dòng không phải JSON"); }
+    if (typeof r.id !== "string" || !/^r-[a-z0-9]+-[a-z0-9]+$/.test(r.id)) return err(`${RF}:${i + 1}`, "thiếu id hợp lệ");
+    if (ids.has(r.id)) err(`${RF}:${i + 1}`, `id ${r.id} trùng`);
+    ids.add(r.id);
+    if (!["new", "change", "conflict", "unclear"].includes(String(r.kind))) err(`${RF}:${i + 1}`, `kind "${r.kind}" không hợp lệ`);
+    if (r.target != null && !ruleIds.has(String(r.target)) && !effectIds.has(String(r.target))) warn(`${RF}:${i + 1}`, `target "${r.target}" không phải quy tắc hay hiệu ứng (đã đổi tên?)`);
+  });
+  const state = existsSync(join(ROOT, SF)) ? JSON.parse(readFileSync(join(ROOT, SF), "utf8")) as Record<string, { status?: string; resolved?: string }> : {};
+  for (const [id, st] of Object.entries(state)) {
+    if (!ids.has(id)) err(SF, `${id} không có trong reports.jsonl`);
+    if (st.status !== undefined && !["accepted", "dismissed"].includes(st.status)) err(SF, `${id}: status "${st.status}" không hợp lệ`);
+  }
+}
+
+// ---------- Chương chung: mỗi rule_group và category thuộc đúng một chương; chapter_of trỏ tới mục và chương có thật ----------
+{
+  const chapters = (tax.chapters ?? {}) as Record<string, { rule_groups?: string[]; categories?: string[] }>;
+  if (!Object.keys(chapters).length) err("taxonomy.yaml", "thiếu chapters");
+  for (const [field, list] of [["rule_groups", keys("rule_groups")], ["categories", keys("categories")]] as const) {
+    for (const k of list) {
+      const n = Object.values(chapters).filter((c) => (c[field] ?? []).includes(k)).length;
+      if (n !== 1) err("taxonomy.yaml", `${field}.${k} nằm trong ${n} chương (phải đúng 1)`);
+    }
+  }
+  for (const [id, ch] of Object.entries((tax.chapter_of ?? {}) as Record<string, string>)) {
+    if (!ruleIds.has(id) && !effectIds.has(id)) err("taxonomy.yaml", `chapter_of: "${id}" không phải quy tắc hay hiệu ứng`);
+    if (!chapters[ch]) err("taxonomy.yaml", `chapter_of.${id}: chương "${ch}" không có`);
+  }
+}
+
+const byStatus = (xs: { status: string }[]) => xs.reduce<Record<string, number>>((a, x) => ((a[x.status] = (a[x.status] ?? 0) + 1), a), {});
+if (warnings.length) console.warn(warnings.map((x) => "⚠ " + x).join("\n"));
+// Sản phẩm (catalog/products.yaml): đủ trường; sản phẩm live phải có thư mục dữ liệu; tên skill không trùng
+{
+  const P = (parse(readFileSync(join(ROOT, "catalog/products.yaml"), "utf8")) as { products: Record<string, Record<string, string>> }).products ?? {};
+  const seen = new Set<string>();
+  for (const [k, p] of Object.entries(P)) {
+    const f = `products.yaml › ${k}`;
+    for (const key of ["vi", "icon", "skill", "dir", "status", "desc"]) if (!p[key]) err(f, `thiếu ${key}`);
+    if (!["live", "planned"].includes(p.status)) err(f, `status phải là live hoặc planned`);
+    if (p.status === "live" && !existsSync(join(ROOT, "catalog", p.dir))) err(f, `live nhưng không có catalog/${p.dir}`);
+    if (seen.has(p.skill)) err(f, `skill ${p.skill} trùng sản phẩm khác`);
+    seen.add(p.skill);
+  }
+}
+
+if (errors.length) { console.error(errors.map((x) => "✗ " + x).join("\n")); console.error(`\n${errors.length} lỗi / ${rules.length} quy tắc, ${effects.length} hiệu ứng`); process.exit(1); }
+console.log(`✓ ${rules.length} quy tắc hợp lệ`, byStatus(rules));
+console.log(`✓ ${effects.length} hiệu ứng hợp lệ`, byStatus(effects));

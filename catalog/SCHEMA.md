@@ -1,0 +1,131 @@
+# Schema một mục trong thư viện
+
+Thư viện có hai loại mục, cùng một bộ trường chung:
+- **Quy tắc UI** (`rule`): usage guidelines + UX patterns của design system.
+- **Hiệu ứng** (`effect`): chuyển động UI.
+
+Mỗi mục gồm **2 file cùng `id`**. Gallery chạy CHÍNH file demo, skill copy CHÍNH file đó, nên cái bạn duyệt = cái skill sinh ra.
+
+| Loại | Nội dung | Demo |
+|---|---|---|
+| Quy tắc | `catalog/web/rules/<id>.md` | `catalog/web/rule-demos/<id>.tsx`: `Wrong` / `Right` (bỏ qua khi `demo: false`) |
+| Hiệu ứng | `catalog/web/effects/<id>.md` | `catalog/web/demos/<id>.tsx`: `Plain` / `Animated` |
+
+Giá trị hợp lệ của mọi trường liệt kê ở `catalog/web/taxonomy.yaml`; `npm run validate` kiểm tất cả.
+
+## Trường chung
+
+```yaml
+id: red-means-danger            # kebab-case, trùng tên file, không trùng giữa hai catalog
+name_vi: Đỏ chỉ cho lỗi, nguy hiểm, xoá
+status: draft                   # taxonomy › status: draft | approved | rejected | changes
+review_note: ""                 # ghi chú khi duyệt (gallery ghi vào)
+related: [attention-is-warm]    # id quy tắc HOẶC hiệu ứng liên quan, cả hai chiều (tuỳ chọn)
+sources:                        # nguồn ngoài có URL https
+  - { title: "...", url: "https://..." }
+components: [button, badge]     # taxonomy › components
+interaction: static             # cách xem demo: taxonomy › interactions (mỗi giá trị ghi loại nào được dùng)
+autoplay:                       # kịch bản tự chạy demo (tuỳ chọn; không dùng với static)
+  - [click, "[role=combobox]"]
+  - [wait, 1100]
+```
+
+**`status`:** `changes` nghĩa là có góp ý mở trong `catalog/web/feedback.json` (quy trình: `catalog/FEEDBACK.md`). Điều kiện vào skill ghi ở comment của `taxonomy.yaml › status`.
+
+**`autoplay`:** mỗi bước `[verb, target, ...]`. Target là CSS selector, `text=Nhãn` (phần tử bấm được có chữ, aria-label hoặc title chứa nhãn), `drag` (phần tử kéo được của Motion) hoặc `stage` (giữa khung).
+
+| Verb | Tham số |
+|---|---|
+| `click` | target, giữ bao lâu ms (tuỳ chọn) |
+| `hover` / `leave` | target |
+| `move` | target, đường đi `[[x, y], …]` theo tỉ lệ khung target (0..1, có thể vượt ra ngoài) |
+| `focus` / `blur` | target |
+| `type` | target, chữ |
+| `drag` | target, dx, dy (px) |
+| `scroll` | target, `end` \| `start`, ms |
+| `wait` | ms |
+
+Kịch bản chạy đồng thời trên cả hai bản demo; bản thiếu target thì bỏ qua bước đó. Nên dài 3–6 giây, kết thúc gần trạng thái ban đầu (demo được dựng lại sau mỗi vòng). Hiệu ứng hiện để kịch bản ở `gallery/autoplay.ts › SCRIPTS` (key = id hiệu ứng; validate cảnh báo key lạ); `autoplay` trong frontmatter thắng kịch bản đó.
+
+**Khung demo** (`gallery/kit.css`): rộng 360px; cao 220px cho hiệu ứng, 260px cho quy tắc. Dùng class `k.*` của `catalog/web/demos/_kit.tsx`. Cần cuộn thì tự tạo container cuộn (`ref`) và truyền `container`/`root`.
+
+**Demo chung:** chỉ import `react`, `motion/react`, `../tokens` và kit (`./_kit` cho hiệu ứng, `../demos/_kit` cho quy tắc). Thời lượng/easing lấy từ `tokens.ts`, không số magic. Hai bản dùng cùng markup/nội dung, chỉ khác đúng điểm cần so sánh. Phải qua `npm run lint:motion`.
+
+## Quy tắc (`catalog/web/rules`)
+
+```yaml
+rule: "Đỏ chỉ dùng cho lỗi, cảnh báo nguy hiểm và nút xoá. Không dùng đỏ làm màu nhấn, mục đang chọn hay trạng thái chờ."  # ≤260 ký tự, một dòng trong RULES.md
+group: color                    # taxonomy › rule_groups
+kind: guideline                 # taxonomy › rule_kinds
+strength: must                  # must | should
+origin: user                    # user = người dùng đặt ra | proposed = đề xuất (cần ≥1 nguồn)
+quote: "nhìn sợ quá"            # lời gốc của người dùng (tuỳ chọn, nên có khi origin: user)
+demo: true                      # false CHỈ cho kind: process; quy tắc giao diện thiếu demo là lỗi validate
+```
+
+`components` có thể `[]` cho quy tắc quy trình.
+
+**Vào skill:** `origin: user` vào ngay cả khi còn `draft` hay `changes` (người dùng đã quyết quy tắc; phần cần duyệt là câu chữ và demo). `origin: proposed` chỉ vào khi `approved`. `rejected` không bao giờ vào.
+
+Thân Markdown: đủ 5 mục, đúng tiêu đề, đúng thứ tự.
+
+```md
+## Quy tắc
+## Vì sao
+## Sai và đúng
+**Sai:** ...
+**Đúng:** ...
+**Tại sao khác:** ...
+## Ngoại lệ
+## Cách kiểm
+```
+
+Trang duyệt tách thân bài thành từng phần (`gallery/ruleSections.ts`), nên validate kiểm:
+- **Câu đầu của "Vì sao"** là lý do chính, đứng một mình được (≤ 220 ký tự). Người duyệt có thể chỉ đọc câu này.
+- **"Sai và đúng"**: đúng 3 đoạn, bắt đầu dòng bằng `**Sai:**`, `**Đúng:**`, `**Tại sao khác:**`, theo thứ tự. Sai/Đúng mô tả đúng cái thấy trong demo tương ứng.
+- "Quy tắc", "Ngoại lệ", "Cách kiểm": gạch đầu dòng, mỗi dòng một ý. "Cách kiểm" hiện thành checklist, nên viết thành bước làm theo được.
+
+Demo: `export function Wrong()` (cùng nội dung, chỉ sai đúng điểm quy tắc nói tới) và `export function Right()` (snippet skill dùng).
+
+## Hiệu ứng (`catalog/web/effects`)
+
+```yaml
+name: Press scale               # tên tiếng Anh (thuật ngữ)
+category: feedback              # taxonomy › categories
+purpose: [feedback]             # ≥1, taxonomy › purposes
+platforms: [web-desktop, web-mobile, ios, android]
+intensity: subtle               # subtle | moderate | expressive
+cost: low                       # low | medium | high
+a11y_risk: low                  # low | medium | high
+systems:                        # BẮT BUỘC đủ 4 hệ thống
+  saas:      { fit: recommended, note: "..." }   # recommended | restrained | avoid
+  marketing: { fit: recommended, note: "..." }
+  ecommerce: { fit: recommended, note: "..." }
+  fintech:   { fit: restrained,  note: "..." }
+params:                         # thông số, tham chiếu tokens.ts khi có thể
+  duration: "dur.xs (100ms)"
+  easing: "spring.snappy"
+  other: "scale 0.97"
+reduced_motion: "Giữ đổi màu, bỏ scale"   # fallback khi prefers-reduced-motion
+```
+
+`components` ≥1; `sources` ≥1.
+
+**Vào skill:** `approved`; `changes` vẫn được liệt kê kèm ⚠ trích góp ý mở. `draft` chỉ vào bản xem trước (`npm run skill:drafts`).
+
+Thân Markdown: đủ 6 mục, đúng tiêu đề, đúng thứ tự.
+
+```md
+## Là gì
+## So với bản thuần
+**Bản thuần:** ...  (không hiệu ứng / đổi tức thì / animation thô kiểu linear)
+**Có hiệu ứng:** ...
+**Tại sao khác:** ...  (cơ chế nhận thức: định hướng, nhân quả, liên tục, cảm nhận tốc độ...)
+**Khi bản thuần tốt hơn:** ...
+## Khi dùng / khi tránh
+## Thông số
+## Lỗi thường gặp
+## Ghi chú nền tảng
+```
+
+Demo: `export function Plain()` (CÙNG giao diện, KHÔNG chuyển động) và `export function Animated()` (snippet skill dùng).

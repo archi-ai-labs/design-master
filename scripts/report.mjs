@@ -1,0 +1,239 @@
+#!/usr/bin/env node
+/**
+ * Góp ý từ các dự án (mọi máy) gửi ngược về thư viện design-master. Chỉ cần Node (và gh khi gửi qua GitHub).
+ * build-skill chép file này vào skill/dm-web/scripts/ kèm report.config.json (repo GitHub nhận góp ý).
+ *
+ *   node report.mjs add  < entry.json   ghi một góp ý (JSON trên stdin)
+ *   node report.mjs send                gửi lại các góp ý còn kẹt ở ~/.claude/dm-reports.jsonl
+ *   node report.mjs pull                (máy chủ thư viện) kéo góp ý từ GitHub Issues vào reports.jsonl, đóng issue
+ *   node report.mjs list [--all]        góp ý chưa xử lý (--all: cả đã xử lý)
+ *   node report.mjs import              chuyển góp ý kẹt ở ~/.claude/dm-reports.jsonl thẳng vào thư viện (máy chủ)
+ *   node report.mjs root                in đường dẫn repo design-master
+ *
+ * Góp ý: { kind, target?, quote?, context, suggestion?, project?, product? }
+ *   kind: new (sở thích chưa có quy tắc) | change (người dùng sửa lại thứ làm theo quy tắc) | conflict (hai quy tắc
+ *         hoặc quy tắc với DESIGN.md chọi nhau) | unclear (quy tắc mơ hồ, phải đoán)
+ *   target: id quy tắc / hiệu ứng liên quan, hoặc null; quote: nguyên lời người dùng
+ *
+ * Gửi đi đâu (add):
+ *   - Máy chủ thư viện (repo có file .dm-owner, không commit): nối vào catalog/<product>/reports.jsonl.
+ *   - Máy khác: mở một issue ở repo GitHub trong report.config.json bằng gh. Chủ thư viện chạy `pull` để kéo về.
+ *   - gh thiếu, chưa đăng nhập, mất mạng: giữ ở ~/.claude/dm-reports.jsonl, chạy `send` sau.
+ * Trạng thái (accepted, dismissed, resolved) nằm ở reports-state.json, do người dùng bấm ở gallery; script không đổi.
+ * DM_REPORTS_FILE=<file>: ghi thẳng vào file đó (để thử).
+ */
+import { execFileSync } from "node:child_process";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { basename, dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const KINDS = ["new", "change", "conflict", "unclear"];
+const ID = /^[a-z0-9-]+$/;
+const REPORT_ID = /^r-[a-z0-9]+-[a-z0-9]+$/;
+const OUTBOX = join(homedir(), ".claude", "dm-reports.jsonl");
+const HERE = dirname(realpathSync(fileURLToPath(import.meta.url)));
+const BLOCK = /```json dm-report\n([\s\S]*?)\n```/;
+
+function findRoot() {
+  let dir = HERE;
+  for (;;) {
+    if (existsSync(join(dir, "catalog", "products.yaml"))) return dir;
+    const up = dirname(dir);
+    if (up === dir) return null;
+    dir = up;
+  }
+}
+const root = findRoot();
+const isOwner = Boolean(root && existsSync(join(root, ".dm-owner")));
+
+function config() {
+  for (const f of [join(HERE, "report.config.json"), root && join(root, "catalog", "feedback-channel.json")]) {
+    if (f && existsSync(f)) return JSON.parse(readFileSync(f, "utf8"));
+  }
+  return {};
+}
+const { github: REPO, titlePrefix: PREFIX = "[dm-report]" } = config();
+
+const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+/** Kiểm và cắt một góp ý. keep: giữ id/at có sẵn (khi kéo từ GitHub hoặc gửi lại). */
+function clean(raw, cwd, keep = false) {
+  if (!raw || typeof raw !== "object") throw new Error("cần một object JSON");
+  const kind = String(raw.kind ?? "");
+  if (!KINDS.includes(kind)) throw new Error(`kind phải là ${KINDS.join(" | ")}`);
+  const target = raw.target == null || raw.target === "" ? null : String(raw.target);
+  if (target !== null && !ID.test(target)) throw new Error("target phải là id (chữ thường, số, gạch ngang) hoặc null");
+  const product = str(raw.product, 20) || "web";
+  if (!ID.test(product)) throw new Error("product không hợp lệ");
+  const keptAt = keep && typeof raw.at === "string" && !Number.isNaN(Date.parse(raw.at)) ? new Date(raw.at).toISOString() : null;
+  const e = {
+    id: keep && typeof raw.id === "string" && REPORT_ID.test(raw.id) ? raw.id : `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    at: keptAt ?? new Date().toISOString(),
+    product,
+    kind,
+    target,
+    project: str(raw.project, 80) || basename(cwd),
+    quote: str(raw.quote, 1000),
+    context: str(raw.context, 1000),
+    suggestion: str(raw.suggestion, 1000),
+    from: str(raw.from, 60) || "claude",
+  };
+  if (!e.context && !e.quote) throw new Error("cần ít nhất quote hoặc context");
+  return e;
+}
+
+function readLines(file) {
+  if (!existsSync(file)) return [];
+  const out = [];
+  for (const line of readFileSync(file, "utf8").split("\n")) {
+    if (!line.trim()) continue;
+    try { out.push(JSON.parse(line)); } catch { /* dòng hỏng: bỏ qua, validate sẽ báo */ }
+  }
+  return out;
+}
+
+function libraryFile(product) {
+  const dir = join(root, "catalog", product);
+  if (!existsSync(dir)) throw new Error(`không có catalog/${product}/ trong ${root}`);
+  return join(dir, "reports.jsonl");
+}
+
+function append(file, entry) {
+  mkdirSync(dirname(file), { recursive: true });
+  appendFileSync(file, JSON.stringify(entry) + "\n");
+}
+
+const gh = (args, input) => execFileSync("gh", args, { input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"], timeout: 30000 }).trim();
+
+function issueBody(e) {
+  const quote = e.quote ? e.quote.split("\n").map((l) => `> ${l}`).join("\n") + "\n\n" : "";
+  return [
+    `Góp ý tự động từ skill dm-web (scripts/report.mjs). Chủ thư viện kéo về bằng \`npm run reports:pull\`; đừng sửa khối JSON bên dưới.`,
+    "",
+    `**Loại:** ${e.kind} · **Quy tắc:** ${e.target ?? "chưa có"} · **Dự án:** ${e.project}`,
+    "",
+    quote + (e.context ? `${e.context}\n\n` : "") + (e.suggestion ? `→ ${e.suggestion}\n` : ""),
+    "```json dm-report",
+    JSON.stringify(e, null, 2),
+    "```",
+  ].join("\n");
+}
+
+/** Mở issue; trả URL. Ném lỗi nếu không gửi được. */
+function sendIssue(e) {
+  if (!REPO) throw new Error("chưa cấu hình repo GitHub (report.config.json)");
+  const title = `${PREFIX} ${e.kind}${e.target ? ` · ${e.target}` : ""} · ${e.project}`.slice(0, 200);
+  return gh(["issue", "create", "--repo", REPO, "--title", title, "--body-file", "-"], issueBody(e));
+}
+
+const why = (err) => String(err?.stderr || err?.message || err).trim().split("\n")[0];
+
+async function stdin() {
+  if (process.stdin.isTTY) throw new Error("đưa JSON qua stdin, vd: node report.mjs add <<'EOF' {…} EOF");
+  let s = "";
+  for await (const c of process.stdin) s += c;
+  return s;
+}
+
+const [cmd = "list", ...args] = process.argv.slice(2);
+
+try {
+  if (cmd === "root") {
+    if (!root) throw new Error("không tìm thấy repo design-master (skill được chép, không phải clone)");
+    console.log(root);
+  } else if (cmd === "add") {
+    const entry = clean(JSON.parse(await stdin()), process.cwd());
+    const label = `${entry.id} (${entry.kind}${entry.target ? ` · ${entry.target}` : ""})`;
+    if (process.env.DM_REPORTS_FILE) {
+      append(process.env.DM_REPORTS_FILE, entry);
+      console.log(`Đã ghi góp ý ${label} vào ${process.env.DM_REPORTS_FILE}`);
+    } else if (isOwner) {
+      const file = libraryFile(entry.product);
+      append(file, entry);
+      console.log(`Đã ghi góp ý ${label} vào ${file}`);
+    } else {
+      try {
+        console.log(`Đã gửi góp ý ${label}: ${sendIssue(entry)}`);
+      } catch (err) {
+        append(OUTBOX, entry);
+        console.log(`Chưa gửi được lên GitHub (${why(err)}). Góp ý ${label} nằm tạm ở ${OUTBOX}; chạy \`node ${join(HERE, "report.mjs")} send\` khi có mạng hoặc đã \`gh auth login\`.`);
+      }
+    }
+  } else if (cmd === "send") {
+    const pending = readLines(OUTBOX);
+    if (!pending.length) { console.log("Không có góp ý nào đang chờ gửi."); process.exit(0); }
+    const left = [];
+    for (const raw of pending) {
+      const e = clean(raw, process.cwd(), true);
+      try {
+        if (isOwner) append(libraryFile(e.product), e);
+        else console.log(`Đã gửi ${e.id}: ${sendIssue(e)}`);
+      } catch (err) { left.push(raw); console.error(`Chưa gửi được ${e.id}: ${why(err)}`); }
+    }
+    writeFileSync(OUTBOX, left.map((x) => JSON.stringify(x) + "\n").join(""));
+    console.log(`Đã gửi ${pending.length - left.length}/${pending.length}.`);
+    if (left.length) process.exit(1);
+  } else if (cmd === "pull") {
+    if (!root) throw new Error("chạy pull trong repo design-master");
+    if (!REPO) throw new Error("chưa cấu hình catalog/feedback-channel.json");
+    const issues = JSON.parse(gh(["issue", "list", "--repo", REPO, "--state", "open", "--limit", "200", "--json", "number,title,body,author,url"]));
+    const known = new Map();
+    for (const product of ["web"]) for (const r of readLines(libraryFile(product))) { if (r.issue) known.set(r.issue, r.id); known.set(r.id, r.id); }
+    let added = 0, closed = 0, skipped = 0;
+    for (const is of issues.filter((i) => i.title.startsWith(PREFIX))) {
+      let id = known.get(is.number);
+      if (!id) {
+        const m = BLOCK.exec(is.body ?? "");
+        let e;
+        try { e = clean(JSON.parse(m?.[1] ?? "null"), "unknown", true); }
+        catch (err) { skipped++; console.error(`Bỏ qua issue #${is.number}: khối JSON hỏng (${why(err)})`); continue; }
+        if (known.has(e.id)) e.id = `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+        e.from = `gh:${is.author?.login ?? "unknown"}`;
+        Object.assign(e, { issue: is.number, url: is.url });
+        append(libraryFile(e.product), e);
+        known.set(is.number, e.id); known.set(e.id, e.id);
+        id = e.id; added++;
+      }
+      // Ghi trước, đóng sau: đóng lỗi thì lần pull sau thấy số issue đã có, chỉ đóng lại, không ghi trùng
+      try { gh(["issue", "close", String(is.number), "--repo", REPO, "--comment", `Đã nhận vào thư viện: ${id}`]); closed++; }
+      catch (err) { console.error(`Chưa đóng được issue #${is.number}: ${why(err)}`); }
+    }
+    console.log(`Kéo từ ${REPO}: ${added} góp ý mới, đóng ${closed} issue${skipped ? `, ${skipped} issue lỗi để nguyên` : ""}.`);
+  } else if (cmd === "list") {
+    if (!root) throw new Error("không tìm thấy repo design-master");
+    const all = args.includes("--all");
+    const stateFile = join(root, "catalog", "web", "reports-state.json");
+    const state = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, "utf8")) : {};
+    const rows = readLines(process.env.DM_REPORTS_FILE || join(root, "catalog", "web", "reports.jsonl"))
+      .map((e) => ({ ...e, st: state[e.id] ?? {} }))
+      .filter((e) => all || !e.st.resolved && e.st.status !== "dismissed");
+    if (!rows.length) { console.log("Không có góp ý nào chờ xử lý."); process.exit(0); }
+    const by = new Map();
+    for (const e of rows) by.set(e.target ?? "(chưa có quy tắc)", [...(by.get(e.target ?? "(chưa có quy tắc)") ?? []), e]);
+    for (const [t, list] of [...by].sort((a, b) => b[1].length - a[1].length)) {
+      const projects = new Set(list.map((e) => e.project)).size;
+      console.log(`■ ${t}  ·  ${list.length} góp ý từ ${projects} dự án`);
+      for (const e of list) {
+        const st = e.st.resolved ? `xong: ${e.st.resolved}` : e.st.status === "accepted" ? "NHẬN XỬ LÝ" : e.st.status ?? "mới";
+        console.log(`  - ${e.id} [${e.kind}] ${e.project} · ${e.from}${e.url ? ` ${e.url}` : ""} · ${e.at.slice(0, 10)} · ${st}`);
+        if (e.quote) console.log(`    "${e.quote}"`);
+        if (e.context) console.log(`    ${e.context}`);
+        if (e.suggestion) console.log(`    → ${e.suggestion}`);
+      }
+      console.log("");
+    }
+  } else if (cmd === "import") {
+    if (!isOwner) throw new Error("import chỉ chạy ở máy chủ thư viện (repo có .dm-owner); máy khác dùng `send`");
+    const pending = readLines(OUTBOX);
+    if (!pending.length) { console.log(`Không có gì trong ${OUTBOX}.`); process.exit(0); }
+    for (const raw of pending) { const e = clean(raw, process.cwd(), true); append(libraryFile(e.product), e); }
+    writeFileSync(OUTBOX, "");
+    console.log(`Đã chuyển ${pending.length} góp ý vào thư viện.`);
+  } else {
+    throw new Error(`lệnh không biết: ${cmd} (add | send | pull | list | import | root)`);
+  }
+} catch (e) {
+  console.error(`report: ${why(e)}`);
+  process.exit(1);
+}

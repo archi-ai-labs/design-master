@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>So font: 3 phương án</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #000; background: #fff; font: 15px/1.55 system-ui, sans-serif; }
+  .top { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 3px solid #000; padding: 12px 32px; display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap; }
+  .top b { font-size: 17px; }
+  .top a { color: #000; font-weight: 700; }
+  .opt { padding: 36px 32px 48px; border-bottom: 1px solid #d9d9d9; }
+  .label { display: inline-block; font: 700 13px/1.4 system-ui, sans-serif; background: #000; color: #fff; padding: 3px 10px; }
+  .why { font: 13.5px/1.5 system-ui, sans-serif; color: #5c5c5c; margin: 8px 0 0; max-width: 80ch; }
+
+  /* Mẫu trang quy tắc, dùng --f cho mọi chữ */
+  .s { font-family: var(--f); font-variation-settings: var(--v, normal); max-width: 1000px; }
+  .s .runhead { margin: 22px 0 0; font-size: 13px; color: #5c5c5c; }
+  .s .tags { display: flex; gap: 6px; margin: 10px 0 0; }
+  .s .tag { font-size: 12.5px; font-weight: 700; padding: 2px 9px; border: 1.5px solid #000; }
+  .s .tag.must { background: #000; color: #fff; }
+  .s h1 { margin: 12px 0 0; font-size: clamp(30px, 4vw, 50px); line-height: var(--lh, 1.15); font-weight: var(--h1w, 700); letter-spacing: var(--ls, -0.015em); max-width: 22ch; font-variation-settings: var(--vh, var(--v, normal)); }
+  .s .rule { margin: 16px 0 0; font-size: 20px; line-height: 1.5; font-weight: 500; padding-left: 16px; border-left: 6px solid #000; max-width: 58ch; }
+  .s .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; max-width: 860px; }
+  .s .pair > div { border-top: 5px solid; padding-top: 10px; font-size: 14.5px; line-height: 1.55; }
+  .s .pair > .wrong { border-color: #b3261e; } .s .pair > .right { border-color: #1b7a3a; }
+  .s .vh { display: block; font-size: 19px; font-weight: 800; }
+  .s .wrong .vh { color: #b3261e; } .s .right .vh { color: #1b7a3a; }
+  .s .diff { margin-top: 16px; max-width: 860px; background: #000; color: #fff; padding: 12px 16px; font-size: 15.5px; display: grid; grid-template-columns: 120px 1fr; gap: 14px; }
+  .s .diff b { font-weight: 800; }
+  .s .secs { display: grid; grid-template-columns: 130px minmax(0, 64ch); margin-top: 24px; }
+  .s .secs > * { border-top: 1px solid #d9d9d9; padding: 14px 0; margin: 0; }
+  .s .secs dt { font-weight: 800; border-top: 3px solid #000; }
+  .s .lead { font-size: 18.5px; line-height: 1.45; font-weight: 600; margin: 0; }
+  .s .soft { color: #5c5c5c; margin: 6px 0 0; }
+  .s .bar { display: flex; gap: 10px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+  .s .state { color: #8f5300; font-weight: 800; font-size: 17px; margin-right: 10px; }
+  .s .btn { height: 50px; padding: 0 22px; font: inherit; font-size: 17px; font-weight: 800; border: 2px solid #000; background: #fff; }
+  .s .btn.ok { background: #000; color: #fff; }
+  .s .num { font-size: 76px; line-height: .85; font-weight: 800; letter-spacing: -0.02em; margin-left: 32px; }
+  .s .num small { font-size: 20px; font-weight: 700; }
+
+  .A { --f: "Be Vietnam Pro", sans-serif; --ls: -0.02em; --lh: 1.18; }
+  .B { --f: "IBM Plex Sans", sans-serif; --ls: -0.01em; --lh: 1.15; --h1w: 600; }
+  .C { --f: "Archivo", sans-serif; --v: "wdth" 92; --vh: "wdth" 90; --ls: -0.01em; --lh: 1.12; }
+  .Z { --f: "Archivo", sans-serif; --v: "wdth" 104; --vh: "wdth" 108; --ls: -0.012em; --lh: 1.12; }
+  @media (max-width: 760px) { .s .pair, .s .secs { grid-template-columns: 1fr; } .s .diff { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="top"><b>So font cho Design Master</b><a href="#A">A. Be Vietnam Pro</a><a href="#B">B. IBM Plex Sans</a><a href="#C">C. Archivo hẹp lại</a><a href="#Z">Hiện tại (để so)</a></div>
+
+<template id="sample">
+  <p class="runhead">Form, trang 3 trên 3</p>
+  <p class="tags"><span class="tag must">Bắt buộc</span><span class="tag">Bạn đặt ra</span></p>
+  <h1>Ẩn nút gửi tới khi điền đủ, kèm dòng gợi ý</h1>
+  <p class="rule">Nút gửi/tạo chính ẩn cho tới khi mọi trường bắt buộc đã điền. BẮT BUỘC có dòng gợi ý nằm đúng chỗ nút ("Điền X để …"), cập nhật theo các trường còn thiếu.</p>
+  <div class="pair">
+    <div class="wrong"><b class="vh">✕ Sai</b>Form "Tạo bài" hiện sẵn nút "Tạo bài" khi cả hai ô bắt buộc còn trống; bấm vào mới biết thiếu.</div>
+    <div class="right"><b class="vh">✓ Đúng</b>Chỗ nút là dòng "Điền Tiêu đề bài và Ngày đăng để tạo bài". Gõ xong, nút "Tạo bài" hiện ra đúng chỗ đó.</div>
+  </div>
+  <div class="diff"><b>Khác ở đâu</b><span>Người dùng luôn biết còn thiếu gì và nút sẽ nằm ở đâu. Form không bao giờ gửi đi khi chưa đủ.</span></div>
+  <dl class="secs">
+    <dt>Vì sao</dt>
+    <dd><p class="lead">Nút gửi hiện sẵn mời người dùng bấm khi form chưa đủ, rồi mới báo lỗi: một vòng sai rồi sửa không cần thiết.</p><p class="soft">Nút xám bị vô hiệu thì không nói thiếu gì. Ẩn nút cho tới khi đủ khiến form không thể gửi thiếu, và dòng gợi ý nói chính xác còn phải làm gì.</p></dd>
+  </dl>
+  <div class="bar"><span class="state">● Chờ duyệt</span><button class="btn">✕ Loại</button><button class="btn ok">✓ Duyệt</button><span class="num">180<small>ms</small></span></div>
+</template>
+
+<section class="opt" id="A">
+  <span class="label">A. Be Vietnam Pro</span>
+  <p class="why">Font sans thiết kế riêng cho tiếng Việt: dấu đặt gọn, không đè lên dòng trên. Tỉ lệ chữ bình thường, không bè. Trông hiện đại, dễ đọc lâu.</p>
+  <div class="s A"></div>
+</section>
+<section class="opt" id="B">
+  <span class="label">B. IBM Plex Sans</span>
+  <p class="why">Chữ cao và gọn hơn, nét có góc cạnh nhẹ nên có cá tính kỹ thuật, hợp kiểu "sách mẫu". Tiêu đề dùng 600 thay vì 700 cho thoáng.</p>
+  <div class="s B"></div>
+</section>
+<section class="opt" id="C">
+  <span class="label">C. Archivo hẹp lại</span>
+  <p class="why">Giữ font cũ, chỉ kéo trục độ rộng từ 104–108 về 90–92. Chữ cao hơn, bớt bè, nhưng vẫn là cùng một tính cách.</p>
+  <div class="s C"></div>
+</section>
+<section class="opt" id="Z">
+  <span class="label">Hiện tại: Archivo, độ rộng 104–108</span>
+  <p class="why">Để so. Đây là bản anh thấy bẹt.</p>
+  <div class="s Z"></div>
+</section>
+<script>
+  const t = document.getElementById("sample");
+  document.querySelectorAll(".s").forEach((el) => el.appendChild(t.content.cloneNode(true)));
+</script>
+</body>
+</html>

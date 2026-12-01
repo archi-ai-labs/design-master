@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chọn phương án: bố cục nhiều sản phẩm (web, video, game)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+<style>
+  html { color-scheme: light; background: #fff; }
+  :root { --warn: #8f5300; --warn-soft: #fdeccd; --line: #d9d9d9; --ink-2: #5c5c5c; --wash: #f4f4f4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #000; font: 400 15px/1.5 "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 92; }
+  .q { padding: 28px 32px 36px; border-bottom: 3px solid #000; }
+  .q > h1 { margin: 0; font-size: 30px; }
+  .q > p { margin: 6px 0 0; max-width: 84ch; color: var(--ink-2); }
+  .opt { margin-top: 30px; }
+  .opt h2 { margin: 0; font-size: 21px; }
+  .opt .why { margin: 4px 0 12px; max-width: 90ch; color: var(--ink-2); font-size: 14px; }
+  .opt .why b { color: #000; }
+  .frame { width: 1100px; height: 560px; border: 1px solid #000; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; font-size: 13px; }
+  .top { height: 48px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 20px; border-bottom: 1px solid #000; }
+  .mark { font-weight: 800; font-size: 15px; }
+  .tabs { display: flex; gap: 18px; color: var(--ink-2); }
+  .tabs .on { color: #000; font-weight: 700; border-bottom: 2px solid #000; padding-bottom: 2px; }
+  .pend { margin-left: auto; background: var(--warn-soft); color: var(--warn); font-weight: 600; border-radius: 999px; padding: 2px 9px; }
+  .muted { color: var(--ink-2); }
+  .sw { border: 1px solid #000; border-radius: 6px; padding: 3px 10px; font-weight: 700; display: inline-flex; gap: 8px; align-items: center; }
+  .menu { position: absolute; top: 40px; left: 150px; width: 260px; background: #fff; border: 1px solid #000; border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .12); padding: 6px; z-index: 2; }
+  .menu div { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 6px; }
+  .menu .act { background: var(--wash); font-weight: 700; }
+  .menu small { color: var(--ink-2); }
+  .menu .w { color: var(--warn); font-weight: 600; }
+  .body { flex: 1; display: flex; min-height: 0; position: relative; }
+  .main { flex: 1; padding: 18px 22px; overflow: hidden; }
+  .ph { background: var(--wash); border-radius: 6px; }
+  .bar { height: 34px; display: flex; gap: 8px; margin-bottom: 14px; }
+  .bar span { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; color: var(--ink-2); }
+  .bar span.k { background: #000; color: #fff; border-color: #000; }
+  h3 { margin: 0 0 8px; font-size: 24px; line-height: 1.15; }
+  .pair { display: flex; gap: 14px; margin-top: 12px; }
+  .pair .ph { flex: 1; height: 190px; }
+  .rail { width: 84px; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+  .rail span { flex: 1; border-bottom: 1px solid var(--line); padding: 6px 8px; color: var(--ink-2); font-size: 12px; }
+  .rail .on { background: #000; color: #fff; font-weight: 700; }
+  /* B: trang chủ */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 10px; }
+  .card h4 { margin: 0; font-size: 21px; display: flex; gap: 8px; align-items: center; }
+  .card .kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; }
+  .card .kv span:nth-child(odd) { color: var(--ink-2); }
+  .card .go { justify-self: start; background: #000; color: #fff; border-radius: 6px; padding: 6px 12px; font-weight: 600; }
+  .card .ghost { justify-self: start; border: 1px solid #000; border-radius: 6px; padding: 6px 12px; font-weight: 600; }
+  .card.empty { border-style: dashed; }
+  .tag { font-size: 11px; font-weight: 600; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--ink-2); }
+  .crumb { color: var(--ink-2); }
+  .crumb b { color: #000; }
+  /* C: thanh bên */
+  .side { width: 220px; border-right: 1px solid #000; padding: 12px 10px; display: grid; align-content: start; gap: 2px; }
+  .side .p { font-weight: 800; padding: 8px 8px 4px; display: flex; justify-content: space-between; }
+  .side .i { padding: 5px 8px 5px 20px; border-radius: 6px; color: var(--ink-2); display: flex; justify-content: space-between; }
+  .side .i.on { background: var(--wash); color: #000; font-weight: 700; }
+  .side .dim { color: #9a9a9a; }
+  .skill { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+  .skill div { border: 1px solid var(--line); border-radius: 6px; padding: 10px; display: grid; gap: 2px; }
+  .skill b { font-size: 17px; }
+  .reco { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 700; background: #000; color: #fff; border-radius: 4px; padding: 2px 7px; vertical-align: 3px; }
+  .shared { margin-top: 30px; max-width: 1100px; }
+  .shared h2 { font-size: 21px; margin: 0 0 8px; }
+  .shared table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .shared th, .shared td { text-align: left; border-bottom: 1px solid var(--line); padding: 7px 10px 7px 0; vertical-align: top; }
+  .shared th { font-weight: 700; }
+</style>
+</head>
+<body>
+<section class="q">
+  <h1>Một Design Master, nhiều sản phẩm: web, video, game</h1>
+  <p>Mỗi sản phẩm là một skill riêng (dm-web, dm-video, dm-game) với thư viện, góp ý và hàng duyệt riêng. Skill riêng để làm web không phải nạp quy tắc video. Ba cách bố trí dưới đây khác nhau ở chỗ đổi sản phẩm và chỗ xem tổng quan. Trong mọi cách, độ dài skill chuyển ra tab <b>Skill</b> riêng của từng sản phẩm, không nằm trong Thư viện nữa. Số liệu của Video và Game trong hình chỉ là ví dụ.</p>
+
+  <div class="opt" id="A">
+    <h2>A · Nút đổi sản phẩm trên đầu trang</h2>
+    <p class="why">Giống đổi workspace. Mọi thứ bên dưới (thư viện, góp ý, skill, số chờ duyệt) theo sản phẩm đang chọn. <b>Gọn nhất, ít đổi nhất so với bây giờ.</b> Nhược: không có chỗ thấy tổng quan mọi sản phẩm; số chờ duyệt của sản phẩm khác chỉ thấy trong menu.</p>
+    <div class="frame">
+      <div class="top"><span class="mark">Design Master</span><span class="sw">🖥 Web UI <span class="muted">▾</span></span>
+        <span class="tabs"><span class="on">Thư viện</span><span>Góp ý</span><span>Skill</span><span>Tham khảo</span></span>
+        <span class="pend">◷ 0 chờ duyệt</span><span class="muted">✓ 136 đã duyệt</span></div>
+      <div class="body">
+        <div class="menu"><div class="act">🖥 Web UI <small>137 mục</small></div><div>🎬 Video <span class="w">◷ 12</span></div><div>🎮 Game <small>chưa có mục</small></div><div style="border-top:1px solid var(--line);border-radius:0;margin-top:4px;color:var(--ink-2)">＋ Thêm sản phẩm</div></div>
+        <div class="main"><div class="bar"><span class="k">Tất cả 137</span><span>Quy tắc 84</span><span>Hiệu ứng 53</span><span>◷ Trạng thái ▾</span><span>⚙ Hiển thị ▾</span></div>
+          <h3>Luôn thấy focus bàn phím đang ở đâu</h3><div class="ph" style="height:40px;width:70%"></div><div class="pair"><div class="ph"></div><div class="ph"></div></div></div>
+        <div class="rail"><span>Màu</span><span>Bố cục</span><span class="on">Điều khiển</span><span>Form</span><span>Phản hồi</span><span>Lớp phủ</span><span>Điều hướng</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="opt" id="B">
+    <h2>B · Trang chủ các sản phẩm, vào từng sản phẩm để làm việc <span class="reco">Đề xuất</span></h2>
+    <p class="why">Trang chủ là bàn làm việc: mỗi sản phẩm một thẻ có số chờ duyệt, độ dài skill, đã cài chưa. Bấm vào thì ra đúng trang như A (breadcrumb <b>Design Master › Web UI</b>, các tab riêng). <b>Thấy ngay sản phẩm nào đang có việc chờ duyệt</b>; thêm sản phẩm mới là thêm một thẻ. Nhược: thêm một bước bấm để vào thư viện (bù lại: mở lại sẽ vào thẳng sản phẩm dùng lần trước).</p>
+    <div class="frame">
+      <div class="top"><span class="mark">Design Master</span><span class="muted">Sản phẩm</span><span class="pend">◷ 12 chờ duyệt ở mọi sản phẩm</span></div>
+      <div class="body"><div class="main">
+        <h3>Sản phẩm thiết kế</h3><p class="muted" style="margin:0">Mỗi sản phẩm là một skill riêng, duyệt riêng.</p>
+        <div class="cards">
+          <div class="card"><h4>🖥 Web UI <span class="tag">dm-web</span></h4>
+            <div class="kv"><span>Mục</span><span>84 quy tắc · 53 hiệu ứng</span><span>Duyệt</span><span>✓ 136 đã duyệt · ✕ 1 đã loại</span><span>Skill</span><span>≈ 8,3 nghìn token mỗi lần làm UI · đã cài</span></div>
+            <span class="go">Mở Web UI →</span></div>
+          <div class="card"><h4>🎬 Video <span class="tag">dm-video</span></h4>
+            <div class="kv"><span>Mục</span><span>12 quy tắc</span><span>Duyệt</span><span style="color:var(--warn);font-weight:600">◷ 12 chờ duyệt</span><span>Skill</span><span>chưa cài (chưa có mục đã duyệt)</span></div>
+            <span class="go">Duyệt 12 mục →</span></div>
+          <div class="card empty"><h4>🎮 Game <span class="tag">dm-game</span></h4>
+            <div class="kv"><span>Mục</span><span>chưa có</span><span>Skill</span><span>chưa tạo</span></div>
+            <span class="ghost">Bắt đầu: nói quy tắc đầu tiên</span></div>
+        </div>
+        <p class="crumb" style="margin-top:22px">Bên trong một sản phẩm: <b>Design Master › Web UI</b> · Thư viện · Góp ý · Skill · Tham khảo (như A)</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="opt" id="C">
+    <h2>C · Thanh bên trái liệt kê sản phẩm và các trang của nó</h2>
+    <p class="why">Như Figma, Linear: mọi sản phẩm và trang con luôn thấy bên trái, kèm số chờ duyệt. <b>Đổi qua lại nhanh nhất.</b> Nhược: mất khoảng 220px chiều ngang. Thư viện đã có cột chương bên phải, thành ra hai cột điều hướng hai bên, khung Sai/Đúng hẹp lại.</p>
+    <div class="frame">
+      <div class="top"><span class="mark">Design Master</span><span class="pend">◷ 12 chờ duyệt</span></div>
+      <div class="body">
+        <div class="side">
+          <span class="p">🖥 Web UI</span><span class="i on">Thư viện <small>137</small></span><span class="i">Góp ý</span><span class="i">Skill</span><span class="i">Tham khảo</span>
+          <span class="p">🎬 Video <small style="color:var(--warn)">◷ 12</small></span><span class="i">Thư viện <small>12</small></span><span class="i">Góp ý</span><span class="i">Skill</span>
+          <span class="p dim">🎮 Game</span><span class="i dim">Chưa có mục</span>
+        </div>
+        <div class="main"><div class="bar"><span class="k">Tất cả 137</span><span>Quy tắc</span><span>Hiệu ứng</span><span>◷ ▾</span></div>
+          <h3>Luôn thấy focus bàn phím</h3><div class="pair"><div class="ph"></div><div class="ph"></div></div></div>
+        <div class="rail"><span>Màu</span><span>Bố cục</span><span class="on">Điều khiển</span><span>Form</span><span>Phản hồi</span><span>Lớp phủ</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shared">
+    <h2>Giống nhau ở cả ba phương án</h2>
+    <table>
+      <tr><th>Phần</th><th>Cách làm</th></tr>
+      <tr><td>Tab Skill (mới, mỗi sản phẩm một tab)</td><td>Độ dài theo lớp nạp, token ước, 10 file dài nhất, xem trước SKILL.md, trạng thái cài. Dải skill rời khỏi Thư viện; cột bên mỗi trang vẫn ghi mục đó chiếm bao nhiêu.</td></tr>
+      <tr><td>Duyệt</td><td>Mỗi sản phẩm hàng duyệt riêng, số chờ duyệt riêng; đầu trang luôn có tổng chờ duyệt mọi sản phẩm.</td></tr>
+      <tr><td>Dữ liệu</td><td><code>catalog/web/</code>, <code>catalog/video/</code>, <code>catalog/game/</code>; mỗi thư mục có rules, effects (nếu có), demo riêng. Quy tắc dùng chung (ngôn ngữ, màu mang nghĩa, tương phản) ở <code>catalog/common/</code>, chép vào mọi skill.</td></tr>
+      <tr><td>Demo</td><td>Web: khung Sai/Đúng như bây giờ. Video: hai đoạn phim ngắn chạy song song, có thanh tua. Game: hai khung canvas chơi thử được. Cùng một khung so sánh, khác nội dung bên trong.</td></tr>
+      <tr><td>Chương</td><td>Mỗi sản phẩm có danh sách chương riêng (video: nhịp dựng, chữ trên hình, chuyển cảnh, âm thanh, phụ đề…).</td></tr>
+    </table>
+  </div>
+</section>
+</body>
+</html>

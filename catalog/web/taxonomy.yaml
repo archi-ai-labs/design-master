@@ -1,0 +1,166 @@
+# Từ vựng của CẢ thư viện: quy tắc UI (catalog/web/rules) + hiệu ứng chuyển động (catalog/web/effects).
+# Nguồn duy nhất: scripts/validate.ts kiểm mọi mục chỉ dùng giá trị ở đây; gallery hiện nhãn trực tiếp (label(nhóm, key)).
+# Nhãn giữ ngắn; giải thích dài để trong comment.
+
+# ---------- Chung cho quy tắc và hiệu ứng ----------
+
+# Trạng thái duyệt.
+#   draft    — chưa duyệt. Hiệu ứng và quy tắc đề xuất (origin: proposed) chưa vào skill.
+#              Quy tắc người dùng đặt ra (origin: user) ở draft VẪN vào skill (scripts/lib.ts › ruleInSkill).
+#   approved — đã duyệt, vào skill.
+#   rejected — loại, không bao giờ vào skill.
+#   changes  — có góp ý mở trong catalog/web/feedback.json chờ Claude sửa (quy trình: catalog/FEEDBACK.md).
+#              Quy tắc origin: user và hiệu ứng vẫn ở trong skill, kèm ⚠ trích góp ý (góp ý thắng nội dung cũ);
+#              quy tắc đề xuất đang changes thì không vào skill.
+status:
+  draft: "Chờ duyệt"
+  approved: "Đã duyệt"
+  rejected: "Đã loại"
+  changes: "Cần sửa"
+
+# Cách xem demo (frontmatter `interaction`). `for`: loại mục được dùng giá trị này.
+interactions:
+  static: { vi: "Tĩnh", for: [rule] }
+  auto: { vi: "Tự chạy", for: [rule, effect] }
+  hover: { vi: "Rê chuột", for: [rule, effect] }
+  tap: { vi: "Bấm", for: [rule, effect] }
+  focus: { vi: "Focus", for: [rule, effect] }
+  scroll: { vi: "Cuộn", for: [effect] }
+  drag: { vi: "Kéo", for: [effect] }
+
+# Thành phần UI mà mục chạm tới (frontmatter `components`).
+components:
+  button: "Button"
+  input: "Input / form"
+  toggle: "Toggle / checkbox"
+  card: "Card"
+  list: "List / table"
+  modal: "Modal / dialog"
+  sheet: "Bottom sheet / drawer"
+  popover: "Dropdown / popover / tooltip"
+  toast: "Toast / notification"
+  tabs: "Tabs / segmented"
+  navigation: "Navigation / sidebar / header"
+  page: "Page / route"
+  chart: "Chart / số liệu"
+  hero: "Hero / section"
+  image: "Image / media"
+  badge: "Badge / indicator"
+
+# ---------- Hiệu ứng (catalog/web/effects) ----------
+
+categories:
+  feedback: { vi: "Phản hồi & microinteraction", desc: "Xác nhận hành động của người dùng ngay tại chỗ" }
+  state: { vi: "Trạng thái & chờ tải", desc: "Cho biết hệ thống đang làm gì, giảm cảm giác chờ" }
+  overlay: { vi: "Vào/ra & lớp phủ", desc: "Modal, sheet, popover, toast xuất hiện và biến mất" }
+  layout: { vi: "Danh sách & bố cục", desc: "Thêm/xoá/sắp xếp/mở rộng phần tử mà không mất dấu" }
+  navigation: { vi: "Điều hướng & chuyển trang", desc: "Giữ định hướng không gian khi đổi màn hình" }
+  scroll: { vi: "Theo cuộn (scroll-driven)", desc: "Chuyển động gắn với vị trí cuộn" }
+  attention: { vi: "Thu hút chú ý & nhấn mạnh", desc: "Kéo mắt tới thay đổi quan trọng" }
+  data: { vi: "Dữ liệu & biểu đồ", desc: "Giúp đọc sự thay đổi của số liệu" }
+  gesture: { vi: "Cử chỉ (gesture)", desc: "Vật bám theo tay: kéo, vuốt, thả" }
+  brand: { vi: "Thương hiệu & biểu cảm", desc: "Tạo cá tính, cảm xúc; không phục vụ tác vụ" }
+
+purposes:
+  feedback: "Phản hồi hành động"
+  orientation: "Định hướng không gian (từ đâu tới, đi đâu)"
+  continuity: "Liên tục (không mất dấu vật thể)"
+  status: "Trạng thái hệ thống / chờ"
+  attention: "Thu hút chú ý"
+  hierarchy: "Phân cấp, dẫn mắt theo thứ tự"
+  comprehension: "Giúp hiểu dữ liệu/thay đổi"
+  delight: "Cảm xúc, thương hiệu"
+
+platforms:
+  web-desktop: "Web desktop (có hover, chuột)"
+  web-mobile: "Web mobile (chạm, không hover)"
+  ios: "iOS native"
+  android: "Android native"
+
+intensity:
+  subtle: "Tinh tế — người dùng gần như không để ý"
+  moderate: "Vừa — nhận thấy nhưng không chiếm chỗ"
+  expressive: "Nổi bật — chủ đích gây ấn tượng"
+
+cost:
+  low: "Chỉ transform/opacity, ít phần tử"
+  medium: "Layout animation, nhiều phần tử, hoặc theo cuộn"
+  high: "Filter/blur, canvas, nhiều lớp, chạy liên tục"
+
+a11y_risk:
+  low: "Hầu như không gây khó chịu tiền đình"
+  medium: "Có dịch chuyển lớn/zoom — cần reduced-motion"
+  high: "Parallax, xoay, nhấp nháy, chạy liên tục — bắt buộc tắt khi reduced-motion"
+
+# Loại hệ thống. Mỗi effect khai fit cho TẤT CẢ hệ thống.
+systems:
+  saas: { vi: "SaaS / dashboard / admin", personality: precise }
+  marketing: { vi: "Landing / marketing / portfolio", personality: expressive }
+  ecommerce: { vi: "E-commerce / app tiêu dùng", personality: tactile }
+  fintech: { vi: "Fintech / ngân hàng / thanh toán", personality: precise }
+
+fit:
+  recommended: "Nên dùng"
+  restrained: "Dùng tiết chế (ít chỗ, cường độ thấp)"
+  avoid: "Tránh"
+
+# ---------- Quy tắc UI (catalog/web/rules) ----------
+# ---------- Chương chung của Thư viện ----------
+# Một cuốn sách theo chủ đề: quy tắc (khi nào, vì sao) và hiệu ứng (chuyển động ra sao) cùng chủ đề nằm chung chương.
+# Mỗi rule_group và mỗi category thuộc đúng một chương; chapter_of chuyển lẻ từng mục sang chương khác.
+# tab = nhãn ngắn trên cột chương bên phải gallery (≤ 10 ký tự).
+chapters:
+  color:      { vi: "Ý nghĩa màu", tab: "Màu", rule_groups: [color] }
+  layout:     { vi: "Bố cục, chữ & khoảng cách", tab: "Bố cục", rule_groups: [layout] }
+  controls:   { vi: "Điều khiển, icon & vi tương tác", tab: "Điều khiển", rule_groups: [controls, icons], categories: [feedback] }
+  form:       { vi: "Form & nhập liệu", tab: "Form", rule_groups: [form] }
+  status:     { vi: "Phản hồi & trạng thái hệ thống", tab: "Phản hồi", rule_groups: [feedback], categories: [state] }
+  overlay:    { vi: "Xác nhận & lớp phủ", tab: "Lớp phủ", rule_groups: [confirm], categories: [overlay] }
+  navigation: { vi: "Điều hướng, trang & tab", tab: "Điều hướng", rule_groups: [hierarchy, page], categories: [navigation] }
+  lists:      { vi: "Danh sách & bộ lọc", tab: "Danh sách", rule_groups: [filter], categories: [layout] }
+  data:       { vi: "Bảng, số liệu & biểu đồ", tab: "Số liệu", rule_groups: [data], categories: [data] }
+  content:    { vi: "Ngôn ngữ & chữ", tab: "Lời", rule_groups: [content] }
+  attention:  { vi: "Nhấn mạnh & thu hút chú ý", tab: "Chú ý", categories: [attention] }
+  gesture:    { vi: "Cử chỉ & cuộn", tab: "Cử chỉ", categories: [gesture, scroll] }
+  brand:      { vi: "Minh hoạ, thương hiệu & biểu cảm", tab: "Minh hoạ", rule_groups: [illustration], categories: [brand] }
+  process:    { vi: "Quy trình làm việc", tab: "Quy trình", rule_groups: [process] }
+chapter_of:
+  validation-shake: form
+  input-focus-ring: form
+  button-state-morph: status
+  copy-confirm: status
+  toast-stack: status
+  tab-indicator-shared: navigation
+  row-highlight-flash: data
+  attention-budget: attention
+  gesture-has-alternative: gesture
+
+rule_groups:
+  color: { vi: "Ý nghĩa màu", desc: "Màu mang nghĩa cố định; không dùng màu để trang trí" }
+  controls: { vi: "Điều khiển & nhận biết", desc: "Nhận ra ngay, đặt đúng chỗ, không thừa" }
+  icons: { vi: "Icon", desc: "Icon thay chữ khi icon tự nói rõ" }
+  hierarchy: { vi: "Thứ bậc & định hướng", desc: "Biết mình đang ở đâu, cái gì quan trọng nhất" }
+  content: { vi: "Ngôn ngữ & chữ", desc: "Một ngôn ngữ, placeholder ví dụ" }
+  form: { vi: "Form", desc: "Lưới đều, dấu bắt buộc, nút gửi" }
+  confirm: { vi: "Xác nhận xoá & sửa", desc: "Hỏi trước khi mất hoặc đổi dữ liệu" }
+  feedback: { vi: "Phản hồi & trạng thái", desc: "Đang tải, lỗi, thành công: người dùng luôn biết chuyện gì đang xảy ra" }
+  filter: { vi: "Bộ lọc", desc: "Một thanh lọc gọn, phân biệt được bằng mắt" }
+  page: { vi: "Trang & tab", desc: "Mỗi trang chỉ hiện đúng thứ nó cần, theo thứ tự quan trọng" }
+  data: { vi: "Bảng & số liệu", desc: "Đọc, so sánh và sắp xếp số liệu không sai" }
+  layout: { vi: "Bố cục, chữ & khoảng cách", desc: "Lưới đều, thang cỡ chữ và khoảng cách, co giãn không vỡ" }
+  illustration: { vi: "Banner & minh hoạ", desc: "Minh hoạ phụ cho dữ liệu, không giả dữ liệu" }
+  process: { vi: "Quy trình làm việc", desc: "Cách làm việc với người dùng khi thiết kế" }
+
+rule_kinds:
+  guideline: "Hướng dẫn sử dụng (usage guideline)"
+  pattern: "Mẫu giải pháp UX (pattern)"
+  content: "Nội dung & chữ (content design)"
+  process: "Quy trình"
+
+strength:
+  must: "Bắt buộc"
+  should: "Nên"
+
+origin:
+  user: "Người dùng đặt ra — vào skill ngay cả khi còn nháp"
+  proposed: "Đề xuất — chỉ vào skill khi đã duyệt"

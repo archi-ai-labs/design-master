@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chọn phương án: thanh điều hướng Thư viện</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+<style>
+  html { color-scheme: light; background: #fff; }
+  :root { --warn: #8f5300; --warn-soft: #fdeccd; --line: #d9d9d9; --ink-2: #5c5c5c; --ink-3: #6e6e6e; --wash: #f4f4f4; --good: #1b7a3a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #000; font: 400 15px/1.5 "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 92; }
+  button, input { font: inherit; font-variation-settings: inherit; color: inherit; }
+  .q { padding: 28px 32px 36px; border-bottom: 3px solid #000; }
+  .q > h1 { margin: 0; font-size: 30px; font-variation-settings: "wdth" 90; }
+  .q > p { margin: 6px 0 0; max-width: 80ch; color: var(--ink-2); }
+  .opt { margin-top: 26px; }
+  .opt-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .tagA { font-weight: 800; font-size: 13px; background: #000; color: #fff; padding: 2px 9px; }
+  .opt-head h2 { margin: 0; font-size: 21px; }
+  .opt-head p { margin: 0; color: var(--ink-2); }
+  .why { margin: 6px 0 12px; padding-left: 18px; color: var(--ink-2); max-width: 90ch; }
+  .why li { margin: 2px 0; }
+  .why b { color: #000; }
+
+  /* Khung trình duyệt giả */
+  .frame { border: 1.5px solid #000; overflow: hidden; width: 100%; max-width: 1180px; height: 440px; position: relative; background: #fff; }
+  .app-top { height: 52px; display: flex; align-items: center; gap: 28px; padding: 0 24px; border-bottom: 1px solid #000; }
+  .app-top .mark { font-weight: 800; }
+  .app-top nav { display: flex; gap: 22px; }
+  .app-top nav span { color: var(--ink-2); position: relative; }
+  .app-top nav .on { color: #000; font-weight: 700; }
+  .app-top nav .on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: #000; }
+  .app-top .prog { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+
+  /* Phần tử dùng chung */
+  .dd { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border: 1.5px solid #868b97; background: #fff; font-size: 14px; white-space: nowrap; }
+  .dd .ic { font-size: 14px; width: 16px; text-align: center; }
+  .dd .v { font-weight: 700; }
+  .dd.set { border-color: #000; border-width: 2px; }
+  .dd::after { content: "▾"; font-size: 11px; margin-left: 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; background: var(--wash); border: 1px solid var(--line); font-size: 13px; }
+  .chip b { font-weight: 700; }
+  .linkish { text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
+  .count { font-size: 13px; color: var(--ink-2); }
+  .seg { display: inline-flex; border: 2px solid #000; }
+  .seg span { padding: 6px 14px; font-weight: 600; font-size: 14px; }
+  .seg span + span { border-left: 2px solid #000; }
+  .seg .on { background: #000; color: #fff; }
+  .seg small { font-weight: 400; opacity: .7; margin-left: 4px; }
+  .search { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1.5px solid #868b97; color: var(--ink-3); font-size: 14px; }
+  .search kbd { margin-left: auto; font: 600 11px ui-monospace, monospace; border: 1px solid #aaa; padding: 2px 5px; color: var(--ink-2); }
+  .menu { position: absolute; z-index: 3; background: #fff; border: 1.5px solid #000; box-shadow: 0 8px 24px rgb(0 0 0 / .14); padding: 6px 0; font-size: 14px; min-width: 220px; }
+  .menu div { display: flex; justify-content: space-between; gap: 18px; padding: 7px 14px; }
+  .menu .sel { font-weight: 700; background: var(--wash); }
+  .menu small { color: var(--ink-3); }
+  .menu .sep { border-top: 1px solid var(--line); margin: 6px 0; padding: 0; }
+  .menu .lab { font-size: 12px; color: var(--ink-2); padding-bottom: 2px; }
+  .page { padding: 18px 24px; }
+  .run { font-size: 13px; color: var(--ink-2); }
+  .page h3 { margin: 8px 0 6px; font-size: 34px; line-height: 1.1; font-variation-settings: "wdth" 90; }
+  .tags { display: flex; gap: 6px; }
+  .tag { font-size: 12px; font-weight: 700; padding: 1px 8px; border: 1.5px solid #000; }
+  .tag.must { background: #000; color: #fff; }
+  .line { margin: 10px 0 0; padding-left: 14px; border-left: 4px solid #000; font-size: 17px; max-width: 62ch; }
+  .demo { margin-top: 14px; display: flex; gap: 14px; }
+  .demo div { width: 260px; height: 120px; background: var(--wash); border-bottom: 4px solid; }
+  .demo .w { border-color: #b3261e; } .demo .r { border-color: var(--good); }
+
+  /* A: một thanh lọc */
+  .barA { display: flex; align-items: center; gap: 10px; padding: 12px 24px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .barA .right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .chipsA { display: flex; gap: 8px; align-items: center; padding: 8px 24px 0; }
+
+  /* B: tìm là trung tâm */
+  .barB { padding: 14px 24px 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; border-bottom: 1px solid var(--line); }
+  .tabsB { display: flex; gap: 24px; padding: 0 24px; border-bottom: 1px solid var(--line); }
+  .tabsB span { padding: 10px 0; color: var(--ink-2); position: relative; font-weight: 600; }
+  .tabsB .on { color: #000; }
+  .tabsB .on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: #000; }
+  .tabsB small { font-weight: 400; color: var(--ink-3); margin-left: 4px; }
+
+  /* C: cột mục lục bên trái */
+  .gridC { display: grid; grid-template-columns: 270px minmax(0, 1fr); height: calc(100% - 52px); }
+  .side { border-right: 1px solid #000; padding: 14px 16px; overflow: hidden; display: grid; gap: 12px; align-content: start; }
+  .side .seg span { padding: 5px 10px; font-size: 13px; }
+  .side .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .side .dd { height: 32px; font-size: 13px; padding: 0 9px; }
+  .toc { font-size: 14px; }
+  .toc .ch { display: flex; justify-content: space-between; padding: 5px 0; border-top: 1px solid var(--line); font-weight: 600; }
+  .toc .ch small { color: var(--ink-3); font-weight: 400; }
+  .toc .open { border-top: 2px solid #000; }
+  .toc .items { padding: 2px 0 6px 10px; display: grid; gap: 3px; font-size: 13px; color: var(--ink-2); }
+  .toc .items .cur { color: #000; font-weight: 700; border-left: 3px solid #000; margin-left: -10px; padding-left: 7px; }
+  .toc .k { font-size: 11px; color: var(--ink-3); }
+  .barC { display: flex; justify-content: space-between; align-items: center; padding: 10px 24px; border-bottom: 1px solid var(--line); }
+  .note { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+</style>
+</head>
+<body>
+<section class="q">
+  <h1>Thanh điều hướng Thư viện: chọn một hướng</h1>
+  <p>Bản hiện tại có 4 hàng chữ trơn, lọc thật lẫn với tuỳ chọn xem, có hàng mờ vì không áp dụng, và cột chương chữ dọc khó đọc. Cả ba phương án dưới đây đều theo <b>compact-filter-bar</b>: mỗi bộ lọc là một dropdown có icon, bộ lọc đang bật hiện thành chip gỡ được, tuỳ chọn hiển thị tách sang menu riêng.</p>
+
+  <div class="opt" id="A">
+    <div class="opt-head"><span class="tagA">A</span><h2>Một thanh lọc gọn</h2><p>Giữ bố cục hiện tại, thay 4 hàng bằng 1 hàng.</p></div>
+    <ul class="why">
+      <li><b>Loại trang</b> là nút gạt đặc (việc chọn chính), bộ lọc là dropdown. Bộ lọc không hợp loại đang xem thì <b>ẩn hẳn</b>, không để mờ.</li>
+      <li><b>⚙ Hiển thị</b> gom "Tự chạy demo", "Xem như giảm chuyển động". Mục lục thành ô tìm ⌘K.</li>
+      <li>Cột chương bên phải giữ như cũ. Ít việc nhất.</li>
+    </ul>
+    <div class="frame">
+      <div class="app-top"><span class="mark">Design Master</span><nav><span class="on">Thư viện</span><span>Góp ý</span><span>Tham khảo</span></nav><span class="prog">111 / 134 đã quyết</span></div>
+      <div class="barA">
+        <span class="seg"><span>Tất cả<small>134</small></span><span class="on">Quy tắc<small>81</small></span><span>Hiệu ứng<small>53</small></span></span>
+        <span class="dd set"><span class="ic">◷</span>Trạng thái: <span class="v">Chờ duyệt</span></span>
+        <span class="dd"><span class="ic">✦</span>Nguồn</span>
+        <span class="right"><span class="count">8 mục</span><span class="search" style="width:200px">⌕ Tìm trong thư viện<kbd>⌘K</kbd></span><span class="dd"><span class="ic">⚙</span>Hiển thị</span></span>
+      </div>
+      <div class="chipsA"><span class="chip"><b>Trạng thái:</b> Chờ duyệt ✕</span><span class="linkish">Xoá bộ lọc</span></div>
+      <div class="menu" style="left: 470px; top: 100px">
+        <div class="lab">Nguồn quy tắc</div>
+        <div class="sel">Mọi nguồn <small>81</small></div><div>Của bạn <small>32</small></div><div>Đề xuất <small>49</small></div>
+      </div>
+      <div class="page"><div class="run">Ý nghĩa màu, trang 1 trên 8 · Quy tắc</div><h3>Cần chú ý, chờ mình xử lý là cam hoặc vàng</h3><div class="tags"><span class="tag must">Bắt buộc</span><span class="tag">Bạn đặt ra</span></div></div>
+    </div>
+  </div>
+
+  <div class="opt" id="B">
+    <div class="opt-head"><span class="tagA">B</span><h2>Tìm là trung tâm</h2><p>Như trang tài liệu: ô tìm lớn, loại trang thành tab.</p></div>
+    <ul class="why">
+      <li><b>Tab</b> Tất cả / Quy tắc / Hiệu ứng ngay dưới đầu trang. Ô tìm to, gõ là ra kết quả, thay hẳn nút Mục lục.</li>
+      <li><b>Lọc (1)</b> mở một bảng gom mọi bộ lọc của loại đang xem. <b>⚙</b> cho tuỳ chọn hiển thị.</li>
+      <li>Hợp khi thư viện lớn lên vài trăm mục, tìm nhanh hơn lật.</li>
+    </ul>
+    <div class="frame">
+      <div class="app-top"><span class="mark">Design Master</span><nav><span class="on">Thư viện</span><span>Góp ý</span><span>Tham khảo</span></nav><span class="prog">111 / 134 đã quyết</span></div>
+      <div class="tabsB"><span>Tất cả<small>134</small></span><span class="on">Quy tắc<small>81</small></span><span>Hiệu ứng<small>53</small></span></div>
+      <div class="barB">
+        <span class="search">⌕ Tìm quy tắc: dropdown, tương phản, xoá…<kbd>⌘K</kbd></span>
+        <span class="dd set"><span class="ic">⚲</span>Lọc <span class="v">(1)</span></span>
+        <span class="dd"><span class="ic">⚙</span></span>
+      </div>
+      <div class="menu" style="right: 74px; top: 156px; min-width: 300px">
+        <div class="lab">Trạng thái</div><div class="sel">◷ Chờ duyệt <small>8</small></div><div>✓ Đã duyệt <small>70</small></div>
+        <div class="sep"></div><div class="lab">Nguồn</div><div class="sel">Mọi nguồn <small>81</small></div><div>Của bạn <small>32</small></div>
+        <div class="sep"></div><div><span class="linkish">Xoá bộ lọc</span><b>Xem 8 mục</b></div>
+      </div>
+      <div class="page"><div class="run">Ý nghĩa màu, trang 1 trên 8 · Quy tắc</div><h3>Cần chú ý, chờ mình xử lý là cam hoặc vàng</h3><div class="line">Trạng thái cần chú ý hoặc đang chờ mình xử lý dùng cam hoặc vàng.</div></div>
+    </div>
+  </div>
+
+  <div class="opt" id="C">
+    <div class="opt-head"><span class="tagA">C</span><h2>Cột mục lục bên trái</h2><p>Như một cuốn sách thật: mục lục luôn mở, bỏ cột chữ dọc.</p></div>
+    <ul class="why">
+      <li>Cột trái: tìm, loại trang, bộ lọc dropdown, rồi <b>14 chương mở gập được</b>, thấy mục đang đọc nằm ở đâu, chương nào còn bao nhiêu mục.</li>
+      <li>Bỏ cột tab chữ dọc bên phải (khó đọc, gãy chữ). Nội dung bên phải rộng như cũ.</li>
+      <li>Màn hẹp: cột trái thu thành nút "Mục lục" mở ngăn kéo.</li>
+    </ul>
+    <div class="frame">
+      <div class="app-top"><span class="mark">Design Master</span><nav><span class="on">Thư viện</span><span>Góp ý</span><span>Tham khảo</span></nav><span class="prog">111 / 134 đã quyết</span></div>
+      <div class="gridC">
+        <div class="side">
+          <span class="search">⌕ Tìm<kbd>⌘K</kbd></span>
+          <span class="seg"><span>Tất cả</span><span class="on">Quy tắc</span><span>Hiệu ứng</span></span>
+          <div class="filters"><span class="dd set"><span class="ic">◷</span>Chờ duyệt</span><span class="dd"><span class="ic">✦</span>Nguồn</span></div>
+          <div class="toc">
+            <div class="ch open">Ý nghĩa màu <small>3 / 8</small></div>
+            <div class="items"><span class="cur">Cần chú ý là cam hoặc vàng</span><span>Đỏ chỉ cho lỗi và xoá</span><span>Màu không đứng một mình</span></div>
+            <div class="ch">Bố cục, chữ &amp; khoảng cách <small>7</small></div>
+            <div class="ch">Điều khiển, icon &amp; vi tương tác <small>17</small></div>
+            <div class="ch">Form &amp; nhập liệu <small>9</small></div>
+            <div class="ch">Phản hồi &amp; trạng thái <small>13</small></div>
+            <div class="ch">Xác nhận &amp; lớp phủ <small>8</small></div>
+          </div>
+        </div>
+        <div>
+          <div class="barC"><span class="run">Ý nghĩa màu, trang 1 trên 8 · Quy tắc</span><span class="dd"><span class="ic">⚙</span>Hiển thị</span></div>
+          <div class="page"><h3>Cần chú ý, chờ mình xử lý là cam hoặc vàng</h3><div class="tags"><span class="tag must">Bắt buộc</span><span class="tag">Bạn đặt ra</span></div><div class="line">Trạng thái cần chú ý hoặc đang chờ mình xử lý dùng cam hoặc vàng.</div><div class="demo"><div class="w"></div><div class="r"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

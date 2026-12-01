@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chọn phương án: nút bị khoá, độ dài dòng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+<style>
+  html { color-scheme: light; background: #fff; }
+  :root { --warn: #8f5300; --warn-soft: #fdeccd; --line: #d9d9d9; --ink-2: #5c5c5c; --field: #868b97; --accent: #2f5bea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #000; font: 400 15px/1.55 "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 92; }
+  button, input { font: inherit; font-variation-settings: inherit; color: inherit; }
+  .top { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 3px solid #000; padding: 12px 32px; display: flex; gap: 22px; flex-wrap: wrap; align-items: baseline; }
+  .top a { color: #000; font-weight: 700; }
+  section.q { padding: 32px 32px 40px; border-bottom: 3px solid #000; }
+  h1 { margin: 0; font-size: 30px; line-height: 1.15; font-variation-settings: "wdth" 90; }
+  .ctx { margin: 8px 0 0; max-width: 78ch; color: var(--ink-2); }
+  .ctx b { color: #000; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 22px; }
+  .opt { border-top: 5px solid #000; padding-top: 12px; }
+  .label { display: inline-block; font-weight: 800; font-size: 13px; background: #000; color: #fff; padding: 2px 9px; }
+  .opt h2 { margin: 8px 0 4px; font-size: 19px; line-height: 1.25; }
+  .opt p { margin: 6px 0 0; font-size: 14px; }
+  .opt .pro::before { content: "＋ "; font-weight: 800; } .opt .con::before { content: "－ "; font-weight: 800; }
+  .opt .con { color: var(--ink-2); }
+
+  /* Form demo */
+  .form { margin-top: 12px; background: #f3f4f7; border-radius: 10px; padding: 14px; font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; font-variation-settings: normal; }
+  .form .t { font-weight: 700; margin-bottom: 8px; }
+  .form label { display: block; font-size: 13px; font-weight: 600; margin: 8px 0 4px; }
+  .form label .req { color: var(--warn); margin-left: 2px; }
+  .form input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--field); background: #fff; }
+  .form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .form input.miss { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
+  .row { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 12px; position: relative; }
+  .sub { border: 0; border-radius: 8px; padding: 9px 16px; background: #16181d; color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .sub[aria-disabled="true"] { background: #c9ccd3; color: #4a4f5a; cursor: not-allowed; }
+  .sub:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tip { position: absolute; right: 0; bottom: calc(100% + 8px); background: #16181d; color: #fff; font-size: 12.5px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s; }
+  .tip::after { content: ""; position: absolute; right: 18px; top: 100%; border: 6px solid transparent; border-top-color: #16181d; }
+  .row .tip.on { opacity: 1; }
+  .tip small { display: block; opacity: .7; font-size: 11px; }
+  .count { font-size: 12.5px; color: var(--warn); font-weight: 600; }
+  .done { font-size: 12.5px; color: #1b7a3a; font-weight: 600; }
+
+  /* Độ dài dòng */
+  .win { margin-top: 12px; border: 1.5px solid #000; height: 300px; overflow: hidden; position: relative; background: #fff; }
+  .win .bar { height: 22px; border-bottom: 1px solid var(--line); background: #f3f3f3; font-size: 11px; padding: 3px 8px; color: var(--ink-2); }
+  .canvas { width: 1440px; transform: scale(var(--s, .25)); transform-origin: 0 0; padding: 40px 64px; }
+  .canvas h3 { margin: 0 0 18px; font-size: 40px; }
+  .opt .canvas p { margin: 0 0 18px; font-size: inherit; }
+  .gray p { color: #555; }
+  .A .main { display: grid; grid-template-columns: minmax(0, 68ch) 1fr; gap: 64px; font-size: 18px; line-height: 1.6; }
+  .A aside { border-left: 4px solid #000; padding-left: 28px; font-size: 17px; }
+  .A aside b { display: block; font-size: 20px; margin-bottom: 10px; }
+  .A aside li { margin: 8px 0; }
+  .B .main { max-width: 68ch; font-size: 30px; line-height: 1.55; }
+  .C .main { max-width: 95ch; font-size: 20px; line-height: 1.6; }
+  #q2 .opts { grid-template-columns: 1fr; max-width: 1000px; }
+  #q2 .opt { display: grid; grid-template-columns: 260px 1fr; gap: 0 24px; }
+  #q2 .opt .win { grid-column: 2; grid-row: 1 / span 5; margin-top: 0; height: 250px; }
+  @media (max-width: 760px) { #q2 .opt { grid-template-columns: 1fr; } #q2 .opt .win { grid-column: 1; grid-row: auto; margin-top: 12px; } }
+  /* Câu 3: tab trình duyệt */
+  .browser { margin-top: 12px; border: 1.5px solid #000; border-radius: 10px 10px 0 0; overflow: hidden; background: #fff; }
+  .tabs { display: flex; gap: 2px; background: #dfe1e5; padding: 6px 8px 0; }
+  .tab { background: #eef0f3; border-radius: 8px 8px 0 0; padding: 7px 12px; font: 12.5px/1.2 ui-sans-serif, system-ui, sans-serif; color: #3c4043; width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 6px; align-items: center; }
+  .tab.on { background: #fff; color: #000; font-weight: 600; }
+  .tab i { width: 12px; height: 12px; border-radius: 3px; background: #16181d; flex: none; }
+  .app { display: grid; grid-template-columns: 130px 1fr; min-height: 150px; font: 13.5px/1.4 ui-sans-serif, system-ui, sans-serif; }
+  .app nav { background: #f3f4f7; padding: 10px; }
+  .app nav div { padding: 6px 8px; border-radius: 6px; }
+  .app nav .cur { background: #dfe2e8; font-weight: 700; }
+  .app main { padding: 14px 18px; }
+  .app main b { display: block; font-size: 20px; }
+  .app main span { color: var(--ink-2); font-size: 12.5px; }
+  .note3 { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+  .note3 b { color: #000; }
+  .ruler { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="top"><b>Chọn phương án</b><a href="#q1">1. Nút gửi bị khoá báo thiếu gì</a><a href="#q2">2. Độ dài dòng chữ</a><a href="#q3">3. Tiêu đề trang</a></div>
+
+<section class="q" id="q1">
+  <h1>1. Nút gửi bị khoá thì báo "còn thiếu gì" ở đâu?</h1>
+  <p class="ctx">Theo góp ý của anh: nút gửi <b>bị khoá (disable), không ẩn</b>. Dòng gợi ý riêng thì chiếm chỗ và không rõ dành cho nút nào. Cả 3 phương án dưới đều có chung một hành vi: <b>bấm vào nút đang khoá thì con trỏ nhảy tới ô đầu tiên còn thiếu, các ô thiếu viền cam</b>. Gõ thử vào ô để xem nút mở khoá.</p>
+  <div class="opts">
+    <div class="opt" data-mode="tip">
+      <span class="label">A</span>
+      <h2>Bong bóng trên nút</h2>
+      <p class="pro">Không thêm chữ nào lên form, gọn nhất.</p>
+      <p class="con">Phải rê chuột (hoặc Tab tới nút) mới thấy thiếu gì.</p>
+      <div class="form"></div>
+    </div>
+    <div class="opt" data-mode="label">
+      <span class="label">B</span>
+      <h2>Chữ trên nút nói luôn còn thiếu gì</h2>
+      <p class="pro">Không thêm dòng, đọc là hiểu, rõ ràng là của nút nào.</p>
+      <p class="con">Nút dài ra và đổi chữ khi điền.</p>
+      <div class="form"></div>
+    </div>
+    <div class="opt" data-mode="count">
+      <span class="label">C</span>
+      <h2>Số ô còn thiếu ngay cạnh nút</h2>
+      <p class="pro">Cùng hàng với nút, ngắn ("còn 2 ô *"), luôn thấy.</p>
+      <p class="con">Chỉ nói số lượng, chi tiết thì phải nhìn dấu * hoặc bấm nút.</p>
+      <div class="form"></div>
+    </div>
+  </div>
+</section>
+
+<section class="q" id="q2">
+  <h1>2. Màn rộng: giới hạn dòng chữ mà không để trống nhiều</h1>
+  <p class="ctx">Anh thấy bản cũ (cột chữ hẹp, bên phải trống) để quá nhiều khoảng trống. Khung dưới là cửa sổ 1440px thu nhỏ.</p>
+  <div class="opts">
+    <div class="opt">
+      <span class="label">A</span>
+      <h2>Cột chữ vừa đọc + cột phụ lấp bên phải</h2>
+      <p class="pro">Không trống; cột phụ hữu ích (mục lục, tóm tắt, việc cần làm).</p>
+      <p class="con">Cần có nội dung phụ đáng đặt ở đó.</p>
+      <div class="win"><div class="bar">1440px</div><div class="canvas A"></div></div>
+    </div>
+    <div class="opt">
+      <span class="label">B</span>
+      <h2>Chữ to lên theo màn hình</h2>
+      <p class="pro">Vẫn khoảng 70 ký tự mỗi dòng nhưng lấp gần hết bề ngang.</p>
+      <p class="con">Chữ to, ít dòng trên một màn hình; hợp trang đọc, không hợp trang công cụ.</p>
+      <div class="win"><div class="bar">1440px</div><div class="canvas B"></div></div>
+    </div>
+    <div class="opt">
+      <span class="label">C</span>
+      <h2>Nới giới hạn lên khoảng 95 ký tự</h2>
+      <p class="pro">Đơn giản, ít trống hơn hẳn.</p>
+      <p class="con">Dòng dài hơn mức các nghiên cứu khuyên (50–75), khó dò dòng hơn chút.</p>
+      <div class="win"><div class="bar">1440px</div><div class="canvas C"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="q" id="q3">
+  <h1>3. Tiêu đề trang và tên trên tab trình duyệt</h1>
+  <p class="ctx">Anh bấm mục <b>Lịch đăng</b> trên menu. Hình dưới là thanh tab trình duyệt khi anh mở 3 trang của Bee Studio cùng lúc, cộng với trang đang xem.</p>
+  <div class="opts">
+    <div class="opt">
+      <span class="label">Hiện tại</span>
+      <h2>Tên trang trước, tên app sau</h2>
+      <div class="browser"><div class="tabs"><div class="tab on"><i></i>Lịch đăng · Bee Studio</div><div class="tab"><i></i>Báo cáo · Bee Studio</div><div class="tab"><i></i>Kênh · Bee Studio</div></div>
+        <div class="app"><nav><div class="cur">Lịch đăng</div><div>Báo cáo</div><div>Kênh</div></nav><main><b>Lịch đăng</b><span>Các bài sẽ đăng tuần này</span></main></div></div>
+      <p class="note3">Tab hẹp vẫn thấy <b>tên trang</b> → phân biệt được các tab.</p>
+    </div>
+    <div class="opt">
+      <span class="label">A</span>
+      <h2>Tên app trước, tên trang sau</h2>
+      <div class="browser"><div class="tabs"><div class="tab on"><i></i>Bee Studio · Lịch đăng</div><div class="tab"><i></i>Bee Studio · Báo cáo</div><div class="tab"><i></i>Bee Studio · Kênh</div></div>
+        <div class="app"><nav><div class="cur">Lịch đăng</div><div>Báo cáo</div><div>Kênh</div></nav><main><b>Lịch đăng</b><span>Các bài sẽ đăng tuần này</span></main></div></div>
+      <p class="note3">Thấy <b>tên app</b> trước; tab hẹp thì phần tên trang bị cắt.</p>
+    </div>
+    <div class="opt">
+      <span class="label">B</span>
+      <h2>Bỏ quy tắc: tab chỉ ghi tên app</h2>
+      <div class="browser"><div class="tabs"><div class="tab on"><i></i>Bee Studio</div><div class="tab"><i></i>Bee Studio</div><div class="tab"><i></i>Bee Studio</div></div>
+        <div class="app"><nav><div class="cur">Lịch đăng</div><div>Báo cáo</div><div>Kênh</div></nav><main><b>Kế hoạch nội dung</b><span>Tiêu đề trang đặt tự do</span></main></div></div>
+      <p class="note3">Gọn, nhưng mở nhiều tab thì không biết tab nào là trang nào.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ---------- Câu 1: ba form tương tác ----------
+  const FIELDS = [["tieu-de", "Tiêu đề bài", "VD: Ra mắt khoá IELTS", true], ["ngay", "Ngày đăng", "VD: 05/12/2026", true], ["ghi-chu", "Ghi chú", "VD: Đăng kèm video ngắn", false]];
+  document.querySelectorAll("#q1 .opt").forEach((opt, n) => {
+    const mode = opt.dataset.mode, f = opt.querySelector(".form");
+    f.innerHTML = `<div class="t">Tạo bài</div>` + FIELDS.map(([id, lab, ph, req]) =>
+      `<label for="${mode}-${id}">${lab}${req ? '<span class="req" aria-hidden="true">*</span>' : ""}</label><input id="${mode}-${id}" placeholder="${ph}" ${req ? 'required aria-required="true"' : ""}>`).join("") +
+      `<div class="row">${mode === "count" ? '<span class="count" id="' + mode + '-c" aria-live="polite"></span>' : ""}<button class="sub" aria-describedby="${mode}-why">Tạo bài</button>${mode === "tip" ? `<span class="tip" role="tooltip" id="${mode}-why"></span>` : `<span id="${mode}-why" hidden></span>`}</div>`;
+    const inputs = [...f.querySelectorAll("input[required]")], btn = f.querySelector(".sub"), why = f.querySelector(`#${mode}-why`), cnt = f.querySelector(".count");
+    const missing = () => inputs.filter((i) => !i.value.trim());
+    const names = (m) => m.map((i) => f.querySelector(`label[for="${i.id}"]`).firstChild.textContent).join(" và ");
+    const sync = () => {
+      const m = missing(), off = m.length > 0;
+      btn.setAttribute("aria-disabled", off ? "true" : "false");
+      inputs.forEach((i) => { if (i.value.trim()) i.classList.remove("miss"); });
+      const text = off ? `Còn thiếu: ${names(m)}` : "";
+      why.innerHTML = text + (mode === "tip" && text ? '<small>(thật ra chỉ hiện khi rê chuột / Tab tới nút)</small>' : '');
+      if (mode === "tip") why.classList.toggle("on", off);
+      if (mode === "label") btn.textContent = off ? `Điền ${names(m)} để tạo bài` : "Tạo bài";
+      if (mode === "count") cnt.textContent = off ? `còn ${m.length} ô *` : "";
+    };
+    inputs.forEach((i) => i.addEventListener("input", sync));
+    btn.addEventListener("click", () => {
+      const m = missing();
+      if (m.length) { m.forEach((i) => i.classList.add("miss")); m[0].focus(); return; }
+      btn.textContent = "✓ Đã tạo"; setTimeout(sync, 1200);
+    });
+    sync();
+  });
+
+  // ---------- Câu 2: cửa sổ thu nhỏ ----------
+  const P = ["Kết nối kênh TikTok cho phép Bee Studio đăng bài theo lịch, lấy số liệu lượt xem và bình luận về trang Báo cáo. Bạn cần quyền quản trị tài khoản TikTok Business; tài khoản cá nhân chưa chuyển đổi sẽ không hiện trong danh sách chọn.",
+             "Sau khi bấm Kết nối, TikTok mở cửa sổ đăng nhập riêng. Đăng nhập bằng tài khoản quản trị, chọn đúng tài khoản doanh nghiệp rồi cấp quyền đăng bài và đọc số liệu. Nếu cửa sổ không mở, kiểm tra trình duyệt có đang chặn cửa sổ bật lên hay không.",
+             "Việc kết nối không làm thay đổi bài đã đăng. Bài đã lên lịch trước đó sẽ tự chuyển sang trạng thái chờ đăng trên kênh mới. Bạn có thể ngắt kết nối bất cứ lúc nào ở trang Kênh; số liệu đã lấy về vẫn được giữ lại."];
+  const text = `<h3>Hướng dẫn kết nối kênh TikTok</h3>` + P.map((x) => `<p>${x}</p>`).join("");
+  document.querySelector(".canvas.A").innerHTML = `<div class="main"><div>${text}</div><aside><b>Trên trang này</b><ol><li>Cần chuẩn bị gì</li><li>Các bước kết nối</li><li>Sau khi kết nối</li></ol><b style="margin-top:28px">Việc cần làm</b><ul><li>Chuyển sang tài khoản Business</li><li>Mở cửa sổ bật lên cho Bee Studio</li></ul></aside></div>`;
+  document.querySelector(".canvas.B").innerHTML = `<div class="main">${text}</div>`;
+  document.querySelector(".canvas.C").innerHTML = `<div class="main">${text}</div>`;
+  const fit = () => document.querySelectorAll(".win").forEach((w) => w.querySelector(".canvas").style.setProperty("--s", String(w.clientWidth / 1440)));
+  fit(); addEventListener("resize", fit);
+</script>
+</body>
+</html>

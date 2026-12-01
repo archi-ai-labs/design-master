@@ -1,0 +1,36 @@
+{
+  "name": "design-master",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate && tsc --noEmit && vite build",
+    "validate": "tsx scripts/validate.ts",
+    "lint:motion": "tsx scripts/lint-motion.ts",
+    "skill": "tsx scripts/build-skill.ts",
+    "skill:drafts": "tsx scripts/build-skill.ts --include-drafts",
+    "sources": "tsx scripts/check-sources.ts",
+    "eval": "tsx evals/run.ts",
+    "check": "npm run validate && tsc --noEmit && npm run lint:motion -- catalog/web/demos catalog/web/rule-demos gallery && npm run skill",
+    "feedback": "tsx scripts/feedback.ts",
+    "reports": "node scripts/report.mjs list",
+    "reports:import": "node scripts/report.mjs import",
+    "reports:pull": "node scripts/report.mjs pull"
+  },
+  "dependencies": {
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "marked": "^18.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Góp ý và sửa: 3 phương án</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+<style>
+  :root { --bad: #b3261e; --good: #1b7a3a; --warn: #8f5300; --warn-soft: #fdeccd; --line: #d9d9d9; --ink-2: #5c5c5c; --wash: #f3f3f3; }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; background: #fff; }
+  body { margin: 0; background: #fff; font: 400 15px/1.55 "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 92; color: #000; }
+  button, textarea, input { font: inherit; font-variation-settings: inherit; color: inherit; }
+  .top { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 3px solid #000; padding: 12px 32px; display: flex; gap: 22px; flex-wrap: wrap; align-items: baseline; }
+  .top a { color: #000; font-weight: 700; }
+  .opt { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 36px; padding: 36px 32px 44px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 1000px) { .opt { grid-template-columns: 1fr; } }
+  .label { display: inline-block; font-weight: 700; font-size: 13px; background: #000; color: #fff; padding: 3px 10px; }
+  h2 { margin: 10px 0 0; font-size: 26px; line-height: 1.15; font-variation-settings: "wdth" 90; }
+  .how ol { padding-left: 20px; margin: 12px 0 0; } .how li { margin: 6px 0; }
+  .how p { margin: 12px 0 0; color: var(--ink-2); font-size: 14px; }
+  .how b.k { color: #000; }
+
+  /* khung mô phỏng trang quy tắc */
+  .screen { position: relative; border: 1.5px solid #000; padding: 22px 24px 120px; background: #fff; overflow: hidden; min-height: 520px; }
+  .screen h3 { margin: 0; font-size: 30px; line-height: 1.12; font-variation-settings: "wdth" 90; max-width: 20ch; }
+  .rl { margin: 12px 0 0; padding-left: 14px; border-left: 5px solid #000; font-size: 16px; font-weight: 500; max-width: 54ch; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .stage { height: 110px; background: var(--wash); border-radius: 6px; display: grid; place-items: center; color: #8a8a8a; font-size: 13px; }
+  .cap { border-top: 4px solid; padding-top: 6px; margin-top: 8px; font-size: 13.5px; }
+  .w .cap { border-color: var(--bad); } .r .cap { border-color: var(--good); }
+  .cap b { display: block; font-size: 15px; } .w b { color: var(--bad); } .r b { color: var(--good); }
+  .why { display: grid; grid-template-columns: 90px 1fr; gap: 12px; margin-top: 16px; border-top: 3px solid #000; padding-top: 10px; font-size: 14.5px; }
+  .why dt { font-weight: 800; } .why dd { margin: 0; font-weight: 600; }
+
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; border-top: 3px solid #000; background: #fff; padding: 12px 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .st { color: var(--warn); font-weight: 800; margin-right: auto; }
+  .btn { height: 46px; padding: 0 18px; font-weight: 800; font-size: 15.5px; border: 2px solid #000; background: #fff; display: inline-flex; gap: 8px; align-items: center; }
+  .btn.ok { background: #000; color: #fff; }
+  .btn.fix { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); }
+  kbd { font: 600 10.5px/1 ui-monospace, Menlo, monospace; border: 1px solid currentColor; padding: 2px 4px; opacity: .75; }
+  .badge { background: var(--warn); color: #fff; font-size: 12px; padding: 1px 7px; border-radius: 10px; }
+
+  /* A: góp ý tại chỗ */
+  .hot { outline: 2px dashed var(--warn); outline-offset: 4px; position: relative; }
+  .cbtn { position: absolute; right: -6px; top: -16px; background: #000; color: #fff; font-size: 12.5px; font-weight: 700; padding: 3px 9px; border: 0; }
+  .pin { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--warn); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+  .pop { position: absolute; z-index: 2; width: 270px; background: #fff; border: 2px solid #000; padding: 10px; box-shadow: 0 10px 24px rgb(0 0 0 / .15); font-size: 13.5px; }
+  .pop p { margin: 0 0 6px; font-weight: 700; }
+  .pop textarea { width: 100%; height: 58px; border: 1.5px solid #868b97; padding: 6px 8px; font-size: 13.5px; resize: none; }
+  .pop .row { display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px; }
+  .pop .row button { border: 1.5px solid #000; background: #fff; padding: 4px 10px; font-weight: 700; font-size: 13px; }
+  .pop .row .ok { background: #000; color: #fff; }
+
+  /* B: bảng Cần sửa */
+  .sheet { position: absolute; left: 18px; right: 18px; bottom: 74px; background: #fff; border: 2px solid var(--warn); padding: 14px 16px; box-shadow: 0 -10px 24px rgb(0 0 0 / .12); }
+  .sheet h4 { margin: 0 0 8px; font-size: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1.5px solid #000; padding: 3px 10px; font-size: 13px; background: #fff; }
+  .chip.on { background: #000; color: #fff; }
+  .sheet .grid { display: grid; grid-template-columns: 160px 1fr; gap: 10px; margin-top: 10px; align-items: start; }
+  .sel { border: 1.5px solid #868b97; padding: 7px 10px; font-size: 13.5px; display: flex; justify-content: space-between; }
+  .sheet textarea { height: 56px; border: 1.5px solid #868b97; padding: 6px 8px; font-size: 13.5px; resize: none; width: 100%; }
+
+  /* C: sửa trực tiếp */
+  .editing { outline: 2px solid #2f5bea; outline-offset: 3px; background: #f1f5ff; }
+  .caret { display: inline-block; width: 2px; height: 1em; background: #2f5bea; vertical-align: -2px; animation: b 1s steps(1) infinite; }
+  @keyframes b { 50% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+  .etool { position: absolute; top: 0; left: 0; right: 0; background: #2f5bea; color: #fff; padding: 8px 18px; font-size: 13.5px; display: flex; gap: 14px; align-items: center; }
+  .etool button { border: 1.5px solid #fff; background: transparent; color: #fff; padding: 3px 10px; font-weight: 700; font-size: 13px; }
+  .etool button.ok { background: #fff; color: #2f5bea; }
+  .stage.lock { background: repeating-linear-gradient(45deg, #f3f3f3 0 8px, #ececec 8px 16px); }
+
+  /* hộp góp ý dùng chung */
+  .common { padding: 36px 32px 60px; }
+  .inbox { border: 1.5px solid #000; max-width: 900px; margin-top: 14px; }
+  .inbox header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 3px solid #000; font-weight: 800; }
+  .inbox header button { height: 40px; padding: 0 14px; border: 2px solid #000; background: #000; color: #fff; font-weight: 800; }
+  .it { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .it b { font-size: 15px; } .it small { color: var(--ink-2); } .it .q { grid-column: 1 / -1; padding-left: 10px; border-left: 3px solid var(--warn); }
+</style>
+</head>
+<body>
+<div class="top"><b>Góp ý và sửa: 3 phương án</b><a href="#A">A. Góp ý tại chỗ</a><a href="#B">B. Nút "Cần sửa" có gợi ý</a><a href="#C">C. Sửa chữ trực tiếp</a><a href="#chung">Phần chung: hộp góp ý</a></div>
+
+<!-- A -->
+<section class="opt" id="A">
+  <div class="screen">
+    <h3>Ẩn nút gửi tới khi điền đủ</h3>
+    <p class="rl">Nút gửi chính ẩn cho tới khi mọi trường bắt buộc đã điền, có dòng gợi ý đúng chỗ nút.</p>
+    <div class="pair">
+      <div class="w"><div class="stage">demo Sai</div><div class="cap"><b>✕ Sai</b>Nút hiện sẵn khi form còn trống.</div></div>
+      <div class="r" style="position:relative">
+        <div class="hot"><button class="cbtn">💬 Góp ý</button><div class="stage">demo Đúng</div></div>
+        <div class="cap"><b>✓ Đúng</b>Chỗ nút là dòng "Điền X để …".</div>
+        <span class="pin" style="left:-10px; top:-10px">1</span>
+        <div class="pop" style="left:-150px; top:118px">
+          <p>Góp ý cho: demo Đúng</p>
+          <textarea>Dòng gợi ý chữ nhỏ quá, nhìn không ra là thay chỗ nút</textarea>
+          <div class="row"><button>Huỷ</button><button class="ok">Lưu góp ý</button></div>
+        </div>
+      </div>
+    </div>
+    <dl class="why"><dt>Vì sao</dt><dd style="position:relative">Nút hiện sẵn mời bấm khi form chưa đủ, rồi mới báo lỗi.<span class="pin" style="left:-118px; top:0">2</span></dd></dl>
+    <div class="bar"><span class="st">● Chờ duyệt</span><button class="btn">✕ Loại</button><button class="btn fix">✎ Cần sửa <span class="badge">2</span></button><button class="btn ok">✓ Duyệt</button></div>
+  </div>
+  <div class="how">
+    <span class="label">A</span>
+    <h2>Góp ý ngay tại chỗ, như comment trong Figma</h2>
+    <ol>
+      <li>Rê chuột vào phần chưa ưng (demo Sai, demo Đúng, câu Vì sao, từng dòng) → hiện nút <b class="k">💬 Góp ý</b>.</li>
+      <li>Gõ góp ý ngay cạnh phần đó. Mỗi góp ý thành một chấm số ghim vào đúng chỗ.</li>
+      <li>Có góp ý thì mục tự chuyển sang <b class="k">Cần sửa</b>. Hộp góp ý gom lại để Claude sửa.</li>
+    </ol>
+    <p><b class="k">Hợp khi:</b> góp ý chi tiết, chỉ đúng chỗ. Claude biết chính xác phải sửa phần nào.</p>
+    <p><b class="k">Nhược:</b> chậm hơn khi chỉ muốn nói chung chung.</p>
+  </div>
+</section>
+
+<!-- B -->
+<section class="opt" id="B">
+  <div class="screen">
+    <h3>Ẩn nút gửi tới khi điền đủ</h3>
+    <p class="rl">Nút gửi chính ẩn cho tới khi mọi trường bắt buộc đã điền, có dòng gợi ý đúng chỗ nút.</p>
+    <div class="pair">
+      <div class="w"><div class="stage">demo Sai</div><div class="cap"><b>✕ Sai</b>Nút hiện sẵn khi form còn trống.</div></div>
+      <div class="r"><div class="stage">demo Đúng</div><div class="cap"><b>✓ Đúng</b>Chỗ nút là dòng "Điền X để …".</div></div>
+    </div>
+    <div class="sheet">
+      <h4>Cần sửa gì? <small style="font-weight:400;color:#5c5c5c">chọn nhanh, có thể chọn nhiều</small></h4>
+      <div class="chips"><span class="chip on">Demo chưa rõ</span><span class="chip">Ví dụ không sát thực tế</span><span class="chip on">Câu khó hiểu / dài</span><span class="chip">Sai ý tôi</span><span class="chip">Trùng quy tắc khác</span><span class="chip">Quá chặt</span></div>
+      <div class="grid">
+        <div class="sel">Phần: Demo Đúng <span>▾</span></div>
+        <textarea>Dòng gợi ý chữ nhỏ quá, nhìn không ra là thay chỗ nút</textarea>
+      </div>
+    </div>
+    <div class="bar"><span class="st">● Chờ duyệt</span><button class="btn">✕ Loại <kbd>L</kbd></button><button class="btn fix">✎ Cần sửa <kbd>S</kbd></button><button class="btn ok">✓ Duyệt <kbd>D</kbd></button></div>
+  </div>
+  <div class="how">
+    <span class="label">B</span>
+    <h2>Thêm nút "Cần sửa", bấm vào có gợi ý lý do</h2>
+    <ol>
+      <li>Ba lựa chọn ngang hàng: <b class="k">Duyệt</b>, <b class="k">Cần sửa</b>, <b class="k">Loại</b>. Phím D / S / L.</li>
+      <li>Bấm Cần sửa → bảng nhỏ bật lên: chọn nhanh lý do (chip), chọn phần, gõ thêm nếu muốn.</li>
+      <li>Gửi xong tự sang quy tắc kế tiếp. Hộp góp ý gom lại để Claude sửa.</li>
+    </ol>
+    <p><b class="k">Hợp khi:</b> duyệt nhanh hàng trăm mục. Phần lớn góp ý chỉ cần 1–2 cú bấm.</p>
+    <p><b class="k">Nhược:</b> chỉ chỗ kém chính xác hơn A.</p>
+  </div>
+</section>
+
+<!-- C -->
+<section class="opt" id="C">
+  <div class="screen" style="padding-top:56px">
+    <div class="etool"><b>✎ Đang sửa trực tiếp</b><span style="opacity:.85">chữ sửa được, demo thì góp ý</span><span style="margin-left:auto"></span><button>Huỷ</button><button class="ok">Lưu vào file ⌘S</button></div>
+    <h3 class="editing">Ẩn nút gửi tới khi điền đủ các ô bắt buộc<span class="caret"></span></h3>
+    <p class="rl editing">Nút gửi chính ẩn cho tới khi mọi trường bắt buộc đã điền, có dòng gợi ý đúng chỗ nút.</p>
+    <div class="pair">
+      <div class="w"><div class="stage lock">demo: góp ý cho Claude</div><div class="cap editing"><b>✕ Sai</b>Nút hiện sẵn khi form còn trống.</div></div>
+      <div class="r"><div class="stage lock">demo: góp ý cho Claude</div><div class="cap editing"><b>✓ Đúng</b>Chỗ nút là dòng "Điền X để …".</div></div>
+    </div>
+    <dl class="why"><dt>Vì sao</dt><dd class="editing">Nút hiện sẵn mời bấm khi form chưa đủ, rồi mới báo lỗi.</dd></dl>
+    <div class="bar"><span class="st">● Chờ duyệt</span><button class="btn">✕ Loại</button><button class="btn">✎ Sửa chữ <kbd>E</kbd></button><button class="btn ok">✓ Duyệt</button></div>
+  </div>
+  <div class="how">
+    <span class="label">C</span>
+    <h2>Bấm "Sửa chữ" là gõ thẳng lên trang</h2>
+    <ol>
+      <li>Bấm <b class="k">Sửa chữ</b> (phím E): tên, câu quy tắc, Sai/Đúng, Vì sao, từng dòng thành ô gõ được.</li>
+      <li>Sửa xong bấm Lưu → ghi thẳng vào file, skill cập nhật ngay. Không cần chờ Claude.</li>
+      <li>Demo không sửa tay được: vẫn phải góp ý để Claude làm lại.</li>
+    </ol>
+    <p><b class="k">Hợp khi:</b> anh biết chính xác câu muốn viết.</p>
+    <p><b class="k">Nhược:</b> không giúp được khi chưa ưng mà chưa biết sửa thế nào, và không sửa được demo.</p>
+  </div>
+</section>
+
+<!-- Chung -->
+<section class="common" id="chung">
+  <span class="label">Phần chung cho cả 3</span>
+  <h2>Hộp góp ý: chỗ gom mọi thứ anh chưa ưng</h2>
+  <p style="max-width:70ch;color:#5c5c5c;margin:8px 0 0">Một tab mới. Mọi mục "Cần sửa" nằm ở đây kèm góp ý. Anh chỉ cần nói với Claude <b style="color:#000">"sửa theo góp ý"</b>. Claude đọc hộp này, sửa từng mục rồi chuyển về "Chờ duyệt" để anh xem lại. Góp ý đã xử lý được gạch đi, vẫn giữ lịch sử.</p>
+  <div class="inbox">
+    <header><span>3 mục cần sửa · 5 góp ý</span><button>Chép yêu cầu gửi Claude</button></header>
+    <div class="it"><b>Ẩn nút gửi tới khi điền đủ</b><small>2 góp ý</small><span class="q">Demo Đúng: dòng gợi ý chữ nhỏ quá, nhìn không ra là thay chỗ nút</span><span class="q">Vì sao: câu dài, tách đôi</span></div>
+    <div class="it"><b>Bộ đếm ký tự</b><small>1 góp ý</small><span class="q">Ví dụ không sát thực tế: dùng caption TikTok 2.200 ký tự</span></div>
+    <div class="it"><b>Chữ đủ tương phản (AA)</b><small>2 góp ý</small><span class="q">Câu khó hiểu: bỏ tỉ lệ số, nói bằng lời</span><span class="q">Quá chặt</span></div>
+  </div>
+</section>
+</body>
+</html>

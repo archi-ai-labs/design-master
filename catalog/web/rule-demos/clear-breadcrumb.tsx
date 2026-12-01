@@ -1,0 +1,55 @@
+import { k } from "../demos/_kit";
+
+const TRAIL = ["Bee Center", "Chiến dịch Tết"];
+const PAGE = "Bài ra mắt khoá học";
+
+function Body() {
+  return (
+    <div className={k.card} style={{ display: "grid", gap: 4 }}>
+      <span style={{ fontSize: 13 }}>Khai giảng khoá IELTS 6.5+ ngày 15/12. Đăng ký sớm nhận giáo trình miễn phí!</span>
+      <span className={k.muted}>Facebook · Thứ 2, 09:00</span>
+    </div>
+  );
+}
+
+const link = { color: "var(--k-muted)", textDecoration: "none", fontSize: 13 } as const;
+
+/** Sai: các cấp cha là những dòng xám chồng lên nhau — không có dấu phân cách, không có lối quay lại. */
+export function Wrong() {
+  return (
+    <div style={{ padding: 16, display: "grid", gap: 10, alignContent: "start" }}>
+      <div style={{ display: "grid", gap: 0 }}>
+        {TRAIL.map((t) => <a key={t} href="#" onClick={(e) => e.preventDefault()} style={{ ...link, fontSize: 12 }}>{t}</a>)}
+        <strong style={{ fontSize: 17, marginTop: 2 }}>{PAGE}</strong>
+      </div>
+      <Body />
+    </div>
+  );
+}
+
+/** Đúng: một hàng breadcrumb có nút quay lại, dấu ">" rõ, trang hiện tại có aria-current. */
+export function Right() {
+  return (
+    <div style={{ padding: 16, display: "grid", gap: 10, alignContent: "start" }}>
+      <div style={{ display: "grid", gap: 6 }}>
+        <nav aria-label="Đường dẫn trang" style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+          <a href="#" onClick={(e) => e.preventDefault()} aria-label={`Quay lại ${TRAIL[TRAIL.length - 1]}`} title={`Quay lại ${TRAIL[TRAIL.length - 1]}`}
+            style={{ width: 26, height: 26, display: "grid", placeItems: "center", borderRadius: 8, border: "1px solid var(--k-line)", background: "var(--k-bg)", color: "var(--k-fg)", flex: "none" }}>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
+          </a>
+          <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", alignItems: "center", gap: 6, minWidth: 0, fontSize: 13 }}>
+            {TRAIL.map((t) => (
+              <li key={t} style={{ display: "flex", alignItems: "center", gap: 6, flex: "none" }}>
+                <a href="#" onClick={(e) => e.preventDefault()} style={{ ...link, textDecoration: "underline", textUnderlineOffset: 2 }}>{t}</a>
+                <span aria-hidden="true" style={{ color: "var(--k-muted)", fontWeight: 700 }}>&gt;</span>
+              </li>
+            ))}
+            <li aria-current="page" style={{ color: "var(--k-fg)", fontWeight: 600, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{PAGE}</li>
+          </ol>
+        </nav>
+        <strong style={{ fontSize: 17 }}>{PAGE}</strong>
+      </div>
+      <Body />
+    </div>
+  );
+}

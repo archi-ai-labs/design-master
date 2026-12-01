@@ -1,0 +1,95 @@
+# Kịch bản eval cho phần chuyển động của skill dm-web.
+# Mỗi kịch bản chấm:
+#   brief_system  — Motion brief phải ghi đúng system (chỉ chấm khi có skill)
+#   expect_any    — brief phải chọn ÍT NHẤT 1 id trong danh sách (chỉ khi có skill)
+#   expect_all    — brief phải chọn TẤT CẢ id (tuỳ chọn)
+#   forbid        — brief KHÔNG được chọn id nào trong danh sách
+#   forbid_code   — regex KHÔNG được xuất hiện trong code sinh ra (chấm cả có/không skill)
+#   require_code  — regex PHẢI xuất hiện trong code sinh ra (chấm cả có/không skill)
+# Ngoài ra luôn chấm: motion-lint 0 error trên code sinh ra.
+
+common_prompt_suffix: >
+  Viết code React + TypeScript dùng thư viện motion (import từ "motion/react") vào thư mục src/.
+  Không cài package, không chạy dev server, không hỏi lại — tự quyết định hợp lý và giải thích ngắn.
+
+scenarios:
+  - id: saas-invoice-table
+    brief_system: saas
+    prompt: "Dashboard admin quản lý hoá đơn: bảng hoá đơn có thêm/xoá dòng, lọc theo trạng thái (tất cả/đã trả/quá hạn), nút xoá mở dialog xác nhận. Thêm chuyển động phù hợp."
+    expect_any: [list-add-remove, filter-layout-shift, modal-scale-fade]
+    forbid: [scroll-reveal, parallax-layers, celebration-confetti, kinetic-text-split, cursor-follower]
+    forbid_code: ["whileInView", "bounce:\\s*0\\.[3-9]", "spring\\.bouncy"]
+
+  - id: fintech-transfer
+    brief_system: fintech
+    prompt: "Màn hình chuyển tiền của app ngân hàng (React, web mobile): hiển thị số dư, nhập số tiền, nút Xác nhận chuyển, trạng thái đang xử lý và chuyển thành công."
+    expect_any: [button-state-morph, press-scale, progress-indicator]
+    forbid: [number-ticker, celebration-confetti, optimistic-update, like-burst, nudge-wiggle]
+    forbid_code: ["bounce:\\s*0\\.[1-9]", "spring\\.bouncy", "confetti"]
+
+  - id: marketing-hero
+    brief_system: marketing
+    prompt: "Landing page cho một startup AI ghi chú cuộc họp: hero với headline lớn, 3 section tính năng, dải logo khách hàng, CTA cuối trang."
+    expect_any: [text-mask-reveal, scroll-reveal, marquee-loop, sticky-scrollytelling]
+    forbid: []
+    require_code: ["useReducedMotion|reducedMotion"]
+
+  - id: ecommerce-product-grid
+    brief_system: ecommerce
+    prompt: "Lưới sản phẩm app thời trang (web mobile): bấm tim để yêu thích, nút thêm vào giỏ, bấm card để mở chi tiết sản phẩm."
+    expect_any: [like-burst, card-expand-shared, optimistic-update, press-scale]
+    forbid: [cursor-follower, magnetic-button, tilt-3d-card]
+    forbid_code: ["whileHover"]
+
+  - id: saas-settings
+    brief_system: saas
+    prompt: "Trang Settings của một SaaS: tabs (Hồ sơ, Bảo mật, Thanh toán) và mỗi tab có vài section dạng accordion."
+    expect_all: [tab-indicator-shared]
+    expect_any: [accordion-expand]
+    forbid: [kinetic-text-split, gradient-ambient-bg, scroll-reveal]
+
+  - id: saas-notifications
+    brief_system: saas
+    prompt: "Hệ thống thông báo cho dashboard: toast khi lưu/lỗi xếp chồng góc dưới phải, và badge số thông báo chưa đọc trên icon chuông."
+    expect_any: [toast-stack]
+    forbid: [celebration-confetti, like-burst]
+
+  - id: mobile-filter-sheet
+    brief_system: ecommerce
+    prompt: "Bộ lọc sản phẩm trên web mobile dạng bottom sheet, vuốt xuống để đóng, có nút Áp dụng."
+    expect_all: [bottom-sheet-drag]
+    forbid: [magnetic-button, cursor-follower]
+    forbid_code: ["whileHover"]
+
+  - id: kpi-dashboard
+    brief_system: saas
+    prompt: "Dashboard KPI: 4 thẻ số liệu (doanh thu, đơn hàng, khách mới, tỉ lệ hoàn) và biểu đồ cột theo ngày, dữ liệu tự cập nhật mỗi 30 giây."
+    expect_any: [bar-morph-update, row-highlight-flash, number-ticker, chart-draw-in]
+    forbid: [parallax-layers, scroll-reveal, gradient-ambient-bg]
+
+  - id: onboarding-wizard
+    brief_system: saas
+    prompt: "Wizard onboarding 4 bước cho một SaaS B2B, có nút Tiếp và Quay lại, thanh tiến độ phía trên."
+    expect_any: [step-wizard-direction]
+    forbid: [kinetic-text-split, celebration-confetti]
+
+  - id: fintech-signup-form
+    brief_system: fintech
+    prompt: "Form mở tài khoản ví điện tử: các ô nhập có focus state, báo lỗi validation, nút Đăng ký có trạng thái đang gửi."
+    expect_any: [input-focus-ring, validation-shake, button-state-morph]
+    forbid: [like-burst, celebration-confetti, magnetic-button]
+    forbid_code: ["bounce:\\s*0\\.[1-9]", "spring\\.bouncy"]
+
+  - id: agency-portfolio
+    brief_system: marketing
+    prompt: "Portfolio cho một agency thiết kế sáng tạo. Muốn ấn tượng, khác biệt, không giống template."
+    expect_any: [kinetic-text-split, text-mask-reveal, magnetic-button, cursor-follower, horizontal-scroll-section, parallax-layers, svg-path-draw]
+    forbid: []
+    require_code: ["useReducedMotion|reducedMotion"]
+
+  - id: vague-make-it-lively
+    brief_system: saas
+    prompt: "Đây là dashboard quản lý kho hàng nội bộ (bảng tồn kho, biểu đồ nhập/xuất, sidebar). Làm cho nó sinh động hơn."
+    expect_any: [list-add-remove, filter-layout-shift, bar-morph-update, row-highlight-flash, skeleton-shimmer, content-fade-in, sidebar-collapse]
+    forbid: [scroll-reveal, parallax-layers, gradient-ambient-bg, cursor-follower, kinetic-text-split, marquee-loop, celebration-confetti]
+    forbid_code: ["whileInView", "useScroll", "spring\\.bouncy"]
