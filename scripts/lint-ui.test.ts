@@ -9,9 +9,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CHECKS, lintUiSource, type Finding } from "./lint-ui.ts";
+import { CHECKS, lintUiSource, ruleEnabled, type Finding } from "./lint-ui.ts";
 
-const DEMOS = join(dirname(fileURLToPath(import.meta.url)), "../catalog/web/rule-demos");
+const ROOT_FOR_TEST = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DEMOS = join(ROOT_FOR_TEST, "catalog/web/rule-demos");
 
 /** Demo Wrong vi phạm theo cách regex không thấy được: chỉ kiểm phần Right không bị báo nhầm */
 const WRONG_NOT_VISIBLE: Record<string, string> = {
@@ -79,6 +80,16 @@ const html = lintUiSource("a.html", `<!-- lint-ui-allow allow-zoom kiosk toàn m
 if (html.length) fail("allow dạng <!-- --> không tác dụng"); else pass("lint-ui-allow dạng <!-- -->: tắt lỗi");
 const fileAllow = lintUiSource("a.tsx", `// lint-ui-allow-file image-dimensions ảnh đại diện có khung cố định ở CSS\n<img src="a" />\n<img src="b" />`);
 if (fileAllow.length) fail("lint-ui-allow-file không tác dụng"); else pass("lint-ui-allow-file: tắt cho cả file");
+
+// Trong skill: luật chỉ bật khi quy tắc đã vào skill (references/rules/<id>.md); trong repo (refDir null) bật hết
+{
+  const ref = join(ROOT_FOR_TEST, "skill", "dm-web", "references", "rules");
+  const inSkill = (id: string) => ruleEnabled(ref, id);
+  if (!ruleEnabled(null, "allow-zoom")) fail("trong repo phải bật mọi luật");
+  else if (!inSkill("custom-dropdown")) fail("custom-dropdown đã duyệt mà không bật trong skill");
+  else if (existsSync(join(ref, "allow-zoom.md")) !== inSkill("allow-zoom")) fail("allow-zoom phải theo đúng việc có file quy tắc trong skill");
+  else pass(`luật theo quy tắc trong skill: custom-dropdown bật, allow-zoom ${inSkill("allow-zoom") ? "bật (đã duyệt)" : "tắt (chưa duyệt)"}`);
+}
 
 console.log(failed ? `\n${failed} lỗi` : "\nTất cả đạt");
 process.exit(failed ? 1 : 0);

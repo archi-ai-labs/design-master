@@ -83,7 +83,7 @@ Nguyên tắc của người dùng: app phải sống động (vào trang, hover
 Luật cứng: không dùng hiệu ứng ○ cho system đang làm. fintech: không bounce, không number ticker cho số dư/số tiền, không optimistic update cho chuyển tiền. saas: không scroll-reveal, parallax, cursor effect, confetti trong app. Một sản phẩm = một personality, không trộn easing/spring giữa các màn hình. "Thêm cho sinh động" không phải lý do: mỗi hiệu ứng phải có `why` gắn với một mục đích (feedback, orientation, continuity, status, attention, hierarchy, comprehension, delight).
 
 ### 3. Trước khi đưa người dùng xem
-1. **Lint bằng máy** trên các file vừa sửa: `node <đường-dẫn-skill>/scripts/lint-ui.ts <file…>`, và nếu có chuyển động `npx tsx <đường-dẫn-skill>/scripts/lint-motion.ts <file…>`. Sửa hết `error`; `warn` còn lại cần comment `// lint-ui-allow <rule> <lý do>` (hoặc `motion-lint-allow`).
+1. **Lint bằng máy** trên các file vừa sửa: `node <đường-dẫn-skill>/scripts/lint-ui.ts <file…>` (Node dưới 23 báo lỗi cú pháp thì dùng `npx tsx` thay `node`), và nếu có chuyển động `npx tsx <đường-dẫn-skill>/scripts/lint-motion.ts <file…>`. Sửa hết `error`; `warn` còn lại cần comment `// lint-ui-allow <rule> <lý do>` (hoặc `motion-lint-allow`).
 2. **Nhìn kết quả thật.** Chạy được app và có công cụ trình duyệt thì chụp ở 390 px và 1440 px (thêm chế độ tối nếu có), tự xem rồi mới đưa.
 3. Đi qua mục "Cách kiểm" của từng quy tắc đã mở. Chỗ nào cố ý lệch thì nói ra, kèm id.
 4. Câu trả lời cuối có dòng **"Chưa kiểm được: …"** khi thiếu bước nào (không chạy được app, không có trình duyệt…). Không im lặng.

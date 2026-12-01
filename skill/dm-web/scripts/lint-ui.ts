@@ -12,11 +12,14 @@
  *   // lint-ui-allow-file <rule-id> <lý do>  cho cả file
  * Thiếu lý do thì lỗi vẫn hiện, hạ xuống warn.
  *
+ * Trong skill (cạnh thư mục references/rules/), chỉ bật luật có quy tắc đã vào skill: quy tắc đề xuất chưa duyệt
+ * không bị áp lên dự án khác. Chạy trong repo design-master thì bật hết.
+ *
  * Chỉ dùng node:fs và node:path, không TS-only syntax (enum, namespace…): file này được copy nguyên vào skill
  * và chạy trong dự án khác bằng `node` trần.
  */
-import { readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 
 type Severity = "error" | "warn" | "info";
 export interface Finding { file: string; line: number; severity: Severity; rule: string; message: string }
@@ -322,6 +325,11 @@ export function lintUiSource(file: string, src: string): Finding[] {
 
 // ───────────── CLI ─────────────
 
+/** Luật có được bật không: refDir = thư mục references/rules của skill (null khi chạy trong repo → bật hết) */
+export function ruleEnabled(refDir: string | null, id: string): boolean {
+  return refDir === null || existsSync(join(refDir, `${id}.md`));
+}
+
 function walk(p: string): string[] {
   const st = statSync(p);
   if (st.isFile()) return /\.(tsx|jsx|ts|js|html|css|vue|svelte)$/.test(p) && !/\.d\.ts$/.test(p) ? [p] : [];
@@ -337,12 +345,16 @@ if (isMain) {
   const targets = args.filter((a) => !a.startsWith("--"));
   if (!targets.length) { console.error("Dùng: lint-ui <file|thư mục> [...] [--json]"); process.exit(2); }
   const files = targets.flatMap(walk);
-  const findings = files.flatMap((f) => lintUiSource(relative(process.cwd(), f), readFileSync(f, "utf8")));
+  const ref = join(dirname(realpathSync(selfPath)), "..", "references", "rules");
+  const refDir = existsSync(ref) ? ref : null;
+  const off = Object.keys(CHECKS).filter((id) => !ruleEnabled(refDir, id));
+  const findings = files.flatMap((f) => lintUiSource(relative(process.cwd(), f), readFileSync(f, "utf8"))).filter((f) => ruleEnabled(refDir, f.rule));
   const count = (s: Severity) => findings.filter((f) => f.severity === s).length;
   if (json) console.log(JSON.stringify({ errors: count("error"), findings }, null, 2));
   else {
     findings.forEach((f) => console.log(`${f.file}:${f.line}  ${f.severity}  ${f.rule}  ${f.message}`));
     console.log(`\n${count("error")} error, ${count("warn")} warn, ${count("info")} info (${files.length} file)`);
+    if (off.length) console.log(`Chưa bật (quy tắc chưa duyệt, chưa vào skill): ${off.join(", ")}`);
   }
   process.exit(count("error") ? 1 : 0);
 }

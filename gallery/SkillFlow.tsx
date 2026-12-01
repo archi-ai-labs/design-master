@@ -36,7 +36,7 @@ export function SkillFlow() {
         <li>
           <Down />
           <div className="fx-pick">
-            <b>Tư vấn khi</b> <span>① gọi <code>/dm-web review</code></span> <span>② bạn nói "tư vấn", "khảo sát", "review"</span> <span>③ DESIGN.md có <code>Chế độ mặc định: tư vấn</code></span> <span>Còn lại: làm luôn.</span>
+            <b>Tư vấn khi</b> <span>① gọi <code>/dm-web review</code></span> <span>② bạn nói "tư vấn", "khảo sát", "review"</span> <span>③ DESIGN.md có <code>mode: review</code></span> <span>Còn lại: làm luôn.</span> <span>Ngoài ra: <code>/dm-web check</code> chỉ liệt kê lỗi, <code>/dm-web init</code> lập DESIGN.md cho dự án.</span>
           </div>
           <Down />
           <div className="fx-split">
@@ -54,10 +54,23 @@ export function SkillFlow() {
             </section>
           </div>
         </li>
-        <li><Down /><Box kind="skill" title="Tự kiểm rồi mới đưa bạn xem" sub={'theo mục "Cách kiểm" của từng quy tắc'} /></li>
+        <li><Down /><Box kind="skill" title="Tự kiểm bằng máy rồi mới đưa bạn xem" sub={'lint-ui, chụp 390 px và 1440 px, "Cách kiểm" từng quy tắc; thiếu bước nào thì ghi "Chưa kiểm được"'} /></li>
         <li><Down /><Box kind="you" title="Bạn sửa lại hoặc chê" sub={'vd: "nút Huỷ đừng để đỏ"'} /></li>
-        <li><Down /><Box kind="skill" title="Làm theo bạn, rồi ghi góp ý về thư viện" sub="kèm nguyên lời bạn, dự án nào, quy tắc nào" /></li>
-        <li><Down /><Box kind="out" title="Tab Góp ý: bạn nhận xử lý, Claude sửa quy tắc" sub="quy tắc bị nhiều dự án chê lên đầu; mọi dự án sau làm theo bản mới" /></li>
+        <li>
+          <Down />
+          <div className="fx-split">
+            <section className="fx-mode main" aria-labelledby="fb-project">
+              <h4 id="fb-project">Chỉ dự án này <small>thương hiệu, khách hàng</small></h4>
+              <Box kind="out" title="Ghi vào DESIGN.md của dự án" sub="mục Ngoại lệ (id quy tắc, lý do, ngày); lần sau ở dự án này Claude nhớ" />
+            </section>
+            <section className="fx-mode main" aria-labelledby="fb-library">
+              <h4 id="fb-library">Mọi dự án <small>"từ nay", chê chính quy tắc</small></h4>
+              <Box kind="skill" title="Gửi góp ý về thư viện" sub="kèm nguyên lời bạn; máy khác gửi qua GitHub" />
+              <Down />
+              <Box kind="out" title="Tab Góp ý: bạn nhận xử lý, Claude sửa quy tắc" sub="mọi dự án sau làm theo bản mới" />
+            </section>
+          </div>
+        </li>
       </ol>
       <p className="fx-sample"><a href="/catalog/web/templates/consult-report.html" target="_blank" rel="noreferrer">Xem mẫu trang khảo sát <span aria-label="(mở tab mới)">↗</span></a> · quy tắc <a href="#consult-before-changing">consult-before-changing</a>, <a href="#report-feedback-to-library">report-feedback-to-library</a></p>
       <ul className="fx-legend">
