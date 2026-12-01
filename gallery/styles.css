@@ -278,6 +278,10 @@ b { font-weight: 700; }
 .detail ul { counter-reset: d; }
 .detail li { counter-increment: d; position: relative; padding-left: 34px; }
 .detail li::before { content: counter(d); position: absolute; left: 0; top: -1px; width: 22px; height: 22px; display: grid; place-items: center; background: #000; color: #fff; font-size: 12px; font-weight: 700; }
+/* Khối code trong thân quy tắc: xuống dòng trong cột, không đẩy cột rộng ra dưới thanh Chương (min-width-truncate, reflow-320) */
+.rule-main pre, .doc pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.detail pre { background: var(--wash); padding: 10px 12px; margin: 8px 0; }
+.rule-main li, .rule-main p { overflow-wrap: break-word; }
 .exc li { position: relative; padding-left: 34px; }
 .exc li::before { content: "trừ"; position: absolute; left: 0; top: 2px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
 .check li { position: relative; padding-left: 34px; }
