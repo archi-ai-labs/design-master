@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # touch-target-size — Vùng bấm đủ lớn
-Điều khiển & nhận biết · Hướng dẫn sử dụng (usage guideline) · bắt buộc
+Điều khiển & nhận biết · Hướng dẫn sử dụng (usage guideline) · cố định (DESIGN.md không ghi đè được)
 
 > Mọi nút, link, ô chọn có vùng bấm ≥ 24×24 px (WCAG 2.5.8); màn cảm ứng nhắm 44×44 pt. Không phóng to nút, chỉ nới vùng bấm: nút nhìn vẫn nhỏ gọn, một lớp vô hình (::before) phủ rộng ra để nhận cú bấm.
 

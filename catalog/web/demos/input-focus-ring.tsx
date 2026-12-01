@@ -23,7 +23,7 @@ export function Plain() {
       <div style={wrap}>
         {/* Bản thuần: vòng focus bật/tắt tức thì — vẫn đủ chuẩn a11y */}
         <div style={{ ...ring, opacity: focused ? 1 : 0 }} />
-        <input id={id} className={k.input} placeholder="ban@congty.vn" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} />
+        <input id={id} className={k.input} placeholder="VD: ban@congty.vn" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} />
       </div>
     </Center>
   );
@@ -43,7 +43,7 @@ export function Animated() {
           animate={focused ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.04 }}
           transition={{ duration: dur.xs, ease: focused ? ease.enter : ease.exit }}
         />
-        <input id={id} className={k.input} placeholder="ban@congty.vn" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} />
+        <input id={id} className={k.input} placeholder="VD: ban@congty.vn" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} />
       </div>
     </Center>
   );

@@ -9,8 +9,10 @@
   1. Chép file này vào dự án, vd. design-review/2026-12-01-settings.html (ảnh chụp để cạnh, vd. design-review/shots/).
   2. Chỉ sửa khối <script id="report" type="application/json"> bên dưới. Không sửa phần còn lại.
   3. Mỗi mục: id (F1, F2…), where (trang · vùng), file (đường dẫn:dòng), rule (id quy tắc), rule_text (câu quy tắc),
-     strength ("must" | "should" | "bug"), problem (đang sai gì, lời thường), proposal (sẽ sửa thế nào), effort ("nhỏ" | "vừa" | "lớn"),
+     strength ("must" | "should" | "bug"), basis ("rule" | "design-md" | "opinion"; mục ý kiến tối đa 5),
+     problem (đang sai gì, lời thường), proposal (sẽ sửa thế nào), effort ("nhỏ" | "vừa" | "lớn"),
      before / after: { "img": "shots/f1-before.png" } hoặc { "html": "<button>…</button>", "css": "…" } hoặc { "text": "…" }.
+     Ngoài items: "not_checked": ["Trang Bảo mật: cần đăng nhập", …] — phần chưa kiểm được và vì sao (để [] nếu kiểm đủ).
   4. Mở bằng trình duyệt. Người dùng chọn Duyệt / Bỏ / Cần bàn, ghi chú, rồi bấm "Chép kết quả" và dán lại cho Claude.
   Chữ trong trang theo đúng quy tắc của skill: một ngôn ngữ, màu mang nghĩa (cam = chờ, đỏ chỉ cho lỗi), không dùng màu làm dấu hiệu duy nhất.
 -->
@@ -39,6 +41,8 @@
   .badge { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 7px; border: 1px solid var(--line); }
   .badge.must { background: var(--ink); color: #fff; border-color: var(--ink); }
   .badge.bug { color: var(--bad); border-color: var(--bad); }
+  .badge.basis { font-weight: 500; color: var(--ink-2); }
+  .badge.basis.opinion { border-style: dashed; }
   .where { font-size: 13px; color: var(--ink-2); }
   .where code { font-size: 12px; background: var(--wash); padding: 1px 5px; border-radius: 4px; }
   .rule { margin: 0 16px; padding: 8px 12px; border-left: 3px solid var(--ink); font-size: 14px; }
@@ -50,7 +54,7 @@
   .vis { border: 1px solid var(--line); border-radius: 8px; background: var(--wash); min-height: 120px; display: grid; place-items: center; overflow: hidden; }
   .vis img { display: block; max-width: 100%; height: auto; }
   .vis iframe { width: 100%; height: 180px; border: 0; background: #fff; }
-  .vis .txt { padding: 16px; font-size: 14px; color: var(--ink-2); }
+  .vis .txt { padding: 16px; font-size: 14px; color: var(--ink-2); white-space: pre-line; }
   .decide { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 16px; border-top: 1px solid var(--line); background: #fafafa; }
   .seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 8px; overflow: hidden; }
   .seg button { border: 0; border-left: 1px solid var(--ink); background: #fff; padding: 6px 14px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
@@ -78,11 +82,12 @@
   "site": "app.example.com",
   "scope": "/settings: Hồ sơ, Thông báo, Bảo mật",
   "date": "01/12/2026",
+  "not_checked": ["Trang Bảo mật: cần tài khoản đăng nhập, chỉ đọc code"],
   "items": [
     {
       "id": "F1", "where": "Hồ sơ · nút Lưu", "file": "src/pages/Settings.tsx:88",
       "rule": "required-mark-warm", "rule_text": "Dấu * của trường bắt buộc không dùng đỏ, vì đỏ dành cho lỗi.",
-      "strength": "must", "effort": "nhỏ",
+      "strength": "must", "basis": "rule", "effort": "nhỏ",
       "problem": "Dấu * cạnh Họ tên, Email màu đỏ; nhìn như đang báo lỗi dù chưa nhập gì.",
       "proposal": "Đổi dấu * sang màu chữ phụ (xám), giữ nguyên vị trí.",
       "before": { "html": "<label>Họ tên <span style='color:#d00'>*</span></label><input placeholder='VD: Nguyễn Văn A'>", "css": "body{font:15px system-ui;padding:24px}label{display:block;margin-bottom:6px}input{width:100%;padding:8px;border:1px solid #bbb;border-radius:6px}" },
@@ -91,7 +96,7 @@
     {
       "id": "F2", "where": "Thông báo · thanh lọc", "file": "src/pages/Settings.tsx:140",
       "rule": "compact-filter-bar", "rule_text": "Bộ lọc gom vào một thanh: mỗi bộ lọc là dropdown có nhãn + icon riêng.",
-      "strength": "should", "effort": "vừa",
+      "strength": "should", "basis": "rule", "effort": "vừa",
       "problem": "Ba hàng pill (Kênh, Loại, Tần suất) chiếm gần nửa màn hình trên mobile.",
       "proposal": "Gom thành một thanh ba dropdown có icon; bộ lọc đang bật hiện thành chip gỡ được.",
       "before": { "text": "Ảnh chụp: shots/f2-before.png (3 hàng pill, 11 lựa chọn)" },
@@ -100,7 +105,7 @@
     {
       "id": "F3", "where": "Bảo mật · đổi mật khẩu", "file": "src/pages/Security.tsx:52",
       "rule": "keep-input-on-error", "rule_text": "Gửi form bị lỗi thì giữ nguyên mọi giá trị đã nhập.",
-      "strength": "bug", "effort": "nhỏ",
+      "strength": "bug", "basis": "rule", "effort": "nhỏ",
       "problem": "Nhập sai mật khẩu cũ thì cả ba ô bị xoá trắng, phải gõ lại từ đầu.",
       "proposal": "Chỉ báo lỗi dưới ô mật khẩu cũ, giữ nguyên hai ô mật khẩu mới.",
       "before": { "text": "Gửi lỗi → ba ô trống." },
@@ -143,6 +148,7 @@
 const R = JSON.parse(document.getElementById("report").textContent);
 const KEY = "consult:" + R.id;
 const STRENGTH = { must: "Bắt buộc", should: "Nên", bug: "Lỗi" };
+const BASIS = { rule: "Theo quy tắc", "design-md": "Theo DESIGN.md", opinion: "Ý kiến của Claude" };
 const CHOICES = [["approve", "✓", "Duyệt"], ["skip", "✕", "Bỏ"], ["discuss", "?", "Cần bàn"]];
 const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
 const state = Object.fromEntries(R.items.map((it) => [it.id, saved[it.id] || { d: "", note: "" }]));
@@ -152,6 +158,7 @@ let filter = "all";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function vis(v, label) {
   if (!v) return `<div class="vis"><div class="txt">Không có</div></div>`;
+  // lint-ui-allow image-dimensions ảnh chụp do Claude điền, không biết trước kích thước; khung .vis đã giữ chỗ (min-height)
   if (v.img) return `<div class="vis"><img src="${esc(v.img)}" alt="${esc(label)}"></div>`;
   if (v.html) {
     const doc = `<!doctype html><meta charset="utf-8"><style>${v.css || ""}</style>${v.html}`;
@@ -175,6 +182,7 @@ function render() {
       <div class="ihead">
         <h2 id="h-${esc(it.id)}"><span class="fid">${esc(it.id)}</span> · ${esc(it.where)}</h2>
         <span class="badge ${esc(it.strength)}">${STRENGTH[it.strength] || esc(it.strength)}</span>
+        ${it.basis ? `<span class="badge basis ${esc(it.basis)}">${BASIS[it.basis] || esc(it.basis)}</span>` : ""}
         <span class="where"><code>${esc(it.file)}</code></span>
       </div>
       <p class="rule">${esc(it.rule_text)} <code>${esc(it.rule)}</code></p>
@@ -187,10 +195,12 @@ function render() {
           ${CHOICES.map(([k, g, t]) => `<button type="button" role="radio" class="${k}" data-id="${esc(it.id)}" data-d="${k}" aria-checked="${s.d === k}" tabindex="${s.d === k || (!s.d && k === "approve") ? 0 : -1}"><span aria-hidden="true">${g}</span>${t}</button>`).join("")}
         </div>
         <span class="effort">Công sửa: ${esc(it.effort)}</span>
-        <textarea class="note" data-id="${esc(it.id)}" rows="1" placeholder="Ghi chú, VD: giữ font cũ, chỉ đổi màu" aria-label="Ghi chú cho ${esc(it.id)}">${esc(s.note)}</textarea>
+        <textarea class="note" data-id="${esc(it.id)}" rows="1" placeholder="VD: giữ font cũ, chỉ đổi màu" aria-label="Ghi chú cho ${esc(it.id)}">${esc(s.note)}</textarea>
       </div>
     </article>`;
   }).join("") || `<p>Không còn mục nào khớp bộ lọc.</p>`;
+  const nc = R.not_checked || [];
+  if (nc.length) box.insertAdjacentHTML("beforeend", `<section class="how" aria-labelledby="nc-h"><b id="nc-h">Chưa kiểm được</b><ul>${nc.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>`);
   count();
 }
 

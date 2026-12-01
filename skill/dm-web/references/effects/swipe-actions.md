@@ -101,7 +101,12 @@ export function Plain() {
             <div
               className={k.card}
               style={{ ...rowStyle, transform: `translateX(${openId === it.id ? -ACTION_W : 0}px)` }}
+              role="button"
+              tabIndex={0}
+              aria-expanded={openId === it.id}
+              aria-label={`Hiện thao tác cho ${it.title}`}
               onClick={() => setOpenId(openId === it.id ? null : it.id)}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpenId(openId === it.id ? null : it.id); } }}
             >
               <RowContent item={it} />
             </div>

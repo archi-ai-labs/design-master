@@ -100,6 +100,13 @@ const RULE_COMPARE = ["**Sai:**", "**Đúng:**", "**Tại sao khác:**"];
 for (const r of rules) {
   const f = pathOf("rule", r);
   checkShared("rule", r);
+  if (r.scope !== undefined && !["fixed", "project"].includes(r.scope)) err(pathOf("rule", r), `scope "${r.scope}" phải là fixed | project`);
+  if (r.scope === "fixed" && r.strength !== "must") err(pathOf("rule", r), "scope: fixed chỉ dành cho quy tắc strength: must");
+  if (r.verified_at !== undefined) {
+    const d = Date.parse(String(r.verified_at));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(r.verified_at)) || Number.isNaN(d)) err(pathOf("rule", r), `verified_at "${r.verified_at}" phải là YYYY-MM-DD`);
+    else if (Date.now() - d > 365 * 864e5) warn(pathOf("rule", r), `nguồn kiểm lần cuối ${r.verified_at}, quá 12 tháng: mở lại nguồn rồi cập nhật verified_at`);
+  }
   if (effectIds.has(r.id)) err(f, `id "${r.id}" trùng với một hiệu ứng`);
   if (!r.rule) err(f, "thiếu rule");
   if (r.rule && r.rule.length > 260) err(f, "rule quá dài (>260 ký tự): đây là câu một dòng cho RULES.md của skill");

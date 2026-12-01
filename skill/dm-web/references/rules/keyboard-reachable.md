@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # keyboard-reachable — Làm được mọi thứ bằng bàn phím, đúng thứ tự
-Điều khiển & nhận biết · Hướng dẫn sử dụng (usage guideline) · bắt buộc
+Điều khiển & nhận biết · Hướng dẫn sử dụng (usage guideline) · cố định (DESIGN.md không ghi đè được)
 
 > Mọi chức năng dùng được bằng bàn phím. Thứ có thể bấm là <button> hoặc <a href>, không phải <div onClick>. Thứ tự Tab theo thứ tự đọc; không dùng tabindex dương.
 

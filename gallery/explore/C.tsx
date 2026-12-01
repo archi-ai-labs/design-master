@@ -90,6 +90,7 @@ export function Bench() {
       <aside className="c-list">
         <p className="c-brand">Design Master</p>
         <label className="c-sys">Thiết kế cho
+          {/* lint-ui-allow custom-dropdown trang thử bố cục nội bộ (explore.html), không phải sản phẩm; gallery chính dùng Dropdown tự vẽ */}
           <select value={sys} onChange={(ev) => setSys(ev.target.value)}>{systemKeys.map((s) => <option key={s} value={s}>{sysShort(s)}</option>)}</select>
         </label>
         <ul>

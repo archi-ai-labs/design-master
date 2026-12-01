@@ -4,12 +4,13 @@
  *
  *   npx tsx scripts/lint-motion.ts <file|thư mục> [...] [--json]
  *
+ * Quét .tsx .jsx .ts .js; thêm .css .scss .html .vue .svelte cho luật transition-all.
  * Mức: error (exit 1) | warn | info. Tắt 1 luật trên 1 dòng: // motion-lint-allow <rule-id>
  * Tắt cho cả file:                                           // motion-lint-allow-file <rule-id>
  */
-import { readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { join, relative } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 
 type Level = "error" | "warn" | "info";
 interface Finding { file: string; line: number; rule: string; level: Level; msg: string }
@@ -27,6 +28,10 @@ export const RULES: Record<string, { level: Level; desc: string }> = {
   "animate-filter": { level: "warn", desc: "Animate filter/blur/backdropFilter — đắt trên mobile." },
   "animate-shadow": { level: "warn", desc: "Animate boxShadow — repaint mỗi frame. Animate opacity của lớp shadow thay thế." },
   "exit-without-presence": { level: "warn", desc: "Có prop `exit` nhưng file không dùng AnimatePresence — exit sẽ không chạy." },
+  "presence-wraps-conditional": { level: "error", desc: "AnimatePresence nằm trong điều kiện (`cond && <AnimatePresence>` hoặc ternary): nó bị gỡ cùng con, exit không chạy. Để AnimatePresence luôn render, điều kiện đặt bên trong." },
+  "tailwind-transition-on-motion": { level: "warn", desc: "motion.* có class Tailwind transition/duration-* hoặc style CSS `transition`: CSS transition giành thuộc tính với Motion, chuyển động giật hoặc trễ. Bỏ đi, để Motion lo." },
+  "transition-all": { level: "warn", desc: "transition: all / transition-all — chuyển cả thuộc tính layout và màu ngoài ý muốn. Liệt kê thuộc tính cụ thể (transform, opacity…)." },
+  "missing-use-client": { level: "info", desc: "File trong app/ (Next.js App Router) import motion/react mà không có \"use client\" ở đầu: Motion chỉ chạy ở client component." },
   "no-reduce-config": { level: "info", desc: "File dùng motion nhưng không thấy useReducedMotion/MotionConfig. Đảm bảo root app có <MotionConfig reducedMotion=\"user\">." },
 };
 
@@ -38,7 +43,6 @@ export function lintSource(file: string, src: string): Finding[] {
   const lines = src.split("\n");
   const fileAllow = new Set([...src.matchAll(/motion-lint-allow-file\s+([\w-]+)/g)].map((m) => m[1]));
   const usesMotion = /from\s+["'](motion\/react|framer-motion|motion)["']/.test(src);
-  if (!usesMotion) return out;
   const hasReduce = /useReducedMotion|useReduced\(|reducedMotion\s*=|MotionConfig/.test(src);
 
   const add = (i: number, rule: string, extra = "") => {
@@ -48,6 +52,41 @@ export function lintSource(file: string, src: string): Finding[] {
   };
 
   const lineOf = (idx: number) => src.slice(0, idx).split("\n").length - 1;
+
+  /** Vị trí idx nằm sau //, trong /* … chưa đóng trên cùng dòng, hoặc trên dòng comment khối (* …): chữ minh hoạ, không phải code */
+  const inComment = (idx: number) => {
+    const before = src.slice(src.lastIndexOf("\n", idx - 1) + 1, idx);
+    return /(?<!:)\/\/|^\s*\*/.test(before) || before.lastIndexOf("/*") > before.lastIndexOf("*/"); // (?<!:) — bỏ qua https://
+  };
+
+  // transition-all: áp cho mọi file quét được (cả CSS), không cần import motion
+  for (const m of src.matchAll(/\btransition(?:-property)?\s*:\s*["'`]?\s*all\b|(?<![\w-])(?:[\w-]+:)*transition-all(?![\w-])/g)) {
+    const idx = m.index ?? 0;
+    if (!inComment(idx)) add(lineOf(idx), "transition-all", m[0].trim());
+  }
+  if (!usesMotion) return out;
+
+  // presence-wraps-conditional: `cond && <AnimatePresence>`, `cond ? <AnimatePresence> : …`, `… : <AnimatePresence>`
+  for (const m of src.matchAll(/(&&|\|\||\?\?|\?|:)\s*\(?\s*<AnimatePresence\b/g)) {
+    if (!inComment(m.index ?? 0)) add(lineOf((m.index ?? 0) + m[0].indexOf("<AnimatePresence")), "presence-wraps-conditional", m[1] === "&&" ? "cond && <AnimatePresence>" : "ternary");
+  }
+
+  // tailwind-transition-on-motion: chỉ xét className và style của thẻ motion.*, không xét prop transition= của Motion
+  for (const t of motionTags(src)) {
+    const cls = t.attrs.get("className") ?? t.attrs.get("class");
+    if (cls) {
+      // className="…" hoặc className={cn("…", x && "…")}: lấy mọi chuỗi trong biểu thức
+      const text = cls.quoted ? cls.value : [...cls.value.matchAll(/(["'`])((?:(?!\1)[^\\]|\\.)*)\1/g)].map((q) => q[2]).join(" ");
+      const bad = text.split(/\s+/).filter((c) => /^(?:[\w-]+:)*(?:transition(?:-(?!none\b)[\w-]+)?|duration-[\w.[\]-]+)$/.test(c));
+      if (bad.length) add(lineOf(t.start), "tailwind-transition-on-motion", bad.join(" "));
+    }
+    const style = t.attrs.get("style");
+    if (style && !style.quoted && /^\{[\s\S]*\btransition\s*:/.test(style.value)) add(lineOf(t.start), "tailwind-transition-on-motion", "style transition");
+  }
+
+  // missing-use-client: Next.js App Router cần "use client" cho component dùng Motion
+  if (/from\s+["'](motion\/react|framer-motion)["']/.test(src) && !/^(?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*["']use client["']/.test(src) && inAppRouter(file))
+    add(0, "missing-use-client");
   /** Lấy object {...} bắt đầu tại vị trí ngoặc mở (khớp ngoặc) */
   const objectAt = (open: number) => {
     let d = 0;
@@ -96,9 +135,57 @@ export function lintSource(file: string, src: string): Finding[] {
   return out;
 }
 
+/** Thẻ mở <motion.x …>: quét tới ">" đóng, bỏ qua ">" trong {…} và chuỗi. attrs: tên → giá trị (quoted = chuỗi thẳng) */
+function motionTags(src: string) {
+  const tags: { start: number; attrs: Map<string, { value: string; quoted: boolean }> }[] = [];
+  const skip = (i: number) => { // src[i] === "{" → vị trí sau "}" khớp
+    let d = 0;
+    for (let j = i; j < src.length; j++) {
+      const c = src[j];
+      if (c === '"' || c === "'" || c === "`") { let k = j + 1; while (k < src.length && src[k] !== c) k += src[k] === "\\" ? 2 : 1; j = k; }
+      else if (c === "{") d++;
+      else if (c === "}" && --d === 0) return j + 1;
+    }
+    return src.length;
+  };
+  for (const m of src.matchAll(/<motion\.[\w]+(?=[\s/>])/g)) {
+    const attrs = new Map<string, { value: string; quoted: boolean }>();
+    let i = (m.index ?? 0) + m[0].length;
+    const end = Math.min(src.length, i + 8000);
+    while (i < end) {
+      while (i < end && /\s/.test(src[i])) i++;
+      if (src[i] === ">" || src.startsWith("/>", i)) break;
+      if (src[i] === "{") { i = skip(i); continue; }
+      const nm = /^[^\s=>/"'{}]+/.exec(src.slice(i, i + 100));
+      if (!nm) { i++; continue; }
+      i += nm[0].length;
+      if (src[i] !== "=") continue;
+      i++;
+      if (src[i] === '"' || src[i] === "'") { const e = src.indexOf(src[i], i + 1); if (e < 0) break; attrs.set(nm[0], { value: src.slice(i + 1, e), quoted: true }); i = e + 1; }
+      else if (src[i] === "{") { const e = skip(i); attrs.set(nm[0], { value: src.slice(i + 1, e - 1).trim(), quoted: false }); i = e; }
+    }
+    tags.push({ start: m.index ?? 0, attrs });
+  }
+  return tags;
+}
+
+/** File nằm trong thư mục app/ (hoặc src/app/) của một dự án Next.js. Không đọc được dự án thì xét theo đường dẫn. */
+function inAppRouter(file: string): boolean {
+  const abs = resolve(file);
+  if (existsSync(abs)) {
+    for (let d = dirname(abs); d !== dirname(d); d = dirname(d)) {
+      const pkg = join(d, "package.json");
+      if (!existsSync(pkg)) continue;
+      if (!/"next"\s*:/.test(readFileSync(pkg, "utf8"))) return false;
+      return /^(?:src\/)?app\//.test(relative(d, abs).split("\\").join("/"));
+    }
+  }
+  return /(?:^|[\\/])app[\\/]/.test(file);
+}
+
 function walk(p: string): string[] {
   const st = statSync(p);
-  if (st.isFile()) return /\.(tsx|jsx|ts|js)$/.test(p) ? [p] : [];
+  if (st.isFile()) return /\.(tsx|jsx|ts|js|css|scss|html|vue|svelte)$/.test(p) && !/\.d\.ts$/.test(p) ? [p] : [];
   return readdirSync(p).filter((n) => !["node_modules", "dist", ".git"].includes(n)).flatMap((n) => walk(join(p, n)));
 }
 

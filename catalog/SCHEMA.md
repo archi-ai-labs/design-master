@@ -61,6 +61,8 @@ strength: must                  # must | should
 origin: user                    # user = người dùng đặt ra | proposed = đề xuất (cần ≥1 nguồn)
 quote: "nhìn sợ quá"            # lời gốc của người dùng (tuỳ chọn, nên có khi origin: user)
 demo: true                      # false CHỈ cho kind: process; quy tắc giao diện thiếu demo là lỗi validate
+scope: fixed                    # tuỳ chọn. fixed = trợ năng, DESIGN.md không ghi đè được (chỉ cho strength: must); mặc định project
+verified_at: 2026-12-01         # tuỳ chọn, nên có với origin: proposed: ngày mở lại nguồn để kiểm; validate nhắc khi quá 12 tháng
 ```
 
 `components` có thể `[]` cho quy tắc quy trình.

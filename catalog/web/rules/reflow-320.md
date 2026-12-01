@@ -5,6 +5,7 @@ rule: "Ở bề rộng 320 CSS px (bằng 1280 px phóng to 400%), mọi nội d
 group: layout
 kind: guideline
 strength: must
+scope: fixed
 origin: proposed
 components: [page, navigation, list, image]
 interaction: static

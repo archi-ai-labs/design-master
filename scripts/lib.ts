@@ -44,6 +44,10 @@ export interface Effect extends Base {
 export interface Rule extends Base {
   rule: string; group: string; kind: string;
   strength: "must" | "should"; origin: "user" | "proposed"; quote?: string;
+  /** fixed: DESIGN.md của dự án không ghi đè được (trợ năng); mặc định project */
+  scope?: "fixed" | "project";
+  /** Ngày đã mở lại nguồn để kiểm (YYYY-MM-DD); validate nhắc khi quá 12 tháng */
+  verified_at?: string;
   demo?: boolean;
   sources?: { title: string; url: string }[];
 }

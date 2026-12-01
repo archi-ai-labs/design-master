@@ -48,7 +48,7 @@ const demoCode = (path: string) => readFileSync(path, "utf8").trim().replace(/fr
 
 // ---------- Phần quy tắc ----------
 function rulesIndex() {
-  const mark = (r: Rule) => (r.strength === "must" ? "**[bắt buộc]**" : "[nên]");
+  const mark = (r: Rule) => (r.scope === "fixed" ? "**[cố định]**" : r.strength === "must" ? "**[bắt buộc]**" : "[nên]");
   const flag = (r: Rule) =>
     r.status === "approved" ? "" :
     r.status === "changes" ? " " + pendingFlag(r.id, "quy tắc này", "câu trên") :
@@ -56,7 +56,7 @@ function rulesIndex() {
   let idx = GEN + `# Quy tắc UI (${rules.length})
 
 Đọc HẾT file này mỗi lần làm UI. Mỗi dòng là một quy tắc; chi tiết, ngoại lệ, demo Sai/Đúng và code ở \`references/rules/<id>.md\`.
-DESIGN.md của dự án ghi ngoại lệ thì ngoại lệ đó thắng.
+DESIGN.md của dự án ghi ngoại lệ thì ngoại lệ đó thắng, **trừ quy tắc [cố định]** (trợ năng: tương phản, bàn phím, focus, vùng bấm…): bắt buộc ở mọi dự án, DESIGN.md hay lời người dùng muốn bỏ thì nói rõ ảnh hưởng và đề xuất cách khác đạt cùng ý.
 
 `;
   for (const g of Object.keys(tax.rule_groups ?? {})) {
@@ -69,7 +69,7 @@ DESIGN.md của dự án ghi ngoại lệ thì ngoại lệ đó thắng.
 function ruleDetail(r: Rule) {
   const demo = r.demo !== false && existsSync(ruleDemoPath(r.id)) ? demoCode(ruleDemoPath(r.id)) : "";
   return GEN + `# ${r.id} — ${r.name_vi}
-${lbl("rule_groups", r.group)} · ${lbl("rule_kinds", r.kind)} · ${r.strength === "must" ? "bắt buộc" : "nên"}${r.status !== "approved" ? ` · ${r.origin === "user" ? "người dùng đặt ra, câu chữ chưa duyệt" : "⚠ đề xuất chưa duyệt"}` : ""}
+${lbl("rule_groups", r.group)} · ${lbl("rule_kinds", r.kind)} · ${r.scope === "fixed" ? "cố định (DESIGN.md không ghi đè được)" : r.strength === "must" ? "bắt buộc" : "nên"}${r.status !== "approved" ? ` · ${r.origin === "user" ? "người dùng đặt ra, câu chữ chưa duyệt" : "⚠ đề xuất chưa duyệt"}` : ""}
 
 > ${r.rule}
 ${r.status === "changes" ? `\n${pendingFlag(r.id, "quy tắc này", "nội dung dưới đây")}\n` : ""}${r.quote ? `\nNgười dùng: “${r.quote}”\n` : ""}${r.review_note ? `\n- **Ghi chú duyệt:** ${r.review_note}\n` : ""}${r.related?.length ? `\n- **Liên quan:** ${r.related.map((x) => `\`${x}\``).join(", ")}\n` : ""}
@@ -146,6 +146,10 @@ function build(spec: Spec, dir: string) {
   mkdirSync(join(dir, "scripts"), { recursive: true });
   cpSync(join(ROOT, "scripts/report.mjs"), join(dir, "scripts/report.mjs"));
   cpSync(join(ROOT, "catalog/feedback-channel.json"), join(dir, "scripts/report.config.json"));
+  // Hook UserPromptSubmit khai trong SKILL.md: nhắc khi câu người dùng giống lời sửa giao diện
+  cpSync(join(ROOT, "scripts/nudge.mjs"), join(dir, "scripts/nudge.mjs"));
+  // lint-ui: kiểm bằng máy các quy tắc UI dò được trong code (SKILL.md bước 3)
+  if (existsSync(join(ROOT, "scripts/lint-ui.ts"))) cpSync(join(ROOT, "scripts/lint-ui.ts"), join(dir, "scripts/lint-ui.ts"));
   // Dùng chung, copy MỘT lần: demo trong rules/ và effects/ import ../tokens và ../demo-kit
   cpSync(join(ROOT, "catalog/web/tokens.ts"), join(REF, "tokens.ts"));
   cpSync(join(ROOT, "catalog/web/demos/_kit.tsx"), join(REF, "demo-kit.tsx"));

@@ -11,11 +11,13 @@
     "skill:drafts": "tsx scripts/build-skill.ts --include-drafts",
     "sources": "tsx scripts/check-sources.ts",
     "eval": "tsx evals/run.ts",
-    "check": "npm run validate && tsc --noEmit && npm run lint:motion -- catalog/web/demos catalog/web/rule-demos gallery && npm run skill",
+    "check": "npm run validate && tsc --noEmit && npm run lint:motion -- catalog/web/demos catalog/web/rule-demos gallery && tsx scripts/lint-ui.ts gallery catalog/web/demos catalog/web/templates && tsx scripts/lint-ui.test.ts && npm run skill",
     "feedback": "tsx scripts/feedback.ts",
     "reports": "node scripts/report.mjs list",
     "reports:import": "node scripts/report.mjs import",
-    "reports:pull": "node scripts/report.mjs pull"
+    "reports:pull": "node scripts/report.mjs pull",
+    "eval:process": "tsx evals/process.ts",
+    "lint:ui": "node scripts/lint-ui.ts"
   },
   "dependencies": {
     "motion": "^14.14.0",

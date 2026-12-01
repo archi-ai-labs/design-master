@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # visible-focus — Luôn thấy focus bàn phím đang ở đâu
-Điều khiển & nhận biết · Hướng dẫn sử dụng (usage guideline) · bắt buộc
+Điều khiển & nhận biết · Hướng dẫn sử dụng (usage guideline) · cố định (DESIGN.md không ghi đè được)
 
 > Phần tử đang nhận focus bàn phím luôn có vòng focus nhìn thấy rõ (:focus-visible). Không xoá outline mà không thay bằng gì. Focus không bị header dính hay lớp phủ che hết.
 
@@ -68,7 +68,7 @@ function Card({ scope }: { scope: string }) {
           style={{ justifySelf: "start", color: "var(--k-accent)", textDecoration: "underline", textUnderlineOffset: 2, borderRadius: 4 }}>Xem bản nháp</a>
         <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
           <button type="button" className={k.btnGhost} {...f(1)} style={{ padding: "8px 12px", fontSize: 13 }}>Yêu cầu sửa</button>
-          <button type="button" className={k.btn} {...f(2)} style={{ padding: "8px 12px", fontSize: 13 }}>✓ Duyệt bài</button>
+          <button type="button" className={k.btn} {...f(2)} style={{ padding: "8px 12px", fontSize: 13 }}><span aria-hidden="true">✓ </span>Duyệt bài</button>
         </div>
       </section>
       <p aria-hidden="true" className={k.muted} style={{ margin: 0, color: "#5b6170", display: "flex", alignItems: "center", gap: 6 }}>

@@ -5,6 +5,7 @@ rule: "Ảnh mang thông tin có alt nói đúng thông tin đó; ảnh là liê
 group: illustration
 kind: content
 strength: must
+scope: fixed
 origin: proposed
 components: [image, hero, button]
 interaction: static

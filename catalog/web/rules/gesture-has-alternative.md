@@ -5,6 +5,7 @@ rule: "Mọi thao tác kéo, vuốt, chụm đều làm được bằng một l�
 group: controls
 kind: guideline
 strength: must
+scope: fixed
 origin: proposed
 components: [list, card, sheet]
 interaction: tap

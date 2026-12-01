@@ -241,6 +241,7 @@ b { font-weight: 700; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 0; }
 .tag { font-size: 13px; font-weight: 700; padding: 2px 9px; border: 1.5px solid #000; line-height: 1.5; }
 .tag.must { background: #000; color: #fff; }
+.tag.fixed { border-style: double; border-width: 3px; padding: 1px 8px; }
 .tag.origin-proposed { border-style: dashed; }
 .tag.kind { border-color: var(--line); color: var(--ink-2); font-weight: 600; }
 .rule-page .rule-line { font-size: 21px; line-height: 1.45; font-weight: 500; padding-left: 18px; border-left: 6px solid #000; max-width: 58ch; }

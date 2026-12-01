@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # alt-text-for-meaning — Ảnh mang nghĩa có alt, ảnh trang trí alt=""
-Banner & minh hoạ · Nội dung & chữ (content design) · bắt buộc
+Banner & minh hoạ · Nội dung & chữ (content design) · cố định (DESIGN.md không ghi đè được)
 
 > Ảnh mang thông tin có alt nói đúng thông tin đó; ảnh là liên kết hay nút có alt nói nơi đến hoặc việc nó làm; ảnh chỉ để trang trí có alt="" để trình đọc màn hình bỏ qua.
 

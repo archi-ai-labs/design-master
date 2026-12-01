@@ -5,6 +5,7 @@ rule: "Chữ thường đạt tương phản ≥ 4.5:1 với nền, chữ lớn 
 group: color
 kind: guideline
 strength: must
+scope: fixed
 origin: proposed
 components: [input, button, list, badge]
 interaction: static

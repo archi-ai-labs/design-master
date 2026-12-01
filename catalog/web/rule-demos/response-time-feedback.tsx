@@ -23,7 +23,7 @@ function useJob(ms: number) {
 
 const row = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, minHeight: 36 } as const;
 const btn = { background: "var(--k-fg)", padding: "7px 12px", fontSize: 13, display: "inline-flex", alignItems: "center", gap: 6 } as const;
-const done = <span role="status" style={{ color: "var(--k-ok)", fontSize: 13, fontWeight: 600 }}>✓ Đã xong</span>;
+const done = <span role="status" style={{ color: "var(--k-ok)", fontSize: 13, fontWeight: 600 }}><span aria-hidden="true">✓ </span>Đã xong</span>;
 
 function Spinner() {
   const reduce = useReduced();

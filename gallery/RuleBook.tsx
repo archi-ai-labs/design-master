@@ -25,6 +25,7 @@ export function RulePage({ r, autoplay, forceReduce, runhead }: { r: Rule; autop
           <p className="runhead">{runhead}</p>
           <p className="tags">
             <span className={`tag ${r.strength}`}>{r.strength === "must" ? "Bắt buộc" : "Nên"}</span>
+            {r.scope === "fixed" && <span className="tag fixed" title="Trợ năng: DESIGN.md của dự án không ghi đè được">Cố định</span>}
             <span className={`tag origin-${r.origin}`}>{r.origin === "user" ? "Bạn đặt ra" : "Đề xuất từ chuẩn ngành"}</span>
             <span className="tag kind">{label("rule_kinds", r.kind).split(" (")[0]}</span>
           </p>

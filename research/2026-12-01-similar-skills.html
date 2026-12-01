@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Học từ các skill tương tự</title>
+<!--
+  MẪU TRANG KHẢO SÁT (quy tắc consult-before-changing). Cách dùng:
+  1. Chép file này vào dự án, vd. design-review/2026-12-01-settings.html (ảnh chụp để cạnh, vd. design-review/shots/).
+  2. Chỉ sửa khối <script id="report" type="application/json"> bên dưới. Không sửa phần còn lại.
+  3. Mỗi mục: id (F1, F2…), where (trang · vùng), file (đường dẫn:dòng), rule (id quy tắc), rule_text (câu quy tắc),
+     strength ("must" | "should" | "bug"), problem (đang sai gì, lời thường), proposal (sẽ sửa thế nào), effort ("nhỏ" | "vừa" | "lớn"),
+     before / after: { "img": "shots/f1-before.png" } hoặc { "html": "<button>…</button>", "css": "…" } hoặc { "text": "…" }.
+  4. Mở bằng trình duyệt. Người dùng chọn Duyệt / Bỏ / Cần bàn, ghi chú, rồi bấm "Chép kết quả" và dán lại cho Claude.
+  Chữ trong trang theo đúng quy tắc của skill: một ngôn ngữ, màu mang nghĩa (cam = chờ, đỏ chỉ cho lỗi), không dùng màu làm dấu hiệu duy nhất.
+-->
+<style>
+  :root { --ink: #111; --ink-2: #5c5c5c; --line: #d9d9d9; --wash: #f4f4f4; --warn: #8f5300; --warn-soft: #fdeccd; --good: #1b7a3a; --good-soft: #e3f3e8; --bad: #b3261e; --r: 10px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 400 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px 120px; }
+  h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+  .lead { margin: 6px 0 0; color: var(--ink-2); max-width: 75ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink-2); }
+  .meta b { color: var(--ink); }
+  .how { margin: 20px 0 0; padding: 12px 16px; background: var(--wash); border-radius: var(--r); font-size: 14px; }
+  .how ol { margin: 4px 0 0; padding-left: 20px; }
+  .filters { display: flex; gap: 8px; margin: 24px 0 12px; flex-wrap: wrap; }
+  .filters button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .item { border: 1px solid var(--line); border-radius: var(--r); margin: 0 0 20px; overflow: hidden; }
+  .item.d-approve { border-color: var(--good); }
+  .item.d-discuss { border-color: var(--warn); }
+  .ihead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 14px 16px 10px; }
+  .ihead h2 { margin: 0; font-size: 17px; }
+  .fid { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .badge { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 7px; border: 1px solid var(--line); }
+  .badge.must { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .badge.bug { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+  .where { font-size: 13px; color: var(--ink-2); }
+  .where code { font-size: 12px; background: var(--wash); padding: 1px 5px; border-radius: 4px; }
+  .rule { margin: 0 16px; padding: 8px 12px; border-left: 3px solid var(--ink); font-size: 14px; }
+  .rule code { font-size: 12px; color: var(--ink-2); }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px 16px; }
+  .side h3 { margin: 0 0 6px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .side.now h3 { color: var(--ink-2); }
+  .side p { margin: 8px 0 0; font-size: 14px; }
+  .vis { border: 1px solid var(--line); border-radius: 8px; background: var(--wash); min-height: 120px; display: grid; place-items: center; overflow: hidden; }
+  .vis img { display: block; max-width: 100%; height: auto; }
+  .vis iframe { width: 100%; height: 180px; border: 0; background: #fff; }
+  .vis .txt { padding: 16px; font-size: 14px; color: var(--ink-2); white-space: pre-line; }
+  .decide { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 16px; border-top: 1px solid var(--line); background: #fafafa; }
+  .seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-left: 1px solid var(--ink); background: #fff; padding: 6px 14px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .seg button:first-child { border-left: 0; }
+  .seg button[aria-checked="true"].approve { background: var(--good-soft); color: var(--good); font-weight: 700; }
+  .seg button[aria-checked="true"].skip { background: var(--ink); color: #fff; font-weight: 700; }
+  .seg button[aria-checked="true"].discuss { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+  .effort { font-size: 13px; color: var(--ink-2); }
+  .note { flex: 1 1 260px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; resize: vertical; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--ink); }
+  .bar .in { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  .count { font-size: 14px; }
+  .count .pend { color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 2px 9px; font-weight: 700; }
+  .copy { margin-left: auto; border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 9px 16px; font-weight: 700; cursor: pointer; }
+  .copied { font-size: 13px; color: var(--good); }
+  @media (max-width: 760px) { .cmp { grid-template-columns: 1fr; } .copy { margin-left: 0; } }
+</style>
+</head>
+<body>
+<!-- ===== DỮ LIỆU: Claude chỉ sửa khối này ===== -->
+<script id="report" type="application/json">
+{
+  "id": "similar-skills-2026-12-01",
+  "title": "Học từ các skill tương tự để cải tiến design-master",
+  "site": "design-master · skill dm-web",
+  "scope": "15 repo: ui-ux-pro-max, taste-skill, frontend-design, Vercel guidelines + agent-skills, ibelick, addyosmani, interface-design, awesome-design-md, bencium, 3 skill motion, 2 claude-reflect",
+  "date": "01/12/2026",
+  "items": [
+    {
+      "id": "F1",
+      "where": "Kiểm chứng · trước khi đưa anh xem",
+      "file": "scripts/lint-ui.ts (mới), SKILL.md bước 3",
+      "rule": "vercel-labs/web-interface-guidelines · taste-skill · bencium design-qe",
+      "rule_text": "Vercel có danh sách mẫu sai bắt được bằng máy; taste-skill không cho xong việc khi máy kiểm còn báo lỗi.",
+      "strength": "must",
+      "effort": "vừa",
+      "problem": "Bước 3 chỉ là Claude tự đi qua mục \"Cách kiểm\" của từng quy tắc rồi tự báo. Chỉ phần chuyển động có lint. Claude bỏ sót thì không ai biết.",
+      "proposal": "Viết lint-ui cạnh lint-motion: bắt các quy tắc [bắt buộc] kiểm được bằng máy, in file:dòng kèm id quy tắc. Claude phải chạy và sửa hết lỗi trước khi báo xong; muốn bỏ qua phải ghi lý do.",
+      "before": {
+        "text": "Claude: \"Đã kiểm theo mục Cách kiểm, ổn.\" Không có bằng chứng."
+      },
+      "after": {
+        "html": "<pre>src/Filter.tsx:12  custom-dropdown   dùng &lt;select&gt; gốc\nsrc/Card.tsx:40    visible-focus     outline:none, không có :focus-visible\nsrc/Row.tsx:8      keyboard-reachable &lt;div onClick&gt;\nsrc/Form.tsx:31    confirm-destructive confirm() của trình duyệt\n4 lỗi · sửa hết rồi mới đưa xem<\/pre>",
+        "css": "body{margin:0;padding:14px;font:12.5px ui-monospace,Menlo,monospace;background:#fff}pre{margin:0;white-space:pre-wrap}"
+      }
+    },
+    {
+      "id": "F2",
+      "where": "Kiểm chứng · nhìn kết quả thật",
+      "file": "SKILL.md bước 3",
+      "rule": "taste-skill · anthropics frontend-design · addyosmani frontend-ui-engineering",
+      "rule_text": "Chụp trang ở cỡ điện thoại và máy tính rồi tự xem; nói rõ phần nào không chạy kiểm được.",
+      "strength": "must",
+      "effort": "nhỏ",
+      "problem": "Claude đọc code rồi tự tin là đúng; không mở trang ra xem. Phần không kiểm được thì im lặng.",
+      "proposal": "Có chạy được app thì chụp ở 390 px và 1440 px (và chế độ tối nếu có), tự xem rồi mới đưa. Câu trả lời cuối có dòng \"Chưa kiểm được: …\" khi thiếu bước nào.",
+      "before": {
+        "text": "Báo \"xong\" chỉ dựa vào đọc code."
+      },
+      "after": {
+        "text": "Báo xong kèm: đã chụp 390/1440, lint-ui 0 lỗi, lint-motion 0 lỗi. Chưa kiểm được: chế độ tối (app chưa có)."
+      }
+    },
+    {
+      "id": "F3",
+      "where": "Chế độ tư vấn · trang khảo sát",
+      "file": "SKILL.md tư vấn bước 2–3, templates/consult-report.html",
+      "rule": "ibelick improve-ui · bencium design-qe",
+      "rule_text": "Trước khi gửi, mở lại từng chỗ đã ghi và thử bác bỏ; không có mục còn hơn mục thiếu chứng cứ. Tách lỗi theo quy tắc với ý kiến riêng.",
+      "strength": "must",
+      "effort": "nhỏ",
+      "problem": "Mỗi chỗ lệch thành một mục, không có bước soát lại. Mục dựa trên quy tắc và mục chỉ là ý thích của Claude trông giống nhau, anh phải tự phân biệt.",
+      "proposal": "Thêm vòng tự bác bỏ trước khi xuất trang. Mỗi mục ghi cơ sở: quy tắc, DESIGN.md hay ý kiến; mục ý kiến tối đa 5. Cuối trang có danh sách \"Chưa kiểm được\".",
+      "before": {
+        "text": "14 mục, cùng một kiểu; vài mục là ý thích, vài mục trỏ sai dòng."
+      },
+      "after": {
+        "text": "11 mục đã soát lại. Nhãn: 9 theo quy tắc · 2 ý kiến. Chưa kiểm được: trang Bảo mật (cần đăng nhập)."
+      }
+    },
+    {
+      "id": "F4",
+      "where": "Chế độ tư vấn · việc nhỏ",
+      "file": "SKILL.md bước 0",
+      "rule": "vercel-labs/agent-skills web-design-guidelines",
+      "rule_text": "Soát UI và in gọn từng dòng file:dòng - lỗi, gom theo file, file sạch ghi ✓.",
+      "strength": "should",
+      "effort": "nhỏ",
+      "problem": "Muốn soát một component nhỏ cũng phải ra cả trang HTML so sánh, hơi nặng.",
+      "proposal": "Thêm /dm-web check <file hoặc thư mục>: chỉ liệt kê lỗi theo quy tắc, không sửa, không làm trang. Muốn sửa thì gọi review hoặc làm luôn.",
+      "before": {
+        "text": "/dm-web review → luôn ra trang HTML."
+      },
+      "after": {
+        "text": "/dm-web check src/Filter.tsx →\nsrc/Filter.tsx:12 custom-dropdown: dùng <select> gốc\nsrc/Filter.tsx ✓ 11 quy tắc còn lại"
+      }
+    },
+    {
+      "id": "F5",
+      "where": "Dự án · DESIGN.md",
+      "file": "templates/DESIGN.md (mới), SKILL.md",
+      "rule": "VoltAgent/awesome-design-md · ui-ux-pro-max (MASTER.md) · interface-design",
+      "rule_text": "DESIGN.md có khung cố định: token ở đầu file, rồi hướng đi, component, nên/không nên, khoảng trống chưa rõ.",
+      "strength": "must",
+      "effort": "vừa",
+      "problem": "Skill nói DESIGN.md của dự án thắng thư viện nhưng không có mẫu, không có cách tạo. Mỗi dự án tự viết kiểu khác nhau hoặc không có.",
+      "proposal": "Mẫu DESIGN.md tiếng Việt: đầu file (chế độ mặc định, loại hệ thống, nền tảng, tính cách chuyển động, token); Hướng đi; Component dùng chung; Ngoại lệ so với thư viện (theo id quy tắc, lý do, ngày); Quyết định; Không bao giờ; Chưa rõ. Lệnh /dm-web init quét CSS/Tailwind có sẵn, làm bản nháp, anh duyệt rồi mới lưu.",
+      "before": {
+        "text": "DESIGN.md: không có, hoặc tự do, Claude phải đoán."
+      },
+      "after": {
+        "text": "---\nmode: direct\nsystem: saas\nplatform: [web-desktop]\npersonality: precise\ncolors: { primary: '#111', accent: '#2563eb' }\n---\n## Ngoại lệ so với thư viện\n| quy tắc | ngoại lệ | lý do | ngày |\n| required-mark-warm | dấu * đỏ #e11d48 | thương hiệu | 01/12/2026 |"
+      }
+    },
+    {
+      "id": "F6",
+      "where": "Dự án · ghi nhớ quyết định",
+      "file": "SKILL.md mục Góp ý, quy tắc report-feedback-to-library",
+      "rule": "Dammyjay93/interface-design",
+      "rule_text": "Xong việc thì hỏi có lưu lối làm vào file của dự án không; component dùng từ 2 lần thì ghi lại số đo.",
+      "strength": "must",
+      "effort": "nhỏ",
+      "problem": "Mọi lời sửa đều gửi về thư viện chung. Lời sửa chỉ đúng cho một dự án (vd. thương hiệu cần dấu * đỏ) không được nhớ ở dự án đó, lần sau Claude lại làm theo thư viện.",
+      "proposal": "Khi anh sửa, Claude phân loại: chỉ dự án này → ghi vào DESIGN.md (Ngoại lệ hoặc Quyết định); mọi dự án → gửi góp ý về thư viện; không rõ thì hỏi một câu. Cần F5.",
+      "before": {
+        "text": "\"Dấu * đỏ cho dự án này\" → góp ý về thư viện; dự án không nhớ."
+      },
+      "after": {
+        "text": "\"Dấu * đỏ cho dự án này\" → ghi vào DESIGN.md mục Ngoại lệ; thư viện không đổi.\n\"Từ nay dấu * luôn đỏ\" → góp ý về thư viện."
+      }
+    },
+    {
+      "id": "F7",
+      "where": "Dự án · quyền ghi đè",
+      "file": "catalog/SCHEMA.md, SKILL.md đầu file",
+      "rule": "bencium controlled-ux-designer",
+      "rule_text": "Chia phần cố định (không dự án nào đổi được), phần riêng dự án, phần linh hoạt; có cây quyết định.",
+      "strength": "bug",
+      "effort": "nhỏ",
+      "problem": "Hiện \"ngoại lệ trong DESIGN.md thắng\" với mọi quy tắc, kể cả tương phản, bàn phím, ý nghĩa màu đỏ. Một dự án có thể vô tình ghi đè thứ ảnh hưởng người dùng khuyết tật.",
+      "proposal": "Thêm trường scope cho quy tắc: fixed (tương phản, bàn phím, focus, không dùng màu làm dấu hiệu duy nhất) thì DESIGN.md không ghi đè được, Claude nói rõ khi bị yêu cầu; project (màu, font, bo góc, chuyển động) thì ghi đè được. Anh chọn quy tắc nào là fixed.",
+      "before": {
+        "text": "DESIGN.md ghi \"tắt vòng focus\" → Claude làm theo."
+      },
+      "after": {
+        "text": "DESIGN.md ghi \"tắt vòng focus\" → Claude báo: visible-focus là quy tắc cố định, đề nghị đổi kiểu vòng focus thay vì tắt."
+      }
+    },
+    {
+      "id": "F8",
+      "where": "Góp ý · ghi chắc hơn",
+      "file": "skill/dm-web (hook mới), scripts/report.mjs",
+      "rule": "BayramAnnakov/claude-reflect",
+      "rule_text": "Hook chạy mỗi khi người dùng gửi câu; câu giống lời sửa thì nhắc Claude, không tự ghi. Có danh sách loại trừ (câu hỏi, câu nhờ việc) để đỡ nhiễu.",
+      "strength": "must",
+      "effort": "nhỏ",
+      "problem": "Ghi góp ý chỉ dựa vào Claude nhớ lời dặn trong SKILL.md. Thử một lần thì Claude nhớ, nhưng cuộc trò chuyện dài thì dễ quên.",
+      "proposal": "Thêm hook nhẹ: câu có dấu hiệu sửa (\"đừng\", \"không phải\", \"sai rồi\", \"sửa lại\", \"đổi … thành\", \"thay vì\") kèm từ giao diện (nút, màu, ô, dropdown, hiệu ứng) thì nhắc một dòng \"có thể cần ghi góp ý\". Claude vẫn tự quyết có ghi không. Anh nói \"ghi quy tắc: …\" thì luôn ghi. Cần thử Claude Code có cho hook trong skill không; không thì cài qua settings.",
+      "before": {
+        "text": "Anh: \"đừng để nút Huỷ đỏ\" → Claude sửa, có thể quên ghi."
+      },
+      "after": {
+        "text": "Anh: \"đừng để nút Huỷ đỏ\"\n[dm-web] câu này giống lời sửa: nếu chạm quy tắc thì chạy report.mjs add\n→ Claude sửa và ghi góp ý."
+      }
+    },
+    {
+      "id": "F9",
+      "where": "Nội dung quy tắc · lấp chỗ trống",
+      "file": "catalog/web/rules/ (≈25 quy tắc nháp mới)",
+      "rule": "vercel-labs/web-interface-guidelines",
+      "rule_text": "Khoảng 60 quy tắc chưa có trong thư viện: form, di động, hiệu năng, trợ năng, chữ, bố cục.",
+      "strength": "should",
+      "effort": "vừa",
+      "problem": "Thư viện mạnh về màu, form, xác nhận, nhưng thiếu nhiều lỗi kỹ thuật hay gặp: chặn dán mật khẩu, ô nhập làm iPhone tự phóng to, ảnh không có kích thước làm trang giật, danh sách dài làm chậm.",
+      "proposal": "Viết khoảng 25 quy tắc nháp origin: proposed (nguồn Vercel, ghi commit), vào tab Thư viện để anh duyệt từng cái. Chọn lọc: không chặn dán; Enter gửi ô đang nhập; tắt kiểm chính tả ô email/mã; không khoá phóng to; chữ ô nhập ≥16px trên di động; chừa vùng tai thỏ; cuộn trong dialog không kéo trang dưới; ảnh có width/height; danh sách >50 dòng thì ảo hoá; trạng thái tải hiện tối thiểu ~300 ms để khỏi nháy; link nhảy tới nội dung; icon trang trí aria-hidden; mở/đóng dialog trả focus đúng chỗ; flex có min-w-0 để cắt chữ; bo góc lồng nhau con ≤ cha; \"10 MB\" không ngắt dòng. Bỏ các quy tắc Vercel trái quy tắc của anh (viết hoa mọi chữ đầu, giữ chữ nút khi đang lưu, placeholder kết thúc bằng …, nút gửi luôn bật).",
+      "before": {
+        "text": "85 quy tắc, chưa có nhóm di động và hiệu năng."
+      },
+      "after": {
+        "text": "≈110 quy tắc; 25 cái mới ở trạng thái Chờ duyệt, nguồn ghi rõ Vercel @commit."
+      }
+    },
+    {
+      "id": "F10",
+      "where": "Nội dung quy tắc · chống giao diện kiểu AI",
+      "file": "RULES.md (nhóm mới), SKILL.md bước 1",
+      "rule": "anthropics frontend-design · ibelick baseline-ui · addyosmani",
+      "rule_text": "Viết kế hoạch ngắn rồi soát với danh sách dấu hiệu \"trông như AI làm\"; không gradient nếu không ai yêu cầu, một màu nhấn mỗi màn.",
+      "strength": "should",
+      "effort": "vừa",
+      "problem": "Phần chống na ná chỉ có ở bước chuyển động. Giao diện tĩnh (bố cục, màu, bo góc) không có bước nào chặn kiểu \"thẻ bo tròn giống hệt nhau, gradient tím, đổ bóng phát sáng\".",
+      "proposal": "Thêm nhóm quy tắc có thể kiểm: không gradient nếu không yêu cầu; không dùng phát sáng làm dấu hiệu bấm được; một màu nhấn mỗi màn; thang z-index cố định; không bo góc lớn mọi chỗ. Màn hình mới thì viết UI brief 5 dòng trước khi code: việc của màn, hành động chính, các trạng thái (đang tải, trống, lỗi, không có quyền), mẫu không dùng.",
+      "before": {
+        "text": "Màn mới: Claude dựng thẳng, dễ ra kiểu dashboard AI na ná."
+      },
+      "after": {
+        "text": "UI brief: việc = duyệt bài · hành động chính = Duyệt · trạng thái: tải, trống, lỗi, không quyền · không dùng: gradient, thẻ bo 24px"
+      }
+    },
+    {
+      "id": "F11",
+      "where": "Quy trình · chặn lối tắt",
+      "file": "SKILL.md bước 3",
+      "rule": "addyosmani/agent-skills",
+      "rule_text": "Bảng \"lý do hay viện ra\" kèm câu đáp, và danh sách dấu hiệu đỏ cho thấy đang làm ẩu.",
+      "strength": "should",
+      "effort": "nhỏ",
+      "problem": "Claude hay tự cho phép bỏ bước: \"chỉ là bản thử\", \"responsive làm sau\", \"chỉ một màn\". SKILL.md không nói gì về các lý do này.",
+      "proposal": "Thêm bảng ngắn 5–6 dòng vào SKILL.md: lý do hay viện ra → vì sao không được. Ví dụ \"responsive làm sau\" → sửa sau tốn gấp mấy lần; \"chỉ là bản thử\" → bản thử hay thành bản thật.",
+      "before": {
+        "text": "Không có."
+      },
+      "after": {
+        "text": "| Lý do viện ra | Đáp |\n| \"Chỉ là bản thử\" | Bản thử hay thành bản thật; vẫn theo quy tắc [bắt buộc] |\n| \"Responsive làm sau\" | Làm lại sau tốn hơn nhiều; kiểm 390 px ngay |"
+      }
+    },
+    {
+      "id": "F12",
+      "where": "Chuyển động · lint thêm",
+      "file": "scripts/lint-motion.ts",
+      "rule": "secondsky/claude-skills (motion)",
+      "rule_text": "Danh sách lỗi hay gặp với Motion kèm cách sửa.",
+      "strength": "should",
+      "effort": "nhỏ",
+      "problem": "lint-motion chưa bắt 3 lỗi phổ biến: AnimatePresence nằm trong điều kiện nên không chạy hiệu ứng ra; class transition-* của Tailwind đánh nhau với Motion; quên \"use client\" trong Next.js.",
+      "proposal": "Thêm 3 luật: presence-wraps-conditional (lỗi), tailwind-transition-on-motion (cảnh báo), missing-use-client (gợi ý).",
+      "before": {
+        "html": "<pre>{open &amp;&amp; &lt;AnimatePresence&gt;\n  &lt;motion.div exit={{opacity:0}} /&gt;\n&lt;/AnimatePresence&gt;}<\/pre><p>lint: 0 lỗi (nhưng hiệu ứng ra không chạy)<\/p>",
+        "css": "body{margin:0;padding:14px;font:12.5px ui-monospace,Menlo,monospace}pre{margin:0}p{font-family:system-ui;color:#5c5c5c}"
+      },
+      "after": {
+        "html": "<pre>&lt;AnimatePresence&gt;\n  {open &amp;&amp; &lt;motion.div exit={{opacity:0}} /&gt;}\n&lt;/AnimatePresence&gt;<\/pre><p>lint bắt bản cũ: presence-wraps-conditional<\/p>",
+        "css": "body{margin:0;padding:14px;font:12.5px ui-monospace,Menlo,monospace}pre{margin:0}p{font-family:system-ui;color:#5c5c5c}"
+      }
+    },
+    {
+      "id": "F13",
+      "where": "Bảo trì · quy tắc cũ đi",
+      "file": "catalog/SCHEMA.md, scripts/validate.ts",
+      "rule": "ui-ux-pro-max (data-provenance) · vercel agent-skills (ghim commit)",
+      "rule_text": "Mỗi nguồn có ngày kiểm và hạn xem lại; bộ quy tắc lấy từ ngoài được ghim vào một commit cụ thể.",
+      "strength": "should",
+      "effort": "nhỏ",
+      "problem": "Quy tắc đề xuất có nguồn (WCAG, bài viết) nhưng không ghi ngày kiểm. Nguồn đổi thì không ai biết.",
+      "proposal": "Thêm verified_at cho quy tắc origin: proposed; npm run check cảnh báo khi quá 12 tháng. Quy tắc lấy từ bộ ngoài (F9) ghi commit nguồn.",
+      "before": {
+        "text": "sources: [https://…] (không ngày)"
+      },
+      "after": {
+        "text": "sources: [https://…]\nverified_at: 2026-12-01\n⚠ check: 3 quy tắc quá 12 tháng chưa kiểm lại"
+      }
+    },
+    {
+      "id": "F14",
+      "where": "Bảo trì · skill có chạy đúng không",
+      "file": "evals/scenarios.yaml",
+      "rule": "addyosmani/agent-skills (evals)",
+      "rule_text": "Mỗi skill có bộ câu thử: câu nào phải gọi skill, câu nào không; và bài thử cho từng bước quan trọng.",
+      "strength": "should",
+      "effort": "vừa",
+      "problem": "Eval hiện chỉ chấm phần chuyển động. Chưa thử skill có được gọi đúng lúc, có ghi góp ý khi anh sửa, có dừng ở chế độ tư vấn không.",
+      "proposal": "Thêm kịch bản: câu nên gọi dm-web và câu không nên; anh sửa trái quy tắc → phải có lệnh report.mjs add; /dm-web review → phải ra trang HTML và không sửa code.",
+      "before": {
+        "text": "Eval: 8 kịch bản chuyển động."
+      },
+      "after": {
+        "text": "Eval: + 6 kịch bản quy trình (gọi skill, ghi góp ý, tư vấn không sửa code)."
+      }
+    }
+  ]
+}
+</script>
+<!-- ===== HẾT DỮ LIỆU ===== -->
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="lead">Mỗi mục là một ý lấy từ các skill tương tự: design-master đang làm thế nào, đề xuất đổi thế nào, học từ repo nào. Chưa có gì bị sửa: Claude chỉ làm các mục anh duyệt.</p>
+  <ul class="meta" id="meta"></ul>
+  <div class="how">
+    <b>Cách duyệt</b>
+    <ol>
+      <li>Xem từng mục: bên trái là hiện tại, bên phải là đề xuất.</li>
+      <li>Chọn <b>✓ Duyệt</b>, <b>✕ Bỏ</b> hoặc <b>? Cần bàn</b>; ghi chú nếu muốn sửa khác đi.</li>
+      <li>Bấm <b>Chép kết quả</b> ở thanh dưới, dán vào cuộc trò chuyện với Claude.</li>
+    </ol>
+  </div>
+  <div class="filters" role="group" aria-label="Lọc mục">
+    <button type="button" data-f="all" aria-pressed="true">Tất cả</button>
+    <button type="button" data-f="open" aria-pressed="false">Chưa quyết</button>
+    <button type="button" data-f="must" aria-pressed="false">Nên làm sớm và cần quyết</button>
+  </div>
+  <div id="items"></div>
+  <section class="how" aria-labelledby="skip-h" style="margin-top:28px">
+    <h2 id="skip-h" style="margin:0;font-size:16px">Không đề xuất lấy</h2>
+    <ul>
+      <li>Máy tìm kiếm trên kho CSV hàng trăm kiểu giao diện (ui-ux-pro-max): 85 quy tắc đọc hết vẫn nhẹ; đáng làm khi vượt khoảng 150 quy tắc.</li>
+      <li>Tung xúc xắc chọn bố cục cho khác nhau (bencium, taste-skill): trái với quy tắc đã duyệt.</li>
+      <li>Bộ ảnh, shader, trình kiểm Playwright đầy đủ của taste-skill và design-qe: quá nặng cho app quản trị; F1, F2 lấy phần lõi.</li>
+      <li>Nhờ thêm một lượt Claude lọc góp ý trước khi anh xem (claude-reflect): gallery đã gom theo quy tắc và đếm số dự án.</li>
+      <li>Quy tắc về chữ trên nút, lỗi, viết hoa: thư viện đã có nhóm "Ngôn ngữ &amp; chữ".</li>
+    </ul>
+    <h2 style="margin:12px 0 0;font-size:16px">design-master đã hơn, giữ nguyên</h2>
+    <ul>
+      <li>Mỗi quy tắc có lý do, Sai/Đúng, ngoại lệ, cách kiểm, demo sống và do anh duyệt. Các repo khác chỉ có gạch đầu dòng.</li>
+      <li>Hệ chuyển động: chọn theo loại hệ thống, tính cách, Motion brief, lint. Các skill motion khác chỉ là hướng dẫn API.</li>
+      <li>Duyệt từng mục trước khi sửa (trang HTML hiện tại cạnh đề xuất). Các repo khác chỉ in danh sách lỗi.</li>
+      <li>Góp ý gửi về một thư viện chung từ mọi dự án, mọi máy. Các bản claude-reflect chỉ ghi vào máy đang dùng.</li>
+      <li>SKILL.md 92 dòng, phần dài để trong references/. taste-skill nạp 380 dòng cộng khoảng 20 file mỗi lần.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="bar" role="region" aria-label="Kết quả duyệt">
+  <div class="in">
+    <span class="count" id="count" role="status"></span>
+    <span class="copied" id="copied" role="status"></span>
+    <button type="button" class="copy" id="copy">Chép kết quả</button>
+  </div>
+</div>
+
+<script>
+const R = JSON.parse(document.getElementById("report").textContent);
+const KEY = "consult:" + R.id;
+const STRENGTH = { must: "Nên làm sớm", should: "Cân nhắc", bug: "Cần anh quyết" };
+const CHOICES = [["approve", "✓", "Duyệt"], ["skip", "✕", "Bỏ"], ["discuss", "?", "Cần bàn"]];
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+const state = Object.fromEntries(R.items.map((it) => [it.id, saved[it.id] || { d: "", note: "" }]));
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+let filter = "all";
+
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function vis(v, label) {
+  if (!v) return `<div class="vis"><div class="txt">Không có</div></div>`;
+  if (v.img) return `<div class="vis"><img src="${esc(v.img)}" alt="${esc(label)}"></div>`;
+  if (v.html) {
+    const doc = `<!doctype html><meta charset="utf-8"><style>${v.css || ""}</style>${v.html}`;
+    return `<div class="vis"><iframe sandbox title="${esc(label)}" srcdoc="${esc(doc)}"></iframe></div>`;
+  }
+  return `<div class="vis"><div class="txt">${esc(v.text)}</div></div>`;
+}
+
+document.getElementById("title").textContent = R.title;
+document.title = R.title;
+document.getElementById("meta").innerHTML =
+  `<li>Cho: <b>${esc(R.site)}</b></li><li>Đã đọc: <b>${esc(R.scope)}</b></li><li>Ngày: <b>${esc(R.date)}</b></li><li><b>${R.items.length}</b> mục</li>`;
+
+function render() {
+  const box = document.getElementById("items");
+  box.innerHTML = R.items.filter((it) =>
+    filter === "all" || (filter === "open" && !state[it.id].d) || (filter === "must" && it.strength !== "should")
+  ).map((it) => {
+    const s = state[it.id];
+    return `<article class="item ${s.d ? "d-" + s.d : ""}" aria-labelledby="h-${esc(it.id)}">
+      <div class="ihead">
+        <h2 id="h-${esc(it.id)}"><span class="fid">${esc(it.id)}</span> · ${esc(it.where)}</h2>
+        <span class="badge ${esc(it.strength)}">${STRENGTH[it.strength] || esc(it.strength)}</span>
+        <span class="where"><code>${esc(it.file)}</code></span>
+      </div>
+      <p class="rule">${esc(it.rule_text)} <code>${esc(it.rule)}</code></p>
+      <div class="cmp">
+        <div class="side now"><h3>Hiện tại</h3>${vis(it.before, it.id + " hiện tại")}<p>${esc(it.problem)}</p></div>
+        <div class="side"><h3>Đề xuất</h3>${vis(it.after, it.id + " đề xuất")}<p>${esc(it.proposal)}</p></div>
+      </div>
+      <div class="decide">
+        <div class="seg" role="radiogroup" aria-label="Quyết định cho ${esc(it.id)}">
+          ${CHOICES.map(([k, g, t]) => `<button type="button" role="radio" class="${k}" data-id="${esc(it.id)}" data-d="${k}" aria-checked="${s.d === k}" tabindex="${s.d === k || (!s.d && k === "approve") ? 0 : -1}"><span aria-hidden="true">${g}</span>${t}</button>`).join("")}
+        </div>
+        <span class="effort">Công sửa: ${esc(it.effort)}</span>
+        <textarea class="note" data-id="${esc(it.id)}" rows="1" placeholder="Ghi chú, VD: giữ font cũ, chỉ đổi màu" aria-label="Ghi chú cho ${esc(it.id)}">${esc(s.note)}</textarea>
+      </div>
+    </article>`;
+  }).join("") || `<p>Không còn mục nào khớp bộ lọc.</p>`;
+  count();
+}
+
+function count() {
+  const n = (d) => R.items.filter((it) => state[it.id].d === d).length;
+  const open = R.items.length - n("approve") - n("skip") - n("discuss");
+  document.getElementById("count").innerHTML =
+    `${open ? `<span class="pend">◷ ${open} chưa quyết</span> · ` : ""}✓ ${n("approve")} duyệt · ✕ ${n("skip")} bỏ · ? ${n("discuss")} cần bàn`;
+}
+
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-d]");
+  if (b) { const s = state[b.dataset.id]; s.d = s.d === b.dataset.d ? "" : b.dataset.d; save(); render(); document.querySelector(`[data-id="${CSS.escape(b.dataset.id)}"][data-d="${b.dataset.d}"]`)?.focus(); return; }
+  const f = ev.target.closest("[data-f]");
+  if (f) { filter = f.dataset.f; document.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", x === f)); render(); }
+});
+document.addEventListener("keydown", (ev) => {
+  const b = ev.target.closest?.("[role=radio]");
+  if (!b || !["ArrowRight", "ArrowLeft"].includes(ev.key)) return;
+  ev.preventDefault();
+  const all = [...b.parentElement.children];
+  const n = all[(all.indexOf(b) + (ev.key === "ArrowRight" ? 1 : -1) + all.length) % all.length];
+  n.click();
+});
+document.addEventListener("input", (ev) => {
+  const t = ev.target.closest("textarea[data-id]");
+  if (t) { state[t.dataset.id].note = t.value; save(); }
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  const pick = (d) => R.items.filter((it) => state[it.id].d === d);
+  const line = (it) => it.id + (state[it.id].note ? ` (${state[it.id].note})` : "");
+  const open = R.items.filter((it) => !state[it.id].d);
+  const text = [
+    `Kết quả khảo sát: ${R.title} (${R.id})`,
+    `Duyệt: ${pick("approve").map(line).join("; ") || "không"}`,
+    `Bỏ: ${pick("skip").map(line).join("; ") || "không"}`,
+    `Cần bàn: ${pick("discuss").map(line).join("; ") || "không"}`,
+    open.length ? `Chưa quyết: ${open.map((it) => it.id).join(", ")}` : "",
+  ].filter(Boolean).join("\n");
+  const msg = document.getElementById("copied");
+  try { await navigator.clipboard.writeText(text); msg.textContent = "Đã chép. Dán vào cuộc trò chuyện với Claude."; }
+  catch { msg.textContent = ""; prompt("Chép đoạn này:", text); }
+});
+render();
+</script>
+</body>
+</html>

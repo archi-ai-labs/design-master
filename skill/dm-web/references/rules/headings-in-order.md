@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # headings-in-order — Tiêu đề là thẻ heading thật, đúng cấp
-Thứ bậc & định hướng · Hướng dẫn sử dụng (usage guideline) · bắt buộc
+Thứ bậc & định hướng · Hướng dẫn sử dụng (usage guideline) · cố định (DESIGN.md không ghi đè được)
 
 > Chữ trông như tiêu đề phải là thẻ h1–h6 thật. h1 là tên trang, phần dùng h2, phần con h3, tránh nhảy cấp. Chọn cấp theo cấu trúc, chỉnh cỡ chữ bằng CSS.
 

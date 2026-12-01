@@ -5,6 +5,7 @@ rule: "Chuyển động chỉ để giải thích thay đổi hoặc phản hồ
 group: feedback
 kind: guideline
 strength: must
+scope: fixed
 origin: proposed
 components: [page, list, hero]
 interaction: tap

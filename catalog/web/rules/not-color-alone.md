@@ -5,6 +5,7 @@ rule: "Màu không được là dấu hiệu duy nhất. Trạng thái dùng ico
 group: color
 kind: guideline
 strength: must
+scope: fixed
 origin: proposed
 components: [badge, list, input, chart]
 interaction: hover

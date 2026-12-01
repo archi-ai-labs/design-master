@@ -10,7 +10,8 @@ Người dùng: “Bổ sung thêm cơ chế góp ý tự phát triển cho tôi
 - **Liên quan:** `consult-before-changing`, `mock-options-on-reject`
 
 ## Quy tắc
-- Ghi **một góp ý** khi gặp một trong bốn tín hiệu, ở bất kỳ dự án nào đang dùng skill:
+- Trước hết phân loại: lời sửa **chỉ đúng cho dự án này** (thương hiệu, khách hàng, "dự án này") thì ghi vào `DESIGN.md` của dự án, mục "Ngoại lệ so với thư viện" hoặc "Quyết định", không gửi về thư viện. Lời sửa cho **mọi dự án** mới gửi góp ý. Không rõ thì hỏi một câu.
+- Ghi **một góp ý** về thư viện khi gặp một trong bốn tín hiệu, ở bất kỳ dự án nào đang dùng skill:
   - `change`: người dùng sửa lại hoặc chê thứ Claude làm theo một quy tắc ("nút Huỷ đừng để đỏ").
   - `new`: người dùng nêu một sở thích, một lối làm mà thư viện chưa có quy tắc nào.
   - `conflict`: hai quy tắc chọi nhau, hoặc quy tắc chọi DESIGN.md của dự án theo cách DESIGN.md không ghi ngoại lệ.

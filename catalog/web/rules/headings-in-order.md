@@ -5,6 +5,7 @@ rule: "Chữ trông như tiêu đề phải là thẻ h1–h6 thật. h1 là tê
 group: hierarchy
 kind: guideline
 strength: must
+scope: fixed
 origin: proposed
 components: [page, card, hero]
 interaction: static

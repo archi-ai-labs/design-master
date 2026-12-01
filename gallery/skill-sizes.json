@@ -2,14 +2,14 @@
  "skill": "dm-web",
  "always": {
   "file": "SKILL.md",
-  "bytes": 11416,
-  "chars": 9546,
-  "lines": 92
+  "bytes": 15724,
+  "chars": 13080,
+  "lines": 130
  },
  "perTask": {
   "file": "references/RULES.md",
-  "bytes": 23762,
-  "chars": 18858,
+  "bytes": 24018,
+  "chars": 19039,
   "lines": 120
  },
  "motion": {
@@ -20,13 +20,13 @@
  },
  "rules": {
   "count": 85,
-  "bytes": 645993,
-  "chars": 573372
+  "bytes": 646802,
+  "chars": 574010
  },
  "effects": {
   "count": 53,
-  "bytes": 473073,
-  "chars": 414495
+  "bytes": 473402,
+  "chars": 414821
  },
  "foundations": {
   "count": 5,
@@ -45,9 +45,9 @@
    "detailChars": 4415
   },
   "alt-text-for-meaning": {
-   "index": 212,
-   "detail": 7132,
-   "detailChars": 6329
+   "index": 211,
+   "detail": 7169,
+   "detailChars": 6358
   },
   "analytics-order": {
    "index": 152,
@@ -115,9 +115,9 @@
    "detailChars": 3383
   },
   "contrast-aa": {
-   "index": 184,
-   "detail": 6067,
-   "detailChars": 5227
+   "index": 183,
+   "detail": 6104,
+   "detailChars": 5256
   },
   "control-beside-target": {
    "index": 200,
@@ -170,14 +170,14 @@
    "detailChars": 3513
   },
   "gesture-has-alternative": {
-   "index": 183,
-   "detail": 9279,
-   "detailChars": 8230
+   "index": 182,
+   "detail": 9316,
+   "detailChars": 8259
   },
   "headings-in-order": {
-   "index": 191,
-   "detail": 6013,
-   "detailChars": 5276
+   "index": 190,
+   "detail": 6050,
+   "detailChars": 5305
   },
   "helpful-error-messages": {
    "index": 203,
@@ -225,9 +225,9 @@
    "detailChars": 7486
   },
   "keyboard-reachable": {
-   "index": 201,
-   "detail": 6616,
-   "detailChars": 5841
+   "index": 200,
+   "detail": 6653,
+   "detailChars": 5870
   },
   "limited-type-scale": {
    "index": 189,
@@ -255,9 +255,9 @@
    "detailChars": 4868
   },
   "motion-has-purpose-and-respects-reduced": {
-   "index": 306,
-   "detail": 11580,
-   "detailChars": 10223
+   "index": 305,
+   "detail": 11617,
+   "detailChars": 10252
   },
   "no-dead-ends": {
    "index": 229,
@@ -280,9 +280,9 @@
    "detailChars": 7403
   },
   "not-color-alone": {
-   "index": 244,
-   "detail": 8004,
-   "detailChars": 7020
+   "index": 243,
+   "detail": 8041,
+   "detailChars": 7049
   },
   "numbers-right-aligned": {
    "index": 182,
@@ -335,9 +335,9 @@
    "detailChars": 5106
   },
   "reflow-320": {
-   "index": 201,
-   "detail": 6856,
-   "detailChars": 6003
+   "index": 200,
+   "detail": 6893,
+   "detailChars": 6032
   },
   "relative-time-with-exact": {
    "index": 296,
@@ -346,8 +346,8 @@
   },
   "report-feedback-to-library": {
    "index": 278,
-   "detail": 4736,
-   "detailChars": 3750
+   "detail": 5111,
+   "detailChars": 4034
   },
   "required-mark-warm": {
    "index": 251,
@@ -356,8 +356,8 @@
   },
   "response-time-feedback": {
    "index": 196,
-   "detail": 8550,
-   "detailChars": 7696
+   "detail": 8582,
+   "detailChars": 7728
   },
   "right-input-type": {
    "index": 229,
@@ -420,9 +420,9 @@
    "detailChars": 7740
   },
   "touch-target-size": {
-   "index": 239,
-   "detail": 6960,
-   "detailChars": 5970
+   "index": 238,
+   "detail": 6997,
+   "detailChars": 5999
   },
   "truncate-with-full-text": {
    "index": 233,
@@ -455,9 +455,9 @@
    "detailChars": 5790
   },
   "visible-focus": {
-   "index": 206,
-   "detail": 6493,
-   "detailChars": 5826
+   "index": 205,
+   "detail": 6562,
+   "detailChars": 5887
   },
   "accordion-expand": {
    "index": 161,
@@ -556,8 +556,8 @@
   },
   "input-focus-ring": {
    "index": 144,
-   "detail": 7034,
-   "detailChars": 6151
+   "detail": 7042,
+   "detailChars": 6159
   },
   "kinetic-text-split": {
    "index": 147,
@@ -686,8 +686,8 @@
   },
   "swipe-actions": {
    "index": 150,
-   "detail": 11662,
-   "detailChars": 10319
+   "detail": 11971,
+   "detailChars": 10625
   },
   "tab-indicator-shared": {
    "index": 183,
@@ -721,8 +721,8 @@
   },
   "validation-shake": {
    "index": 158,
-   "detail": 10310,
-   "detailChars": 8959
+   "detail": 10322,
+   "detailChars": 8971
   }
  },
  "installed": [

@@ -18,7 +18,7 @@ catalog/                 ← NGUỒN DUY NHẤT (sửa ở đây)
 gallery/                 app Vite: trang chủ Sản phẩm; trong sản phẩm có Thư viện, Góp ý, Skill, Tham khảo
   skill-sizes.json       SINH TỰ ĐỘNG bởi build-skill: độ dài skill, đã cài chưa (tab Skill)
 skill/dm-web/            skill của sản phẩm Web UI (SKILL.md viết tay; references/ SINH TỰ ĐỘNG)
-scripts/                 validate · lint-motion · build-skill · feedback · report · check-sources
+scripts/                 validate · lint-ui · lint-motion · build-skill · feedback · report · nudge (hook) · check-sources
 evals/                   kịch bản + runner so sánh có/không skill (phần chuyển động)
 ```
 
@@ -30,6 +30,8 @@ npm run dev            # http://localhost:5178 — gallery; Duyệt/Loại/Cần
 npm run check          # validate + tsc + motion-lint demo + build skill. Phải 0 lỗi trước khi xong việc
 npm run feedback       # góp ý "Cần sửa" còn mở, kèm file cần sửa
 npm run reports        # góp ý từ các dự án chưa xử lý, gom theo quy tắc
+npm run lint:ui -- <thư mục>   # kiểm bằng máy các quy tắc UI dò được trong code (dropdown gốc, mất vòng focus, div bấm được…)
+npm run eval:process -- --dry  # kịch bản kiểm quy trình skill (gọi skill, ghi góp ý, tư vấn không sửa code); bỏ --dry là chạy thật, tốn phí
 npm run reports:pull   # kéo góp ý từ GitHub Issues về (gallery tự chạy khi mở)
 npm run sources        # kiểm mọi URL nguồn còn sống
 npm run skill:drafts   # build skill gồm cả draft (xem trước)

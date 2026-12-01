@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # reflow-320 — Rộng 320 px không phải cuộn ngang
-Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guideline) · bắt buộc
+Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guideline) · cố định (DESIGN.md không ghi đè được)
 
 > Ở bề rộng 320 CSS px (bằng 1280 px phóng to 400%), mọi nội dung và chức năng vẫn dùng được mà không phải cuộn ngang. Chỉ bảng dữ liệu, bản đồ, sơ đồ được cuộn hai chiều.
 

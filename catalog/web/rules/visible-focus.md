@@ -5,6 +5,7 @@ rule: "Phần tử đang nhận focus bàn phím luôn có vòng focus nhìn th�
 group: controls
 kind: guideline
 strength: must
+scope: fixed
 origin: proposed
 components: [button, input, navigation, popover]
 interaction: auto

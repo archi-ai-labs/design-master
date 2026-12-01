@@ -5,6 +5,7 @@ rule: "Mọi chức năng dùng được bằng bàn phím. Thứ có thể bấ
 group: controls
 kind: guideline
 strength: must
+scope: fixed
 origin: proposed
 components: [button, list, modal, popover, navigation]
 interaction: static

@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # motion-has-purpose-and-respects-reduced — Chuyển động có mục đích và tắt được
-Phản hồi & trạng thái · Hướng dẫn sử dụng (usage guideline) · bắt buộc
+Phản hồi & trạng thái · Hướng dẫn sử dụng (usage guideline) · cố định (DESIGN.md không ghi đè được)
 
 > Chuyển động chỉ để giải thích thay đổi hoặc phản hồi thao tác. Bật giảm chuyển động thì giữ đổi độ mờ, màu; bỏ trượt, phóng to, parallax. Ra nhanh hơn vào. Lặp vô hạn chỉ cho chỉ báo đang chờ, idle rất nhẹ của minh hoạ, hoặc khi có nút tạm dừng.
 

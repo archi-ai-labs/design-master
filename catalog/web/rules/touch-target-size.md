@@ -5,6 +5,7 @@ rule: "Mọi nút, link, ô chọn có vùng bấm ≥ 24×24 px (WCAG 2.5.8); m
 group: controls
 kind: guideline
 strength: must
+scope: fixed
 origin: proposed
 components: [button, toggle, list, navigation]
 interaction: static

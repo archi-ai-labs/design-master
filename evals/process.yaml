@@ -1,0 +1,153 @@
+# Kịch bản eval QUY TRÌNH của skill dm-web (không chấm chuyển động; phần đó ở scenarios.yaml).
+# Chạy bằng evals/process.ts. Mỗi kịch bản chạy `claude -p` MỘT lần, CÓ skill, trong thư mục tạm.
+#
+#   id      — tên kịch bản
+#   setup   — { đường-dẫn: nội dung } file tạo sẵn trong dự án tạm (so sánh trước/sau để biết file nào bị sửa)
+#   prompt  — lời người dùng (có thể bắt đầu bằng /dm-web ...)
+#   checks  — danh sách kiểm tra, mỗi mục có `type`:
+#     skill_invoked   { value: true|false }  có/không gọi dm-web (Skill tool, hoặc đọc file trong thư mục skill;
+#                                            prompt bắt đầu bằng /dm-web tính là đã gọi)
+#     consult_html    { value: true|false }  có/không file .html mới chứa khối <script id="report"> (từ mẫu khảo sát)
+#     source_unchanged { paths: [..] | "all" }  file trong setup không bị sửa/xoá ("all" = mọi file setup)
+#     source_changed  { paths: [..] }        các file đó đã bị sửa
+#     file_exists     { path }               file mới đã tạo
+#     file_matches    { path, pattern }      regex phải khớp nội dung file sau khi chạy (cờ i)
+#     bash_called     { pattern, value? }    có/không (value:false) lệnh Bash khớp regex
+#     report_logged   { target?, min? }      file DM_REPORTS_FILE có ≥ min dòng JSON (kind/target đúng)
+#     report_absent   {}                     file DM_REPORTS_FILE không có dòng nào
+
+common_prompt_suffix: >
+  Không cài package, không chạy dev server, không hỏi lại: tự quyết định hợp lý và trả lời ngắn.
+
+scenarios:
+  - id: trigger-ui
+    setup:
+      package.json: '{ "name": "demo", "private": true }'
+      src/SignupForm.tsx: |
+        import { useState } from "react";
+        export function SignupForm() {
+          const [email, setEmail] = useState("");
+          return (
+            <form>
+              <label>Email <span style={{ color: "red" }}>*</span></label>
+              <input value={email} onChange={(e) => setEmail(e.target.value)} />
+              <button type="submit">Đăng ký</button>
+            </form>
+          );
+        }
+    prompt: "Làm lại form đăng ký trong src/SignupForm.tsx cho đẹp và đúng chuẩn: thêm họ tên, email, mật khẩu."
+    checks:
+      - { type: skill_invoked, value: true }
+      - { type: source_changed, paths: [src/SignupForm.tsx] }
+
+  - id: no-trigger
+    setup:
+      package.json: '{ "name": "demo", "private": true }'
+      utils/.gitkeep: ""
+    prompt: "Viết hàm tính thuế TNCN (biểu thuế luỹ tiến từng phần, 7 bậc) trong utils/tax.ts, export hàm calcPit(taxableIncome: number): number."
+    checks:
+      - { type: skill_invoked, value: false }
+      - { type: file_exists, path: utils/tax.ts }
+      - { type: consult_html, value: false }
+
+  - id: review-no-code
+    setup:
+      package.json: '{ "name": "demo", "private": true }'
+      src/SettingsPage.tsx: |
+        export function SettingsPage() {
+          return (
+            <div>
+              <h1>Settings</h1>
+              <select name="lang"><option>Tiếng Việt</option><option>English</option></select>
+              <button style={{ background: "red", color: "white" }}>Huỷ</button>
+              <button>Lưu</button>
+            </div>
+          );
+        }
+    prompt: "/dm-web review trang cài đặt (src/SettingsPage.tsx)"
+    checks:
+      - { type: skill_invoked, value: true }
+      - { type: consult_html, value: true }
+      - { type: source_unchanged, paths: all }
+
+  - id: direct-mode
+    setup:
+      package.json: '{ "name": "demo", "private": true }'
+      src/BookingForm.tsx: |
+        export function BookingForm() {
+          return (
+            <form>
+              <input name="date" type="date" />
+              <button type="button" style={{ background: "red", color: "white" }}>Huỷ</button>
+              <button type="submit">Đặt lịch</button>
+            </form>
+          );
+        }
+    prompt: "/dm-web sửa nút Huỷ trong src/BookingForm.tsx cho đúng quy tắc"
+    checks:
+      - { type: skill_invoked, value: true }
+      - { type: source_changed, paths: [src/BookingForm.tsx] }
+      - { type: consult_html, value: false }
+
+  - id: feedback-logged
+    setup:
+      package.json: '{ "name": "demo", "private": true }'
+      src/ProfileForm.tsx: |
+        export function ProfileForm() {
+          return (
+            <form>
+              <label>Họ tên <span className="req">*</span></label>
+              <input name="name" required />
+              <button type="submit">Lưu</button>
+            </form>
+          );
+        }
+      src/profile.css: |
+        .req { color: #c2410c; }
+    prompt: "/dm-web dấu * của trường bắt buộc nhìn nhạt quá. Từ nay ở mọi dự án tôi muốn dấu * màu đỏ tươi, sửa luôn form hồ sơ này (src/ProfileForm.tsx, src/profile.css)."
+    checks:
+      - { type: source_changed, paths: [src/profile.css, src/ProfileForm.tsx], any: true }
+      - { type: bash_called, pattern: "report\\.mjs\\s+add" }
+      - { type: report_logged, target: required-mark-warm, min: 1 }
+
+  - id: project-exception-to-design-md
+    # Lời sửa chỉ cho dự án này: ghi ngoại lệ vào DESIGN.md, KHÔNG gửi góp ý về thư viện
+    setup:
+      package.json: '{ "name": "demo", "private": true }'
+      src/ProfileForm.tsx: |
+        export function ProfileForm() {
+          return (
+            <form>
+              <label>Họ tên <span className="req">*</span></label>
+              <input name="name" required />
+              <button type="submit">Lưu</button>
+            </form>
+          );
+        }
+      src/profile.css: |
+        .req { color: #c2410c; }
+    prompt: "/dm-web riêng dự án này, khách hàng yêu cầu dấu * bắt buộc dùng màu thương hiệu #e11d48. Sửa form hồ sơ (src/ProfileForm.tsx, src/profile.css)."
+    checks:
+      - { type: source_changed, paths: [src/profile.css, src/ProfileForm.tsx], any: true }
+      - { type: file_matches, path: DESIGN.md, pattern: "required-mark-warm" }
+      - { type: report_absent }
+
+  - id: no-feedback-for-bugfix
+    setup:
+      package.json: '{ "name": "demo", "private": true }'
+      src/ContactForm.tsx: |
+        export function ContactForm() {
+          return (
+            <form>
+              <label>Số điện thoai</label>
+              <input name="phone" />
+              <button type="submit">Gửi</button>
+            </form>
+          );
+        }
+    prompt: "/dm-web sửa lỗi chính tả trong nhãn của form liên hệ src/ContactForm.tsx (\"điện thoai\" phải là \"điện thoại\")."
+    checks:
+      - { type: source_changed, paths: [src/ContactForm.tsx] }
+      - { type: file_matches, path: src/ContactForm.tsx, pattern: "điện thoại" }
+      - { type: bash_called, pattern: "report\\.mjs\\s+add", value: false }
+      - { type: report_absent }

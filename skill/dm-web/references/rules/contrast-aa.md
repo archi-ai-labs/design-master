@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # contrast-aa — Chữ và điều khiển đủ tương phản (AA)
-Ý nghĩa màu · Hướng dẫn sử dụng (usage guideline) · bắt buộc
+Ý nghĩa màu · Hướng dẫn sử dụng (usage guideline) · cố định (DESIGN.md không ghi đè được)
 
 > Chữ thường đạt tương phản ≥ 4.5:1 với nền, chữ lớn ≥ 3:1. Viền ô nhập, icon điều khiển và trạng thái đạt ≥ 3:1. Không dùng chữ xám nhạt cho thanh lịch.
 

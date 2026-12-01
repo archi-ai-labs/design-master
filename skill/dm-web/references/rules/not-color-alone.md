@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # not-color-alone — Không dùng màu làm dấu hiệu duy nhất
-Ý nghĩa màu · Hướng dẫn sử dụng (usage guideline) · bắt buộc
+Ý nghĩa màu · Hướng dẫn sử dụng (usage guideline) · cố định (DESIGN.md không ghi đè được)
 
 > Màu không được là dấu hiệu duy nhất. Trạng thái dùng icon màu, mỗi trạng thái một hình (✓, !, ◷, ✕), gọn như chấm màu; nghĩa của nó giải thích khi rê chuột/focus hoặc trong chú giải. Không bắt buộc nhãn chữ.
 
