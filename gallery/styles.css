@@ -655,7 +655,7 @@ b { font-weight: 700; }
 .rp-list ul li.rp-entry + li.rp-entry { border-top: 1px solid var(--line); }
 .rp-meta { margin: 0; font-size: 14px; color: var(--ink-2); }
 .rp-meta b { color: #000; }
-.rp-quote { margin: 6px 0 0; padding: 0 0 0 10px; border-left: 3px solid var(--line); font-style: italic; }
+.rp-quote { white-space: pre-line; margin: 6px 0 0; padding: 0 0 0 10px; border-left: 3px solid var(--line); font-style: italic; }
 .rp-quote::before { content: "“"; }
 .rp-quote::after { content: "”"; }
 .rp-ctx, .rp-sug, .rp-done { margin: 4px 0 0; }
