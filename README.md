@@ -52,10 +52,10 @@ ln -s "$PWD/skill/dm-web" ~/.claude/skills/dm-web
 
 ## Cài trên máy khác, góp ý gửi về
 
-Repo private `archimonde92/design-master`. Máy khác (của mình hay người được mời làm collaborator) cần `gh` đã đăng nhập:
+Repo private `archi-ai-labs/design-master`. Máy khác (của mình hay người được mời làm collaborator) cần `gh` đã đăng nhập:
 
 ```bash
-gh repo clone archimonde92/design-master ~/design-master
+gh repo clone archi-ai-labs/design-master ~/design-master
 ln -s ~/design-master/skill/dm-web ~/.claude/skills/dm-web
 ```
 
