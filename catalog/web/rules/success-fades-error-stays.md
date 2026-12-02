@@ -2,6 +2,7 @@
 id: success-fades-error-stays
 name_vi: Thành công báo nhẹ rồi tự tắt, lỗi ở lại tới khi xử lý
 rule: "Báo thành công bằng một dòng nhẹ (role=status) tự tắt sau vài giây, không bắt bấm đóng. Báo lỗi bằng khối đỏ (role=alert) ở lại tới khi người dùng xử lý hoặc tự đóng, kèm cách sửa. Không báo lỗi bằng toast tự biến mất."
+short: "Thành công: dòng nhẹ role=status tự tắt; lỗi: khối đỏ role=alert ở lại, kèm cách sửa; không báo lỗi bằng toast tự tắt."
 group: feedback
 kind: pattern
 strength: should

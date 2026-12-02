@@ -2,6 +2,7 @@
 id: virtualize-long-lists
 name_vi: Danh sách hơn 50 dòng chỉ dựng phần đang thấy, hoặc chia trang
 rule: "Danh sách hay bảng có thể vượt khoảng 50 dòng trên một màn hình thì chia trang, hoặc chỉ dựng các dòng đang thấy (ảo hoá). Dòng ảo hoá báo vị trí bằng aria-setsize và aria-posinset."
+short: "Danh sách, bảng có thể quá ~50 dòng thì chia trang hoặc ảo hoá; dòng ảo hoá có `aria-setsize`, `aria-posinset`."
 group: performance
 kind: pattern
 strength: should

@@ -40,8 +40,8 @@ import { k } from "../demo-kit";
 
 const FIELDS = [
   { name: "ten", label: "Tên kênh", ph: "VD: Bee Center Official", required: true },
-  { name: "duong-dan", label: "Đường dẫn", ph: "VD: tiktok.com/@beecenter", required: true },
-  { name: "ghi-chu", label: "Ghi chú", ph: "VD: Kênh chính cho khoá tiếng Anh", required: false },
+  { name: "link", label: "Đường dẫn", ph: "VD: tiktok.com/@beecenter", required: true },
+  { name: "note", label: "Ghi chú", ph: "VD: Kênh chính cho khoá tiếng Anh", required: false },
 ];
 
 function Form({ markColor }: { markColor: string }) {

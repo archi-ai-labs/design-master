@@ -2,6 +2,7 @@
 id: no-spellcheck-codes
 name_vi: Tắt soát chính tả, tự sửa, tự viết hoa ở ô mã và tên tài khoản
 rule: "Ô type=text chứa tên tài khoản, mã (mã lớp, mã giảm giá), đường dẫn rút gọn hay mã nội bộ đặt spellcheck=\"false\", autocorrect=\"off\", autocapitalize=\"none\", để bàn phím không tự viết hoa, tự sửa và không gạch đỏ chữ đúng."
+short: "Ô nhập tên tài khoản, mã, đường dẫn rút gọn đặt `spellcheck=\"false\"` `autocorrect=\"off\"` `autocapitalize=\"none\"`."
 group: form
 kind: guideline
 strength: should

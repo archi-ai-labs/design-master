@@ -2,6 +2,7 @@
 id: no-fake-numbers
 name_vi: Minh hoạ không hiện số trông như thật
 rule: "Minh hoạ và demo không hiện số trông như dữ liệu thật (lượt xem, %, tiền). Dùng thanh trừu tượng, skeleton hoặc mũi tên."
+short: "Minh hoạ và demo không hiện số trông như dữ liệu thật (lượt xem, %, tiền); dùng thanh trừu tượng, skeleton hoặc mũi tên."
 group: illustration
 kind: content
 strength: must

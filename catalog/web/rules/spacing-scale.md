@@ -2,6 +2,7 @@
 id: spacing-scale
 name_vi: Khoảng cách theo thang, gần nhau là liên quan
 rule: "Mọi khoảng cách lấy từ một thang cố định (token), và dùng khoảng cách để nhóm: thứ liên quan đứng gần, nhóm khác nhau cách xa hơn hẳn. Nhãn luôn gần thứ nó gọi tên hơn mọi thứ khác."
+short: "Mọi khoảng cách lấy từ thang token và dùng để nhóm: liên quan thì gần, khác nhóm xa hẳn; nhãn gần thứ nó gọi tên nhất."
 group: layout
 kind: guideline
 strength: should

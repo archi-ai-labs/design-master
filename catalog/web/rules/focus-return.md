@@ -2,6 +2,7 @@
 id: focus-return
 name_vi: Focus vào lớp phủ khi mở, về đúng chỗ khi đóng
 rule: "Dialog, drawer, menu mở ra thì focus vào bên trong; dialog modal giữ Tab quay vòng trong nó. Đóng thì focus về nút đã mở; nút đó không còn (mục vừa xoá) thì về chỗ hợp lý kế tiếp, không rơi về đầu trang."
+short: "Dialog/drawer/menu mở: focus vào trong, modal giữ Tab quay vòng; đóng: focus về nút mở, nút mất thì chỗ hợp lý kế tiếp."
 group: controls
 kind: pattern
 strength: must

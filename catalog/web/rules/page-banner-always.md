@@ -2,6 +2,7 @@
 id: page-banner-always
 name_vi: Banner đầu trang luôn hiện, minh hoạ phủ kín chiều cao
 rule: "Banner đầu trang luôn hiện, không có nút ẩn/hiện. Màn rộng: minh hoạ bên phải phủ kín chiều cao banner (cắt thay vì để khoảng trống), mép trái mờ dần vào nền. Màn hẹp: dải gọn."
+short: "Banner đầu trang luôn hiện, không nút ẩn; màn rộng minh hoạ phải phủ kín chiều cao, mép trái mờ dần; màn hẹp: dải gọn."
 group: illustration
 kind: pattern
 strength: must

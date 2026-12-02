@@ -46,6 +46,8 @@ export interface Rule extends Base {
   strength: "must" | "should"; origin: "user" | "proposed"; quote?: string;
   /** fixed: DESIGN.md của dự án không ghi đè được (trợ năng); mặc định project */
   scope?: "fixed" | "project";
+  /** Một mệnh lệnh ≤120 ký tự cho RULES.md (skill đọc mỗi lần làm UI); câu đầy đủ ở `rule` */
+  short?: string;
   /** Ngày đã mở lại nguồn để kiểm (YYYY-MM-DD); validate nhắc khi quá 12 tháng */
   verified_at?: string;
   demo?: boolean;

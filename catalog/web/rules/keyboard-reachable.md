@@ -2,6 +2,7 @@
 id: keyboard-reachable
 name_vi: Làm được mọi thứ bằng bàn phím, đúng thứ tự
 rule: "Mọi chức năng dùng được bằng bàn phím. Thứ có thể bấm là <button> hoặc <a href>, không phải <div onClick>. Thứ tự Tab theo thứ tự đọc; không dùng tabindex dương."
+short: "Mọi chức năng dùng được bằng phím: bấm được là `<button>`/`<a href>`, không `<div onClick>`; không tabindex dương."
 group: controls
 kind: guideline
 strength: must

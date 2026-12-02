@@ -2,7 +2,7 @@
  * Kiểm cả thư viện (quy tắc UI + hiệu ứng): frontmatter, giá trị taxonomy, đủ mục thân, demo, related hai chiều,
  * autoplay, góp ý, kịch bản eval. Lỗi in dạng `rules/<id>.md: …` / `effects/<id>.md: …`; cảnh báo (⚠) không làm hỏng exit code.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import {
@@ -100,6 +100,8 @@ const RULE_COMPARE = ["**Sai:**", "**Đúng:**", "**Tại sao khác:**"];
 for (const r of rules) {
   const f = pathOf("rule", r);
   checkShared("rule", r);
+  if (r.short === undefined) warn(pathOf("rule", r), "thiếu short: câu ≤120 ký tự cho RULES.md (đang dùng câu rule dài)");
+  else if ([...String(r.short)].length > 120) err(pathOf("rule", r), `short dài ${[...String(r.short)].length} ký tự, tối đa 120`);
   if (r.scope !== undefined && !["fixed", "project"].includes(r.scope)) err(pathOf("rule", r), `scope "${r.scope}" phải là fixed | project`);
   if (r.scope === "fixed" && r.strength !== "must") err(pathOf("rule", r), "scope: fixed chỉ dành cho quy tắc strength: must");
   if (r.verified_at !== undefined) {
@@ -211,6 +213,41 @@ for (const r of rules) {
     if (!ruleIds.has(id) && !effectIds.has(id)) err("taxonomy.yaml", `chapter_of: "${id}" không phải quy tắc hay hiệu ứng`);
     if (!chapters[ch]) err("taxonomy.yaml", `chapter_of.${id}: chương "${ch}" không có`);
   }
+}
+
+// ---------- Tên định danh không dùng tiếng Việt không dấu ("tieu-de", "#chien-dich", "sdt"): định danh viết tiếng Anh ----------
+{
+  // Âm tiết chỉ tiếng Việt mới có (tránh từ trùng tiếng Anh như "so", "ten", "dan"); token kebab/snake có ≥2 phần, mọi phần là
+  // âm tiết Việt và ít nhất một phần nằm trong STRONG thì coi là tên không dấu.
+  const STRONG = "cap nhat lieu ngay dang kenh tieu luot xem theo doi moi tien duong tim kiem trang thai nguoi khau dia ghi chu luu xoa sua them huy chon loc danh muc pham chien dich noi dung khoan thong cai tong quan khao duyet hinh anh nhap xuat lich viec nhom gio hoc lam luon khoa thang cho coc viet bai ra mat da dien thoai sdt tuan nam tet".split(" ");
+  const WEAK = "so de be me con an dan van sat ten tai bao dat gia hang ma vi du tu chi don lop".split(" ");
+  const VN = new Set([...STRONG, ...WEAK]);
+  const SOLO = new Set(["kenh", "sdt", "coc", "bai", "tieude", "noidung"]);
+  const isVn = (tok: string) => {
+    const parts = tok.toLowerCase().split(/[-_]/);
+    if (parts.length === 1) return SOLO.has(parts[0]);
+    if (parts.some((x) => SOLO.has(x) && x !== "bai")) return true; // "kenh-wrong"
+    const vn = parts.every((x) => VN.has(x) || /^\d+$/.test(x));
+    return vn && (parts.some((x) => STRONG.includes(x)) || parts.length >= 3); // "ten-du-an"
+  };
+  // Chỉ xét chữ đứng ở chỗ định danh: sau dấu nháy, #, /, =, ?, &, [ ; prose có dấu không bao giờ khớp
+  const ID_RE = /(?<=["'`#/=?&\[])[A-Za-z][A-Za-z0-9]*(?:[-_][A-Za-z0-9]+)*/g;
+  const scan = (dir: string) => {
+    if (!existsSync(dir)) return;
+    for (const n of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, n.name);
+      if (n.isDirectory()) { if (!["node_modules", "dist"].includes(n.name)) scan(p); continue; }
+      if (!/\.(tsx?|md|html|mjs|ya?ml)$/.test(n.name)) continue;
+      readFileSync(p, "utf8").split("\n").forEach((line, i) => {
+        for (const m of line.matchAll(ID_RE)) {
+          // phần đầu là số trong dấu nháy kiểu "12" không xét; bỏ đoạn sau ký tự $ (biến template)
+          const tok = m[0].split("$")[0].replace(/[-_]+$/, "");
+          if (isVn(tok)) err(`${p.slice(ROOT.length + 1)}:${i + 1}`, `định danh tiếng Việt không dấu "${tok}": đặt tên tiếng Anh (vd. title, channel, campaigns), tiếng Việt có dấu chỉ dành cho chữ hiển thị`);
+        }
+      });
+    }
+  };
+  for (const d of ["catalog/web/rules", "catalog/web/rule-demos", "catalog/web/demos", "catalog/web/effects", "catalog/web/templates", "gallery"]) scan(join(ROOT, d));
 }
 
 const byStatus = (xs: { status: string }[]) => xs.reduce<Record<string, number>>((a, x) => ((a[x.status] = (a[x.status] ?? 0) + 1), a), {});

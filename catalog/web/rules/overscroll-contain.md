@@ -2,6 +2,7 @@
 id: overscroll-contain
 name_vi: Cuộn trong dialog, drawer không kéo trang phía sau
 rule: "Vùng cuộn bên trong dialog, drawer, bottom sheet, menu thả xuống đặt overscroll-behavior: contain, để cuộn tới cuối vùng đó không làm trang phía sau cuộn theo."
+short: "Vùng cuộn trong dialog, drawer, bottom sheet, menu thả xuống đặt `overscroll-behavior: contain`."
 group: mobile
 kind: guideline
 strength: should

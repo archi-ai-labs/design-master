@@ -2,6 +2,7 @@
 id: analytics-order
 name_vi: Trang phân tích sắp theo độ quan trọng
 rule: "Trang phân tích sắp từ trên xuống theo độ quan trọng: insight → số chính → biểu đồ chính → phân rã → chi tiết/bảng."
+short: "Trang phân tích xếp từ trên xuống: insight → số chính → biểu đồ chính → phân rã → chi tiết/bảng."
 group: page
 kind: pattern
 strength: must

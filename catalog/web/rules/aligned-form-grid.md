@@ -2,6 +2,7 @@
 id: aligned-form-grid
 name_vi: Ô trong form rộng đều, canh theo lưới
 rule: "Các ô trong form rộng và dài đồng nhất, canh theo một lưới cột, nhãn luôn nằm trên ô. Responsive: màn hẹp xếp chồng gọn một cột, không tràn, không cắt."
+short: "Ô trong form rộng, dài đồng nhất theo lưới cột, nhãn luôn trên ô; màn hẹp xếp một cột, không tràn, không cắt."
 group: form
 kind: guideline
 strength: must

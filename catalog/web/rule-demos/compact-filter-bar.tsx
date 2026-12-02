@@ -18,8 +18,9 @@ const GROUPS: { key: Key; label: string; values: string[]; icon: ReactNode }[] =
   { key: "campaign", label: "Chiến dịch", values: ["Khoá IELTS", "Black Friday"], icon: <Svg d="M4 14V2.5M4 3h8l-1.8 2.8L12 8.5H4" /> },
 ];
 const MARK: Record<string, { c: string; m: string }> = { Facebook: { c: "#1877f2", m: "f" }, TikTok: { c: "#111", m: "♪" }, YouTube: { c: "#ff0033", m: "▶" } };
-/** "Chờ duyệt" → "cho-duyet": giá trị gửi đi / dùng trong data-value */
-const slug = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/\s+/g, "-");
+/** Chữ hiển thị → giá trị gửi đi / data-value: mã tiếng Anh, không bỏ dấu tiếng Việt ("Chờ duyệt" → "pending-review") */
+const VALUE: Record<string, string> = { "Nháp": "draft", "Chờ duyệt": "pending-review", "Đã đăng": "published", "Khoá IELTS": "ielts-course", "Black Friday": "black-friday" };
+const slug = (s: string) => VALUE[s] ?? s.toLowerCase().replace(/\s+/g, "-");
 
 type Filters = Partial<Record<Key, string>>;
 const match = (p: Post, f: Filters) => (Object.keys(f) as Key[]).every((key) => !f[key] || p[key] === f[key]);

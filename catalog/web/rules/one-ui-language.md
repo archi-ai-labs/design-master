@@ -2,6 +2,7 @@
 id: one-ui-language
 name_vi: Một ngôn ngữ giao diện, không trộn
 rule: "Giao diện dùng một ngôn ngữ duy nhất. Dự án tiếng Việt thì mọi nhãn, nút, placeholder, thông báo đều tiếng Việt (Handle → Tên tài khoản, URL → Đường dẫn, Copy → Sao chép). Chỉ giữ nguyên tên thương hiệu, sản phẩm."
+short: "Dự án tiếng Việt thì mọi nhãn, nút, placeholder, thông báo đều tiếng Việt; chỉ giữ nguyên tên thương hiệu, sản phẩm."
 group: content
 kind: content
 strength: must

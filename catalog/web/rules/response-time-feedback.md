@@ -2,6 +2,7 @@
 id: response-time-feedback
 name_vi: Phản hồi theo thời gian chờ (0,1 giây / 1 giây / 10 giây)
 rule: "Mọi thao tác có phản hồi ngay tại chỗ bấm. Chờ quá 1 giây thì báo đang làm (vòng xoay, chữ \"Đang …\"). Chờ từ 10 giây trở lên thì hiện thanh phần trăm và nút Huỷ."
+short: "Mọi thao tác phản hồi ngay tại chỗ bấm; chờ quá 1 giây báo đang làm; từ 10 giây hiện thanh phần trăm và nút Huỷ."
 group: feedback
 kind: guideline
 strength: should

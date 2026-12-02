@@ -2,6 +2,7 @@
 id: bar-axis-from-zero
 name_vi: Trục biểu đồ cột bắt đầu từ 0
 rule: "Trục giá trị của biểu đồ cột (ngang hay dọc) luôn bắt đầu từ 0. Cần phóng to khác biệt nhỏ thì đổi sang biểu đồ điểm hoặc đường, không cắt trục cột."
+short: "Trục giá trị biểu đồ cột luôn bắt đầu từ 0; cần phóng khác biệt nhỏ thì đổi sang biểu đồ điểm/đường, không cắt trục."
 group: data
 kind: guideline
 strength: should

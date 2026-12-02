@@ -2,6 +2,7 @@
 id: sentence-case
 name_vi: Viết hoa kiểu câu, không in hoa cả câu
 rule: "Tiêu đề, nút, tab, nhãn, thông báo viết hoa kiểu câu: chỉ hoa chữ đầu và tên riêng (\"Tạo bài mới\"). Không viết Hoa Mọi Chữ, không IN HOA cả câu, kể cả bằng text-transform."
+short: "Tiêu đề, nút, tab, nhãn, thông báo viết hoa kiểu câu; không Hoa Mọi Chữ, không IN HOA, kể cả bằng text-transform."
 group: content
 kind: content
 strength: should

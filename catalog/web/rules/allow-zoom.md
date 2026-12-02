@@ -2,6 +2,7 @@
 id: allow-zoom
 name_vi: Không chặn phóng to trang
 rule: "Thẻ meta viewport không được chặn phóng to: không user-scalable=no, không maximum-scale nhỏ hơn 2 (kể cả maximum-scale=1). Dùng width=device-width, initial-scale=1 là đủ."
+short: "Meta viewport không có `user-scalable=no` hay `maximum-scale` dưới 2; chỉ cần `width=device-width, initial-scale=1`."
 group: mobile
 kind: guideline
 strength: must

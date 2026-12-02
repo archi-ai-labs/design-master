@@ -2,6 +2,7 @@
 id: page-title-matches-nav
 name_vi: Tiêu đề trang trùng tên mục vừa bấm
 rule: "Tiêu đề trang (h1) và <title> dùng đúng chữ của mục menu, link hay nút đã dẫn tới trang đó. <title> đổi theo từng trang, kể cả trong app một trang."
+short: "h1 và `<title>` dùng đúng chữ của mục menu, link, nút đã dẫn tới; `<title>` đổi theo từng trang, kể cả app một trang."
 group: hierarchy
 kind: content
 strength: should

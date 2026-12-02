@@ -2,6 +2,7 @@
 id: attention-budget
 name_vi: Mỗi lúc chỉ một thứ chuyển động để gây chú ý
 rule: "Trên một màn hình, tại một lúc, chỉ có tối đa một chuyển động gây chú ý (nhịp lan, lắc, nhấp nháy). Hiệu ứng ăn mừng chỉ cho mốc thật và hiếm, không cho thao tác hằng ngày."
+short: "Mỗi màn hình mỗi lúc tối đa một chuyển động gây chú ý (lan, lắc, nhấp nháy); ăn mừng chỉ cho mốc thật, hiếm."
 group: feedback
 kind: guideline
 strength: should

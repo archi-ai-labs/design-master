@@ -2,6 +2,7 @@
 id: enter-submits
 name_vi: Enter gửi ô một dòng, Ctrl/⌘ Enter gửi ô nhiều dòng
 rule: "Ô một dòng nằm trong <form> có nút type=submit, nên Enter gửi form như bấm nút chính. Trong textarea, Enter xuống dòng, Ctrl/⌘ Enter gửi. Enter đi cùng đường với bấm nút: nút đang khoá hay đang gửi thì Enter cũng không gửi."
+short: "Ô một dòng đặt trong `<form>` có nút `type=submit` để Enter gửi; textarea: Enter xuống dòng, Ctrl/⌘ Enter gửi."
 group: form
 kind: pattern
 strength: should

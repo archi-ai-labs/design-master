@@ -2,6 +2,7 @@
 id: radius-scale
 name_vi: Bo góc theo thang nhỏ, lồng thì bo nhỏ hơn
 rule: "Bo góc lấy từ một thang nhỏ (vd. 4, 8, 12 px, cộng tròn hẳn cho pill) và theo cỡ phần tử: thẻ bo lớn hơn nút, nút lớn hơn huy hiệu. Phần tử lồng bên trong bo nhỏ hơn hoặc bằng khung ngoài."
+short: "Bo góc lấy từ một thang nhỏ, theo cỡ (thẻ > nút > huy hiệu); phần tử lồng bên trong bo ≤ khung ngoài."
 group: style
 kind: guideline
 strength: should

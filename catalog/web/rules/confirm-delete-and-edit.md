@@ -2,6 +2,7 @@
 id: confirm-delete-and-edit
 name_vi: Hỏi xác nhận khi xoá và khi sửa
 rule: "Xoá và lưu thay đổi đều phải qua dialog xác nhận (role=alertdialog) nói rõ cái gì sẽ mất hoặc đổi. Huỷ là focus mặc định. Không dùng confirm() của trình duyệt."
+short: "Xoá và lưu thay đổi qua dialog `role=alertdialog` nói rõ cái gì mất/đổi; Huỷ là focus mặc định; không dùng `confirm()`."
 group: confirm
 kind: pattern
 strength: must

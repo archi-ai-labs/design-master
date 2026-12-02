@@ -2,6 +2,7 @@
 id: example-placeholder
 name_vi: Ô nhập nào cũng có placeholder ví dụ
 rule: "Mọi input và textarea có placeholder là một ví dụ cụ thể, bắt đầu bằng \"VD:\" (VD: @beecenter.edu). Placeholder không thay nhãn và không chỉ nhắc lại nhãn."
+short: "Mọi input, textarea có placeholder là ví dụ cụ thể bắt đầu bằng “VD:”; không thay nhãn, không chỉ nhắc lại nhãn."
 group: content
 kind: content
 strength: must

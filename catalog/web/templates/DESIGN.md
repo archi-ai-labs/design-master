@@ -35,10 +35,12 @@ motion: "src/lib/motion-tokens.ts"   # hoặc "dùng references/tokens.ts của 
 Giá trị ở phần đầu file. Trong code dùng biến, không viết số thẳng (`{colors.accent}`, `{spacing.4}`).
 
 ## Component dùng chung
-Ghi khi một component dùng từ 2 chỗ trở lên, kèm số đo thật.
-| Component | File | Số đo / biến thể | Ghi chú |
-|---|---|---|---|
-| Nút chính | src/ui/Button.tsx | cao 36, padding 0 14, radius 8 | một nút chính mỗi vùng |
+Ghi khi một component dùng từ 2 chỗ trở lên, kèm số đo thật. Cột "Theo quy tắc" ghi id quy tắc dm-web mà component phải đáp ứng;
+trước khi ghi một component vào đây, đối chiếu nó với các quy tắc đó: component trái quy tắc thì không ghi như chuẩn mà ghi vào "Chưa rõ" (hoặc "Ngoại lệ" nếu người dùng đã quyết).
+| Component | File | Số đo / biến thể | Theo quy tắc | Ghi chú |
+|---|---|---|---|---|
+| Nút chính | src/ui/Button.tsx | cao 36, padding 0 14, radius 8 | one-primary-action, busy-submit | một nút chính mỗi vùng |
+| Hộp form | src/ui/FormDialog.tsx | rộng 560 / 720 (wide) | entry-form-in-dialog, unsaved-changes-guard | form tạo/sửa mở trong dialog, có hash deep link |
 
 ## Ngoại lệ so với thư viện
 Mỗi dòng một quy tắc dm-web mà dự án làm khác. Quy tắc [cố định] không ghi ngoại lệ ở đây được trừ khi người dùng nói rõ, kèm lý do.

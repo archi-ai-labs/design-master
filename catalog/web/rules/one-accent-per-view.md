@@ -2,6 +2,7 @@
 id: one-accent-per-view
 name_vi: Một màu nhấn cho mọi thứ bấm được
 rule: "Mọi thứ bấm được trên một màn hình (nút chính, link, công tắc đang bật, vòng focus) dùng chung một màu nhấn. Không thêm màu nhấn thứ hai, ngoài màu trạng thái có nghĩa cố định."
+short: "Mọi thứ bấm được trên một màn hình (nút chính, link, công tắc bật, vòng focus) dùng chung một màu nhấn."
 group: style
 kind: guideline
 strength: should

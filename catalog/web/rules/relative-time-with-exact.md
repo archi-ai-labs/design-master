@@ -2,6 +2,7 @@
 id: relative-time-with-exact
 name_vi: Thời gian tương đối kèm thời điểm chính xác
 rule: "Mốc vừa xảy ra trong 7 ngày ghi tương đối (\"2 giờ trước\") bằng <time datetime>, rê chuột hoặc focus thì hiện thời điểm chính xác. Cũ hơn 7 ngày ghi ngày tuyệt đối theo vi-number-date-format. Lịch hẹn trong tương lai (giờ đăng bài) luôn ghi ngày giờ tuyệt đối."
+short: "Mốc trong 7 ngày ghi tương đối, rê/focus hiện giờ chính xác; cũ hơn: ngày tuyệt đối; giờ hẹn tương lai luôn tuyệt đối."
 group: content
 kind: content
 strength: should

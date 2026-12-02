@@ -2,6 +2,7 @@
 id: resilient-content-length
 name_vi: Bố cục đứng vững với nội dung rất ngắn, vừa và rất dài
 rule: "Mỗi chỗ hiện nội dung người dùng nhập (tên, tiêu đề, số tiền, ghi chú) được dựng và kiểm với ba mức: rất ngắn, bình thường, rất dài, và cả khi trống. Không chữ chồng lên nhau, không đẩy nút ra ngoài, không cắt mất số."
+short: "Chỗ hiện nội dung người dùng nhập phải kiểm với rất ngắn, vừa, rất dài và trống; không chồng chữ, tràn nút, cắt số."
 group: layout
 kind: guideline
 strength: should

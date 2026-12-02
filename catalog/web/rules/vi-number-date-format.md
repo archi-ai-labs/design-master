@@ -2,6 +2,7 @@
 id: vi-number-date-format
 name_vi: Số, ngày, giờ, tiền theo kiểu Việt Nam
 rule: "Giao diện tiếng Việt viết số 1.234.567 (chấm ngăn nghìn, phẩy thập phân), ngày dd/mm/yyyy, giờ 24h 19:30, tiền \"2.450.000 ₫\" (₫ sau số). Định dạng bằng Intl với locale vi-VN, không tự ghép chuỗi."
+short: "Tiếng Việt: số 1.234.567, ngày dd/mm/yyyy, giờ 24h, tiền “2.450.000 ₫”; định dạng bằng Intl vi-VN, không tự ghép chuỗi."
 group: content
 kind: content
 strength: should

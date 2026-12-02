@@ -2,8 +2,8 @@ import { useId } from "react";
 import { k } from "../demos/_kit";
 
 const FIELDS = [
-  { name: "tieu-de", label: "Tiêu đề bài", ph: "VD: Ra mắt khoá IELTS tháng 12" },
-  { name: "gio-dang", label: "Ngày giờ đăng", ph: "VD: 05/12/2026 19:30" },
+  { name: "title", label: "Tiêu đề bài", ph: "VD: Ra mắt khoá IELTS tháng 12" },
+  { name: "publish-time", label: "Ngày giờ đăng", ph: "VD: 05/12/2026 19:30" },
   { name: "hashtag", label: "Hashtag", ph: "VD: #ielts #hoctienganh" },
 ];
 

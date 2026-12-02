@@ -31,7 +31,7 @@ function DetailScreen({ item, onBack }: { item: Item; onBack: () => void }) {
     <>
       <div style={bar}>
         {/* Nút lùi ghi TÊN màn trước: cùng với hướng trượt, cho biết "đi lùi sẽ về đâu" */}
-        <button className={k.btnGhost} style={{ padding: "6px 10px" }} onClick={onBack}>‹ Hoá đơn</button>
+        <button className={k.btnGhost} style={{ padding: "6px 10px" }} onClick={onBack}><span aria-hidden="true">‹ </span>Hoá đơn</button>
         {item.title}
       </div>
       <div style={{ padding: 16 }}>

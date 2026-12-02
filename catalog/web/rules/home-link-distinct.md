@@ -2,6 +2,7 @@
 id: home-link-distinct
 name_vi: Link home/workspace khác hẳn mục menu
 rule: "Link home/workspace cấp cao nhất phải khác hẳn các mục menu: có màu riêng, tách khỏi danh sách bên dưới, không trông như một mục menu nữa."
+short: "Link home/workspace cấp cao nhất khác hẳn mục menu: màu riêng, tách khỏi danh sách, không trông như một mục menu."
 group: color
 kind: guideline
 strength: must

@@ -2,6 +2,7 @@
 id: no-default-gradient
 name_vi: Màu phẳng, không gradient mặc định
 rule: "Nền, chữ và nút dùng màu phẳng. Không dùng gradient (nhất là tím–xanh hay nhiều màu) cho hero, thẻ, chữ hay nút, trừ khi thương hiệu hoặc người dùng yêu cầu rõ."
+short: "Nền, chữ, nút dùng màu phẳng; không gradient cho hero, thẻ, chữ hay nút, trừ khi thương hiệu hoặc người dùng yêu cầu rõ."
 group: style
 kind: guideline
 strength: should

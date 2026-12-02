@@ -8,6 +8,17 @@ hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR:-$HOME/.claude/skills/dm-web}/scripts/nudge.mjs"'
           timeout: 5
+  PostToolUse:
+    - matcher: "Edit|Write|MultiEdit"
+      hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR:-$HOME/.claude/skills/dm-web}/scripts/gate.mjs" post'
+          timeout: 30
+  Stop:
+    - hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR:-$HOME/.claude/skills/dm-web}/scripts/gate.mjs" stop'
+          timeout: 60
 ---
 
 # DM web: quy tắc giao diện + chuyển động (Design Master)
@@ -30,15 +41,16 @@ Không có tham số thì xét theo thứ tự, cái đầu tiên có thì thắ
 
 **Tư vấn** (quy tắc `consult-before-changing`). Chưa sửa code.
 1. Xác định phạm vi; không rõ thì hỏi một câu gộp. Lần theo đường hiển thị thật (route → layout → component dùng chung), không grep cả repo.
-2. Đối chiếu với quy tắc ở bước 1 (và bước 2 nếu có chuyển động): chạy app và chụp nếu được, không thì đọc code. Mỗi chỗ lệch là **một mục**, không gộp, để người dùng bỏ được từng cái.
-3. **Tự bác bỏ trước khi gửi.** Mở lại từng file:dòng đã ghi và thử chứng minh mục đó sai: quy tắc có thật sự nói về chỗ này không, có cần đoán ý sản phẩm không, có trùng gốc với mục khác không. Không chắc thì bỏ: không có mục còn hơn mục thiếu chứng cứ.
-4. Chép `references/templates/consult-report.html` vào dự án (vd. `design-review/2026-12-01-settings.html`, ảnh ở `design-review/shots/`), **chỉ điền khối JSON `report`**. Mỗi mục: chỗ nằm, file:dòng, id + câu quy tắc, `basis` (`rule` | `design-md` | `opinion`; mục ý kiến tối đa 5), mức (`must` | `should` | `bug`), đang sai gì, đề xuất, hiện tại và đề xuất. Điền `not_checked`: phần nào chưa kiểm được và vì sao.
-5. Gửi đường dẫn kèm tóm tắt một dòng rồi **dừng**.
-6. Người dùng dán lại "Kết quả khảo sát": **Duyệt** thì sửa theo bước 1–3 (ghi chú của người dùng thắng đề xuất); **Bỏ** thì không đụng; **Cần bàn** thì mock 2–3 phương án; **Chưa quyết** thì hỏi lại.
+2. **Chạy `lint-ui` trên toàn phạm vi trước** (`node <đường-dẫn-skill>/scripts/lint-ui.ts <thư mục>`; hook chỉ kiểm file vừa sửa, tư vấn thì chưa sửa gì): mỗi `error` là một mục có sẵn chứng cứ.
+3. Đối chiếu với quy tắc ở bước 1 (và bước 2 nếu có chuyển động): chạy app và chụp nếu được, không thì đọc code. Mỗi chỗ lệch là **một mục**, không gộp, để người dùng bỏ được từng cái. **Đi hết từng quy tắc `[cố định]` và `[bắt buộc]` trong RULES.md**, không chỉ những quy tắc nghĩ ra lúc đọc code: với mỗi quy tắc, tìm nơi trong phạm vi có thứ nó nói tới (form, nút tạo, dialog, bảng…) và bấm thử nếu chạy được app. Câu quy tắc nêu ví dụ một loại trang thì áp theo ý định, không chỉ cho đúng loại trang đó.
+4. **Tự bác bỏ trước khi gửi.** Mở lại từng file:dòng đã ghi và thử chứng minh mục đó sai: quy tắc có thật sự nói về chỗ này không, có cần đoán ý sản phẩm không, có trùng gốc với mục khác không. Không chắc thì bỏ: không có mục còn hơn mục thiếu chứng cứ.
+5. Chép `references/templates/consult-report.html` vào dự án (vd. `design-review/2026-12-01-settings.html`, ảnh ở `design-review/shots/`), **chỉ điền khối JSON `report`**. Mỗi mục: chỗ nằm, file:dòng, id + câu quy tắc, `basis` (`rule` | `design-md` | `opinion`; mục ý kiến tối đa 5), mức (`must` | `should` | `bug`), đang sai gì, đề xuất, hiện tại và đề xuất. Điền `not_checked`: phần nào chưa kiểm được và vì sao. Điền **`coverage`**: một dòng cho mọi quy tắc `[cố định]`/`[bắt buộc]` với `pass` | `fail` (kèm id mục) | `unchecked` (kèm lý do) | `n/a` (kèm lý do). Thiếu `coverage` thì báo cáo chưa xong.
+6. Gửi đường dẫn kèm tóm tắt một dòng (số mục, số quy tắc bắt buộc chưa kiểm) rồi **dừng**.
+7. Người dùng dán lại "Kết quả khảo sát": **Duyệt** thì sửa theo bước 1–3 (ghi chú của người dùng thắng đề xuất); **Bỏ** thì không đụng; **Cần bàn** thì mock 2–3 phương án; **Chưa quyết** thì hỏi lại.
 
-**Kiểm nhanh.** Chạy `lint-ui` (bước 3) trên phạm vi, rồi đọc code theo các quy tắc liên quan. In gọn, gom theo file: `src/Filter.tsx:12 custom-dropdown: dùng <select> gốc`; file sạch ghi `✓`. Không sửa, không làm trang HTML; cuối cùng hỏi có muốn làm luôn hay tư vấn không.
+**Kiểm nhanh.** Chạy `lint-ui` (bước 3) trên phạm vi, rồi đọc code theo các quy tắc liên quan. Dự án có DESIGN.md thì đối chiếu từng dòng "Component dùng chung" với quy tắc liên quan (cột "Theo quy tắc", hoặc tự tìm nếu thiếu): component được ghi như chuẩn mà trái quy tắc là lỗi, ghi `DESIGN.md › <component>: <id quy tắc>: …`. In gọn, gom theo file: `src/Filter.tsx:12 custom-dropdown: dùng <select> gốc`; file sạch ghi `✓`. Không sửa, không làm trang HTML; cuối cùng hỏi có muốn làm luôn hay tư vấn không.
 
-**Lập DESIGN.md.** Quét CSS, Tailwind config, biến CSS, component dùng chung có sẵn; điền `references/templates/DESIGN.md` bằng giá trị thật đo được (không bịa token chưa có, chỗ chưa rõ ghi vào "Chưa rõ"). Hỏi người dùng loại hệ thống, nền tảng và chế độ mặc định nếu code không cho biết. Gửi bản nháp, người dùng duyệt rồi mới lưu ở gốc repo.
+**Lập DESIGN.md.** Quét CSS, Tailwind config, biến CSS, component dùng chung có sẵn; điền `references/templates/DESIGN.md` bằng giá trị thật đo được (không bịa token chưa có, chỗ chưa rõ ghi vào "Chưa rõ"). Mỗi component dùng chung: ghi id quy tắc nó phải theo và **chạy `lint-ui` + đọc "Cách kiểm" của các quy tắc đó trước khi ghi nó là chuẩn**; component trái quy tắc thì không ghi như chuẩn mà nêu trong "Chưa rõ" kèm id quy tắc, để người dùng quyết sửa hay ghi ngoại lệ. Hỏi người dùng loại hệ thống, nền tảng và chế độ mặc định nếu code không cho biết. Gửi bản nháp, người dùng duyệt rồi mới lưu ở gốc repo.
 
 **Làm luôn.** Sửa thẳng theo bước 1–3; xong liệt kê những gì đã đổi kèm id quy tắc.
 
@@ -83,7 +95,7 @@ Nguyên tắc của người dùng: app phải sống động (vào trang, hover
 Luật cứng: không dùng hiệu ứng ○ cho system đang làm. fintech: không bounce, không number ticker cho số dư/số tiền, không optimistic update cho chuyển tiền. saas: không scroll-reveal, parallax, cursor effect, confetti trong app. Một sản phẩm = một personality, không trộn easing/spring giữa các màn hình. "Thêm cho sinh động" không phải lý do: mỗi hiệu ứng phải có `why` gắn với một mục đích (feedback, orientation, continuity, status, attention, hierarchy, comprehension, delight).
 
 ### 3. Trước khi đưa người dùng xem
-1. **Lint bằng máy** trên các file vừa sửa: `node <đường-dẫn-skill>/scripts/lint-ui.ts <file…>` (Node dưới 23 báo lỗi cú pháp thì dùng `npx tsx` thay `node`), và nếu có chuyển động `npx tsx <đường-dẫn-skill>/scripts/lint-motion.ts <file…>`. Sửa hết `error`; `warn` còn lại cần comment `// lint-ui-allow <rule> <lý do>` (hoặc `motion-lint-allow`).
+1. **Lint bằng máy (tự chạy).** Hook của skill chạy lint-ui và lint-motion sau mỗi lần sửa file giao diện, và chặn kết thúc khi còn `error`: thấy `[dm-web] lint còn … lỗi` thì sửa ngay. `warn` còn lại cần comment `// lint-ui-allow <rule> <lý do>` (hoặc `motion-lint-allow`). Không thấy hook chạy (Node < 22.6, skill chép tay) thì tự chạy: `npx tsx <đường-dẫn-skill>/scripts/lint-ui.ts <file…>` và `…/lint-motion.ts <file…>`.
 2. **Nhìn kết quả thật.** Chạy được app và có công cụ trình duyệt thì chụp ở 390 px và 1440 px (thêm chế độ tối nếu có), tự xem rồi mới đưa.
 3. Đi qua mục "Cách kiểm" của từng quy tắc đã mở. Chỗ nào cố ý lệch thì nói ra, kèm id.
 4. Câu trả lời cuối có dòng **"Chưa kiểm được: …"** khi thiếu bước nào (không chạy được app, không có trình duyệt…). Không im lặng.
@@ -110,7 +122,7 @@ Người dùng **sửa lại thứ làm theo quy tắc**, **nêu sở thích ch�
   ```
 - **Không rõ** thì hỏi một câu: "Chỉ dự án này hay mọi dự án?"
 - **Quy tắc `[cố định]`**: nói rõ ai bị ảnh hưởng và đề xuất cách khác đạt cùng ý; người dùng vẫn muốn thì làm theo, ghi ngoại lệ kèm lý do của họ và gửi góp ý `conflict`.
-- Component dùng từ 2 chỗ trở lên: cuối việc hỏi một dòng có ghi số đo vào DESIGN.md mục "Component dùng chung" không.
+- Component dùng từ 2 chỗ trở lên: cuối việc hỏi một dòng có ghi số đo vào DESIGN.md mục "Component dùng chung" không. Chỉ ghi component đã đối chiếu với quy tắc liên quan (cột "Theo quy tắc"); không ghi một cách làm trái quy tắc như chuẩn của dự án.
 - Mỗi tín hiệu ghi một lần; lỗi kỹ thuật không liên quan quy tắc thì không ghi; script lỗi thì báo một dòng rồi làm tiếp. Thấy dòng `[dm-web] …` trong ngữ cảnh là nhắc từ hook: xét câu vừa rồi có phải lời sửa không.
 
 ## Khi người dùng đưa quy tắc hoặc hiệu ứng mới cho thư viện

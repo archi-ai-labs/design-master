@@ -12,8 +12,8 @@ const ringStyle = { position: "absolute", left: 0, top: 0, width: SIZE, height: 
 function Cards({ onTarget }: { onTarget?: (on: boolean) => void }) {
   return (
     <>
-      {["Dự án Aurora", "Dự án Nimbus"].map((t) => (
-        <a key={t} href="#" className={k.card} style={cardStyle} onClick={(e) => e.preventDefault()} onPointerEnter={() => onTarget?.(true)} onPointerLeave={() => onTarget?.(false)}>
+      {[["aurora", "Dự án Aurora"], ["nimbus", "Dự án Nimbus"]].map(([slug, t]) => (
+        <a key={slug} href={`/projects/${slug}`} className={k.card} style={cardStyle} onClick={(e) => e.preventDefault()} onPointerEnter={() => onTarget?.(true)} onPointerLeave={() => onTarget?.(false)}>
           <strong>{t}</strong>
           <p className={k.muted}>Xem case study →</p>
         </a>

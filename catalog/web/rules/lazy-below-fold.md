@@ -2,6 +2,7 @@
 id: lazy-below-fold
 name_vi: Ảnh dưới màn đầu tải chậm, ảnh chính đầu trang tải ngay
 rule: "Ảnh nằm ngoài khung nhìn đầu tiên dùng loading=\"lazy\". Ảnh chính ở đầu trang (thường là ảnh lớn nhất) không lazy, có fetchpriority=\"high\" để hiện sớm nhất."
+short: "Ảnh ngoài khung nhìn đầu tiên dùng `loading=\"lazy\"`; ảnh chính đầu trang không lazy, có `fetchpriority=\"high\"`."
 group: performance
 kind: guideline
 strength: should

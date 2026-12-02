@@ -50,7 +50,7 @@ function EditPanel({ item, onClose, onDelete }: { item: Item; onClose: () => voi
       <div className={k.surface} role="dialog" aria-modal="true" aria-labelledby={`${id}-t`} onKeyDown={(e) => trap(e, onClose)}>
         <strong id={`${id}-t`}>Sửa {item.title}</strong>
         <label htmlFor={`${id}-a`} style={{ fontSize: 13, fontWeight: 600, marginTop: 4 }}>Số tiền</label>
-        <input ref={first} id={`${id}-a`} name="so-tien" className={k.input} defaultValue={item.meta} placeholder="VD: 2.450.000 ₫" style={{ padding: "6px 10px" }} />
+        <input ref={first} id={`${id}-a`} name="amount" className={k.input} defaultValue={item.meta} placeholder="VD: 2.450.000 ₫" style={{ padding: "6px 10px" }} />
         <div className={k.row} style={{ marginTop: 6 }}>
           <button type="button" className={k.btnGhost} onClick={onClose}>Đóng</button>
           <button type="button" className={k.btn} style={{ background: "var(--k-fg)" }} onClick={onClose}>Lưu</button>

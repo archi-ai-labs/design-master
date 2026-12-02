@@ -2,6 +2,7 @@
 id: min-loading-duration
 name_vi: Skeleton hiện sau một nhịp trễ và ở đủ lâu, không nháy
 rule: "Vùng nội dung đang tải chỉ hiện skeleton hay vòng xoay nếu sau khoảng 150–300 ms vẫn chưa có dữ liệu. Đã hiện thì giữ ít nhất khoảng 300–500 ms rồi mới thay bằng nội dung, để không nháy. Không áp cho nút đang gửi."
+short: "Skeleton/vòng xoay chỉ hiện nếu ~150–300 ms chưa có dữ liệu, đã hiện thì giữ ≥ ~300–500 ms; không áp cho nút đang gửi."
 group: feedback
 kind: pattern
 strength: should

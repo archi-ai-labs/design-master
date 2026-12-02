@@ -2,6 +2,7 @@
 id: mobile-input-16px
 name_vi: Chữ trong ô nhập trên mobile từ 16px
 rule: "Trên màn hình điện thoại, chữ trong input và textarea có font-size ≥ 16px, để Safari iOS không tự phóng to trang khi chạm vào ô. Không sửa bằng cách chặn phóng to."
+short: "Trên điện thoại, chữ trong input, textarea có font-size ≥ 16px; không sửa việc iOS tự phóng to bằng cách chặn phóng to."
 group: mobile
 kind: guideline
 strength: should

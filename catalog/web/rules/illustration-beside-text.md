@@ -2,6 +2,7 @@
 id: illustration-beside-text
 name_vi: Minh hoạ trang trí đặt cạnh chữ, luôn phụ so với dữ liệu
 rule: "Minh hoạ trang trí (ngoài banner đầu trang) đặt cạnh chữ, không chiếm cả hàng. Màn hẹp giữ nhỏ, khoảng 20–30% bề ngang. Minh hoạ luôn phụ so với dữ liệu."
+short: "Minh hoạ trang trí (trừ banner đầu trang) đặt cạnh chữ, không chiếm cả hàng; màn hẹp ~20–30% bề ngang; luôn phụ dữ liệu."
 group: illustration
 kind: guideline
 strength: must

@@ -56,7 +56,7 @@ export function Right() {
               <span aria-hidden="true" style={{ color: RED }}>⚠</span>
               <span>Chưa tải được bình luận mới. Kiểm tra mạng rồi thử lại.</span>
             </p>
-            <div><button type="button" className={k.btnGhost} style={{ padding: "6px 12px", fontSize: 13 }} onClick={() => setState("loading")}>↻ Thử lại</button></div>
+            <div><button type="button" className={k.btnGhost} style={{ padding: "6px 12px", fontSize: 13 }} onClick={() => setState("loading")}><span aria-hidden="true">↻</span> Thử lại</button></div>
           </div>
         )}
         {state === "loading" && (

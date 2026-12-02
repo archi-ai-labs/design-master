@@ -12,7 +12,7 @@ Trang & tab · Mẫu giải pháp UX (pattern) · nên
 - Drawer không có lớp nền tối che danh sách; danh sách vẫn thấy và bấm được (drawer không modal).
 - Bấm mục khác trong danh sách thì drawer đổi sang mục đó. Mục đang mở được đánh dấu bằng màu trung tính (`selected-is-neutral`) và `aria-current="true"`.
 - Drawer có tiêu đề là tên mục, nút ✕ "Đóng" ở góc trên. Esc đóng drawer. Mở thì focus vào drawer; đóng thì focus quay về dòng đã mở nó.
-- Drawer ghi vào URL (ví dụ `?bai=1042`) theo `url-keeps-state`: gửi link mở thẳng drawer; nút Quay lại đóng drawer.
+- Drawer ghi vào URL (ví dụ `?post=1042`) theo `url-keeps-state`: gửi link mở thẳng drawer; nút Quay lại đóng drawer.
 - **Chi tiết phức tạp** (nhiều tab, nhiều section, cần đọc lâu hay so sánh) thì mở **trang riêng có URL**, không nhồi vào drawer. Drawer có thể có link "Mở trang đầy đủ".
 - **Không chồng dialog:** từ drawer hay dialog không mở thêm drawer hay dialog khác. Việc cần thêm chỗ (sửa, xem mục liên quan) thì làm ngay trong drawer, hoặc chuyển sang trang riêng.
 - Ngoại lệ duy nhất được chồng lên drawer: alertdialog xác nhận (xoá, lưu thay đổi theo `confirm-delete-and-edit`; rời khi chưa lưu theo `unsaved-changes-guard`).

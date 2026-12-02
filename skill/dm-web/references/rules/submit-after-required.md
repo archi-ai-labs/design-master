@@ -45,14 +45,14 @@ import { useEffect, useId, useRef, useState } from "react";
 import { k } from "../demo-kit";
 
 const FIELDS = [
-  { name: "tieu-de", label: "Tiêu đề bài", ph: "VD: Ra mắt khoá IELTS", required: true },
-  { name: "ngay-dang", label: "Ngày đăng", ph: "VD: 05/12/2026", required: true },
-  { name: "ghi-chu", label: "Ghi chú", ph: "VD: Đăng kèm video ngắn", required: false },
+  { name: "title", label: "Tiêu đề bài", ph: "VD: Ra mắt khoá IELTS", required: true },
+  { name: "publish-date", label: "Ngày đăng", ph: "VD: 05/12/2026", required: true },
+  { name: "note", label: "Ghi chú", ph: "VD: Đăng kèm video ngắn", required: false },
 ] as const;
 type Name = (typeof FIELDS)[number]["name"];
 
 function useForm() {
-  const [v, setV] = useState<Record<Name, string>>({ "tieu-de": "", "ngay-dang": "", "ghi-chu": "" });
+  const [v, setV] = useState<Record<Name, string>>({ "title": "", "publish-date": "", "note": "" });
   const missing = FIELDS.filter((f) => f.required && !v[f.name].trim());
   return { v, set: (n: Name, x: string) => setV((s) => ({ ...s, [n]: x })), missing };
 }

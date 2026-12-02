@@ -2,6 +2,7 @@
 id: motion-has-purpose-and-respects-reduced
 name_vi: Chuyển động có mục đích và tắt được
 rule: "Chuyển động chỉ để giải thích thay đổi hoặc phản hồi thao tác. Bật giảm chuyển động thì giữ đổi độ mờ, màu; bỏ trượt, phóng to, parallax. Ra nhanh hơn vào. Lặp vô hạn chỉ cho chỉ báo đang chờ, idle rất nhẹ của minh hoạ, hoặc khi có nút tạm dừng."
+short: "Chuyển động chỉ để giải thích thay đổi, phản hồi; giảm chuyển động thì bỏ trượt, phóng to, parallax; ra nhanh hơn vào."
 group: feedback
 kind: guideline
 strength: must

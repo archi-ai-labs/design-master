@@ -17,7 +17,7 @@ const footer = { margin: "10px 0 0", paddingTop: 8, borderTop: "1px solid var(--
 function Row({ p, onOpen, marked }: { p: (typeof POSTS)[number]; onOpen: (n: number) => void; marked?: boolean }) {
   return (
     <li>
-      <a href={`#bai-${p.n}`} data-row={p.n} onClick={(e) => { e.preventDefault(); onOpen(p.n); }}
+      <a href={`#post-${p.n}`} data-row={p.n} onClick={(e) => { e.preventDefault(); onOpen(p.n); }}
         style={{ ...rowLink, ...(marked ? { borderColor: "var(--k-fg)", background: "var(--k-soft)" } : {}) }}>
         <span style={{ color: "var(--k-muted)", fontSize: 12, width: 18, fontVariantNumeric: "tabular-nums" }}>{p.n}</span>
         <span style={{ flex: 1 }}>{p.title}</span>

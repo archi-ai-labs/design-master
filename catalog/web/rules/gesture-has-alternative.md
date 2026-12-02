@@ -2,6 +2,7 @@
 id: gesture-has-alternative
 name_vi: Kéo, vuốt luôn có cách bấm thay thế
 rule: "Mọi thao tác kéo, vuốt, chụm đều làm được bằng một lần bấm (nút, menu) và bằng bàn phím. Cử chỉ chỉ là lối tắt, không phải đường duy nhất."
+short: "Mọi thao tác kéo, vuốt, chụm đều làm được bằng một lần bấm (nút, menu) và bằng bàn phím."
 group: controls
 kind: guideline
 strength: must

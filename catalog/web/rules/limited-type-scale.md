@@ -2,6 +2,7 @@
 id: limited-type-scale
 name_vi: Ít cỡ chữ, thứ bậc bằng cỡ và độ đậm
 rule: "Cỡ chữ lấy từ một thang cố định. Trong một thẻ hay một vùng màn hình dùng tối đa 3 cỡ; thứ bậc tạo bằng cỡ kết hợp độ đậm, không thêm cỡ mới cho mỗi loại chữ."
+short: "Cỡ chữ lấy từ một thang cố định; mỗi thẻ hay vùng tối đa 3 cỡ; thứ bậc tạo bằng cỡ kết hợp độ đậm, không thêm cỡ mới."
 group: layout
 kind: guideline
 strength: should

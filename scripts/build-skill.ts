@@ -17,6 +17,7 @@ import {
   ROOT, demoPath, effectInSkill, label, loadEffects, loadFeedback, loadRules, loadTaxonomy, pendingText, ruleDemoPath, ruleInSkill,
   type Effect, type Rule,
 } from "./lib.ts";
+import { CHECKS } from "./lint-ui.ts";
 
 interface Spec { name: string; rules?: string; motion?: string }
 /** Mỗi skill = tên + tên file chỉ mục cho phần quy tắc / phần chuyển động (bỏ trống = không có phần đó). */
@@ -55,13 +56,13 @@ function rulesIndex() {
     r.origin === "user" ? " _(câu chữ chưa duyệt)_" : " _(⚠ đề xuất chưa duyệt)_";
   let idx = GEN + `# Quy tắc UI (${rules.length})
 
-Đọc HẾT file này mỗi lần làm UI. Mỗi dòng là một quy tắc; chi tiết, ngoại lệ, demo Sai/Đúng và code ở \`references/rules/<id>.md\`.
+Đọc HẾT file này mỗi lần làm UI. Mỗi dòng là một quy tắc rút gọn; câu đầy đủ, ngoại lệ, demo Sai/Đúng và code ở \`references/rules/<id>.md\`. Dòng _[máy kiểm]_: lint-ui bắt được, hook báo ngay khi sửa file.
 DESIGN.md của dự án ghi ngoại lệ thì ngoại lệ đó thắng, **trừ quy tắc [cố định]** (trợ năng: tương phản, bàn phím, focus, vùng bấm…): bắt buộc ở mọi dự án, DESIGN.md hay lời người dùng muốn bỏ thì nói rõ ảnh hưởng và đề xuất cách khác đạt cùng ý.
 
 `;
   for (const g of Object.keys(tax.rule_groups ?? {})) {
     const rs = rules.filter((r) => r.group === g);
-    if (rs.length) idx += `## ${lbl("rule_groups", g)}\n` + rs.map((r) => `- ${mark(r)} ${r.rule} → \`${r.id}\`${flag(r)}`).join("\n") + "\n\n";
+    if (rs.length) idx += `## ${lbl("rule_groups", g)}\n` + rs.map((r) => `- ${mark(r)} ${r.short ?? r.rule}${r.id in CHECKS ? " _[máy kiểm]_" : ""} → \`${r.id}\`${flag(r)}`).join("\n") + "\n\n";
   }
   return idx;
 }
@@ -148,6 +149,8 @@ function build(spec: Spec, dir: string) {
   cpSync(join(ROOT, "catalog/feedback-channel.json"), join(dir, "scripts/report.config.json"));
   // Hook UserPromptSubmit khai trong SKILL.md: nhắc khi câu người dùng giống lời sửa giao diện
   cpSync(join(ROOT, "scripts/nudge.mjs"), join(dir, "scripts/nudge.mjs"));
+  // Cổng lint: PostToolUse lint file vừa sửa, Stop chặn khi còn lỗi (hook khai trong SKILL.md)
+  cpSync(join(ROOT, "scripts/gate.mjs"), join(dir, "scripts/gate.mjs"));
   // lint-ui: kiểm bằng máy các quy tắc UI dò được trong code (SKILL.md bước 3)
   if (existsSync(join(ROOT, "scripts/lint-ui.ts"))) cpSync(join(ROOT, "scripts/lint-ui.ts"), join(dir, "scripts/lint-ui.ts"));
   // Dùng chung, copy MỘT lần: demo trong rules/ và effects/ import ../tokens và ../demo-kit

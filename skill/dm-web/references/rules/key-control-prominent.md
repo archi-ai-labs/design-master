@@ -108,12 +108,12 @@ export function Right() {
           {pending ? (
             <>
               <button type="button" className={k.btnGhost} style={{ padding: "8px 12px", fontSize: 13 }} onClick={() => setStatus("Cần sửa")}>Yêu cầu sửa</button>
-              <button type="button" className={k.btn} style={{ padding: "8px 12px", fontSize: 13, background: "var(--k-fg)" }} onClick={() => setStatus("Đã duyệt")}>✓ Duyệt bài</button>
+              <button type="button" className={k.btn} style={{ padding: "8px 12px", fontSize: 13, background: "var(--k-fg)" }} onClick={() => setStatus("Đã duyệt")}><span aria-hidden="true">✓</span> Duyệt bài</button>
             </>
           ) : (
             <>
               <button type="button" className={k.btnGhost} style={{ padding: "8px 12px", fontSize: 13 }} onClick={() => setStatus("Chờ duyệt")}>Hoàn tác</button>
-              {status === "Đã duyệt" && <button type="button" className={k.btn} style={{ padding: "8px 12px", fontSize: 13, background: "var(--k-fg)" }}>Lên lịch đăng →</button>}
+              {status === "Đã duyệt" && <button type="button" className={k.btn} style={{ padding: "8px 12px", fontSize: 13, background: "var(--k-fg)" }}>Lên lịch đăng <span aria-hidden="true">→</span></button>}
             </>
           )}
         </div>

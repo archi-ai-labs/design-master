@@ -2,6 +2,7 @@
 id: password-manager-friendly
 name_vi: Form đăng nhập, đăng ký để trình quản lý mật khẩu điền được
 rule: "Form đăng nhập, đăng ký, đổi mật khẩu là <form> thật có nút gửi. Ô tài khoản autocomplete=\"username\", ô mật khẩu \"current-password\" hoặc \"new-password\", name/id cố định. Không tắt tự điền, không chặn trình quản lý mật khẩu."
+short: "Form đăng nhập, đăng ký, đổi mật khẩu là `<form>` thật, autocomplete username, current-/new-password; không tắt tự điền."
 group: form
 kind: guideline
 strength: must

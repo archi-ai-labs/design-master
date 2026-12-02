@@ -77,7 +77,7 @@ export function Inbox({ go }: { go: () => void }) {
       ) : (
         <div className="inbox-empty">
           <p><b>Chưa có góp ý nào chờ sửa.</b> Ở một trang bất kỳ trong Thư viện, bấm <b>✎ Cần sửa</b> (phím S) khi chưa ưng.</p>
-          <p><button className="linkish" onClick={go}>Mở Thư viện →</button></p>
+          <p><button className="linkish" onClick={go}>Mở Thư viện<span aria-hidden="true"> →</span></button></p>
         </div>
       )}
 

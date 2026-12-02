@@ -241,7 +241,7 @@ export function ReviewBar({ item, name, kind, hint, done, total, onNext, onGo }:
         <div className="rbar-progress">
           <span><b>{done}</b> / {total} đã quyết</span>
           <span className="rbar-meter" aria-hidden="true"><i style={{ width: `${pct}%` }} /></span>
-          {onNext && done < total && <button className="linkish" onClick={onNext}>Mục chưa quyết kế tiếp →</button>}
+          {onNext && done < total && <button className="linkish" onClick={onNext}>Mục chưa quyết kế tiếp<span aria-hidden="true"> →</span></button>}
         </div>
       </div>
     </section>

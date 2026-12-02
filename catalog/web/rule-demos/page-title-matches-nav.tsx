@@ -2,8 +2,8 @@ import { useState, type MouseEvent } from "react";
 import { k } from "../demos/_kit";
 
 const MENU = [
-  { label: "Lịch đăng", href: "/lich-dang", other: "Kế hoạch nội dung", desc: "Các bài sẽ đăng tuần này" },
-  { label: "Kênh", href: "/kenh", other: "Quản lý tài khoản", desc: "Các trang và tài khoản đã kết nối" },
+  { label: "Lịch đăng", href: "/schedule", other: "Kế hoạch nội dung", desc: "Các bài sẽ đăng tuần này" },
+  { label: "Kênh", href: "/channel", other: "Quản lý tài khoản", desc: "Các trang và tài khoản đã kết nối" },
   { label: "Báo cáo", href: "/bao-cao", other: "Tổng hợp hiệu suất", desc: "Kết quả các bài đã đăng" },
 ];
 const APP = "Bee Studio";

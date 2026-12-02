@@ -2,6 +2,7 @@
 id: min-width-truncate
 name_vi: Cột chữ trong flex/grid có min-width 0 để chữ dài co lại được
 rule: "Phần tử con của flex hay grid chứa chữ dài (tên, đường dẫn, email) đặt min-width: 0, cột grid dùng minmax(0, 1fr), để chữ xuống dòng hay cắt được. Thiếu nó, chữ dài đẩy nút và cột bên cạnh ra khỏi khung."
+short: "Con của flex/grid chứa chữ dài đặt `min-width: 0`, cột grid dùng `minmax(0, 1fr)`, để chữ dài không đẩy nút ra khung."
 group: layout
 kind: guideline
 strength: should

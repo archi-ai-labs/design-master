@@ -2,6 +2,7 @@
 id: no-extra-control-row
 name_vi: Không thêm hàng chỉ để chứa điều khiển
 rule: "Không thêm một hàng chỉ để chứa điều khiển khi phần tử sẵn có làm được việc đó. Ví dụ: tên dự án chính là nút đổi dự án, chevron ngay sau chữ."
+short: "Không thêm một hàng chỉ để chứa điều khiển khi phần tử sẵn có làm được việc đó."
 group: controls
 kind: pattern
 strength: must

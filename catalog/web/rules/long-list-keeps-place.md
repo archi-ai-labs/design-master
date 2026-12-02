@@ -2,6 +2,7 @@
 id: long-list-keeps-place
 name_vi: Danh sách dài dùng "Xem thêm", quay lại đúng chỗ
 rule: "Danh sách dài trên trang có footer, hoặc người dùng sẽ mở từng mục rồi quay lại, dùng nút \"Xem thêm\" hoặc phân trang thay cho cuộn vô hạn. Mở một mục rồi Back thì danh sách còn đủ số mục đã tải và đúng chỗ đã cuộn."
+short: "Danh sách dài (có footer, hay mở mục rồi quay lại): “Xem thêm”/phân trang, không cuộn vô hạn; Back giữ số mục, chỗ cuộn."
 group: data
 kind: pattern
 strength: should

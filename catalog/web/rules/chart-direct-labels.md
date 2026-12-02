@@ -2,6 +2,7 @@
 id: chart-direct-labels
 name_vi: Ghi nhãn ngay trên đường, cột
 rule: "Biểu đồ nhiều chuỗi ghi tên chuỗi ngay cạnh đường hoặc cột của nó, cùng màu, thay cho chú giải đặt xa. Chỉ dùng chú giải khi nhãn trực tiếp không đặt vừa."
+short: "Biểu đồ nhiều chuỗi ghi tên chuỗi ngay cạnh đường/cột của nó, cùng màu; chỉ dùng chú giải khi nhãn trực tiếp không vừa."
 group: data
 kind: guideline
 strength: should

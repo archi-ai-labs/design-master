@@ -2,6 +2,7 @@
 id: disabled-explains-why
 name_vi: Nút bị khoá phải nói vì sao
 rule: "Điều khiển bị khoá tạm thời phải nói vì sao và làm gì để mở khoá, bằng bong bóng trên chính nó, hiện khi rê chuột hoặc focus, Esc tắt được. Dùng aria-disabled để nó vẫn nhận focus. Quyền không bao giờ có thì ẩn hẳn."
+short: "Khoá tạm: `aria-disabled` + bong bóng khi rê/focus (Esc tắt) nói vì sao, cách mở; quyền không bao giờ có thì ẩn hẳn."
 group: controls
 kind: guideline
 strength: should

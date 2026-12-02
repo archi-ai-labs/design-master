@@ -2,6 +2,7 @@
 id: tooltip-delay-group
 name_vi: Tooltip đầu tiên chờ một chút, tooltip kế bên hiện ngay
 rule: "Tooltip của một nhóm nút (thanh công cụ, hàng icon) chỉ chờ ở tooltip đầu tiên; đã có một tooltip mở thì rê sang nút kế bên hiện ngay. Focus bàn phím hiện ngay. Màn cảm ứng có cách khác để xem cùng nội dung."
+short: "Tooltip trong nhóm nút chỉ chờ ở cái đầu, rê sang nút kế hiện ngay; focus phím hiện ngay; cảm ứng có cách khác để xem."
 group: controls
 kind: pattern
 strength: should

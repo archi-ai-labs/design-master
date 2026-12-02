@@ -18,7 +18,7 @@ Link thật cho người dùng những thứ họ quen: mở tab mới, sao ché
 
 ## Sai và đúng
 **Sai:** Thẻ "Bài ra mắt khoá học" có "Xem chi tiết →" là `<button onClick>` dạng nút đặc, còn "Duyệt bài" là `<a href="#">` dạng chữ gạch chân. Không mở được chi tiết ở tab mới; bấm Duyệt bằng Space không chạy.
-**Đúng:** Cùng thẻ. "Xem chi tiết →" là `<a href="/lich-dang/…">` dạng link; "✓ Duyệt bài" là `<button>` dạng nút đặc.
+**Đúng:** Cùng thẻ. "Xem chi tiết →" là `<a href="/schedule/…">` dạng link; "✓ Duyệt bài" là `<button>` dạng nút đặc.
 **Tại sao khác:** Hình thức khớp với việc xảy ra khi bấm: link đưa đi nơi khác, nút làm việc tại chỗ. Người dùng đoán đúng trước khi bấm, và trình duyệt cho đủ tính năng của từng loại.
 
 ## Ngoại lệ
@@ -66,7 +66,7 @@ function Card({ nav, act }: { nav: ReactNode; act: ReactNode }) {
 export function Wrong() {
   return (
     <Card
-      nav={<span style={{ display: "grid", gap: 4 }}><button type="button" className={k.btn} style={btnLook} onClick={() => { /* router.push("/lich-dang/…") */ }}>Xem chi tiết →</button><Tag>{"<button onClick>"}</Tag></span>}
+      nav={<span style={{ display: "grid", gap: 4 }}><button type="button" className={k.btn} style={btnLook} onClick={() => { /* router.push("/schedule/…") */ }}>Xem chi tiết →</button><Tag>{"<button onClick>"}</Tag></span>}
       act={<span style={{ display: "grid", gap: 4, justifyItems: "end" }}><a href="#" style={linkLook} onClick={(e) => e.preventDefault()}>Duyệt bài</a><Tag>{'<a href="#">'}</Tag></span>}
     />
   );
@@ -76,8 +76,8 @@ export function Wrong() {
 export function Right() {
   return (
     <Card
-      nav={<span style={{ display: "grid", gap: 4 }}><a href="/lich-dang/ra-mat-khoa-hoc" style={linkLook} onClick={(e) => e.preventDefault() /* chỉ trong demo: không rời gallery */}>Xem chi tiết →</a><Tag>{'<a href="/lich-dang/…">'}</Tag></span>}
-      act={<span style={{ display: "grid", gap: 4, justifyItems: "end" }}><button type="button" className={k.btn} style={btnLook}>✓ Duyệt bài</button><Tag>{"<button>"}</Tag></span>}
+      nav={<span style={{ display: "grid", gap: 4 }}><a href="/schedule/course-launch" style={linkLook} onClick={(e) => e.preventDefault() /* chỉ trong demo: không rời gallery */}>Xem chi tiết <span aria-hidden="true">→</span></a><Tag>{'<a href="/schedule/…">'}</Tag></span>}
+      act={<span style={{ display: "grid", gap: 4, justifyItems: "end" }}><button type="button" className={k.btn} style={btnLook}><span aria-hidden="true">✓</span> Duyệt bài</button><Tag>{"<button>"}</Tag></span>}
     />
   );
 }

@@ -2,6 +2,7 @@
 id: numbers-right-aligned
 name_vi: Số trong bảng canh phải, chữ số đều
 rule: "Cột số trong bảng canh phải, tiêu đề cột canh theo số, và dùng chữ số đều (font-variant-numeric: tabular-nums) để hàng đơn vị, hàng nghìn thẳng cột."
+short: "Cột số trong bảng canh phải, tiêu đề cột canh theo số, dùng `font-variant-numeric: tabular-nums`."
 group: data
 kind: guideline
 strength: should

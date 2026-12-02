@@ -8,12 +8,12 @@ const ICON: Record<string, string> = {
 };
 const MENU = [
   { label: "Tổng quan", icon: "home", href: "/" },
-  { label: "Lịch đăng", icon: "calendar", href: "/lich-dang" },
-  { label: "Chiến dịch", icon: "flag", href: "/chien-dich" },
-  { label: "Kênh", icon: "channel", href: "/kenh" },
+  { label: "Lịch đăng", icon: "calendar", href: "/schedule" },
+  { label: "Chiến dịch", icon: "flag", href: "/campaigns" },
+  { label: "Kênh", icon: "channel", href: "/channel" },
 ];
 /** Trang đang mở là trang CON của mục "Chiến dịch" */
-const PATH = "/chien-dich/tet-2026";
+const PATH = "/campaigns/lunar-new-year-2026";
 
 function Icon({ d }: { d: string }) {
   return (
@@ -55,7 +55,7 @@ function Screen({ match }: { match: (href: string) => "page" | "true" | undefine
   );
 }
 
-/** Sai: chỉ đánh dấu khi đường dẫn khớp tuyệt đối. Vào trang con /chien-dich/tet-2026 thì menu không mục nào sáng. */
+/** Sai: chỉ đánh dấu khi đường dẫn khớp tuyệt đối. Vào trang con /campaigns/lunar-new-year-2026 thì menu không mục nào sáng. */
 export function Wrong() {
   return <Screen match={(href) => (href === PATH ? "page" : undefined)} />;
 }

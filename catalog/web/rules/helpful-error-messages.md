@@ -2,6 +2,7 @@
 id: helpful-error-messages
 name_vi: Thông báo lỗi nói sai gì và sửa thế nào
 rule: "Thông báo lỗi nằm ngay dưới trường bị lỗi, màu đỏ kèm icon, nói rõ sai ở đâu và sửa thế nào. Không dùng câu chung chung như \"Dữ liệu không hợp lệ\" ở đầu trang."
+short: "Lỗi nằm ngay dưới trường bị lỗi, đỏ kèm icon, nói sai ở đâu và sửa thế nào; không dùng câu chung chung ở đầu trang."
 group: content
 kind: content
 strength: must

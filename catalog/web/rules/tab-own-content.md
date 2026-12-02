@@ -2,6 +2,7 @@
 id: tab-own-content
 name_vi: Mỗi tab chỉ hiện nội dung của riêng nó
 rule: "Mỗi tab hay trang trả lời một câu hỏi riêng và chỉ hiện đúng thứ nó cần. Không lặp nội dung của tab khác (trang Tăng trưởng không được giống trang Kênh)."
+short: "Mỗi tab hay trang trả lời một câu hỏi riêng và chỉ hiện đúng thứ nó cần; không lặp nội dung của tab khác."
 group: page
 kind: guideline
 strength: must

@@ -2,6 +2,7 @@
 id: thumb-zone-actions
 name_vi: Hành động chính trong tầm ngón cái trên mobile
 rule: "Trên mobile, hành động chính của màn hình nằm ở nửa dưới, trong tầm ngón cái (ví dụ thanh dưới cố định). Hành động nguy hiểm cấp trang (xoá cả bài, huỷ chiến dịch) không đặt ở chỗ ngón cái chạm nhiều nhất, không sát nút chính, không mang kiểu nút chính."
+short: "Mobile: hành động chính ở nửa dưới (tầm ngón cái); nguy hiểm cấp trang tránh chỗ đó, không sát, không giống nút chính."
 group: layout
 kind: guideline
 strength: should

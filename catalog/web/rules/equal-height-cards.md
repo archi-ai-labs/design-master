@@ -2,6 +2,7 @@
 id: equal-height-cards
 name_vi: Card cùng hàng cao bằng nhau
 rule: "Card hoặc tag cùng hàng, cùng lưới phải cao bằng nhau, số liệu canh đáy, bất kể nội dung dài hay ngắn."
+short: "Card hoặc tag cùng hàng, cùng lưới phải cao bằng nhau, số liệu canh đáy, bất kể nội dung dài hay ngắn."
 group: layout
 kind: guideline
 strength: must

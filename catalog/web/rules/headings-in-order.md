@@ -2,6 +2,7 @@
 id: headings-in-order
 name_vi: Tiêu đề là thẻ heading thật, đúng cấp
 rule: "Chữ trông như tiêu đề phải là thẻ h1–h6 thật. h1 là tên trang, phần dùng h2, phần con h3, tránh nhảy cấp. Chọn cấp theo cấu trúc, chỉnh cỡ chữ bằng CSS."
+short: "Chữ trông như tiêu đề dùng thẻ h1–h6 thật: h1 tên trang, h2 phần, h3 phần con, tránh nhảy cấp; cỡ chữ chỉnh bằng CSS."
 group: hierarchy
 kind: guideline
 strength: must

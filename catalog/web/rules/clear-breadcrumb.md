@@ -2,6 +2,7 @@
 id: clear-breadcrumb
 name_vi: Breadcrumb rõ ràng, có lối quay lại
 rule: "Breadcrumb là một hàng có dấu phân cách > rõ và dấu hiệu quay lại. Không phải các dòng chữ xám chồng lên nhau."
+short: "Breadcrumb là một hàng có dấu phân cách > rõ và dấu hiệu quay lại, không phải các dòng chữ xám chồng nhau."
 group: hierarchy
 kind: pattern
 strength: must

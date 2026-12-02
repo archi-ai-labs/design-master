@@ -2,6 +2,7 @@
 id: report-feedback-to-library
 name_vi: "Góp ý ngược về thư viện sau mỗi lần bị sửa"
 rule: "Người dùng sửa lại thứ làm theo quy tắc, nêu sở thích chưa có quy tắc, hoặc quy tắc mơ hồ, chọi nhau: vẫn làm theo lời họ, rồi ghi một góp ý bằng scripts/report.mjs và báo một dòng. Không chặn việc đang làm."
+short: "Quy tắc bị người dùng sửa, thiếu, mơ hồ hay chọi nhau: làm theo họ, ghi góp ý bằng scripts/report.mjs, báo một dòng."
 group: process
 kind: process
 strength: must

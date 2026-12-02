@@ -2,6 +2,7 @@
 id: consistent-placement
 name_vi: Cùng hành động, cùng vị trí trên mọi trang
 rule: "Thành phần lặp lại giữa các trang (menu, hành động tạo chính, tìm kiếm, trợ giúp) nằm cùng vị trí và cùng thứ tự trên mọi trang, gọi cùng một tên. Người dùng không phải tìm lại nút quen ở trang mới."
+short: "Thành phần lặp lại (menu, hành động tạo chính, tìm kiếm, trợ giúp) cùng vị trí, cùng thứ tự, cùng tên trên mọi trang."
 group: layout
 kind: guideline
 strength: should

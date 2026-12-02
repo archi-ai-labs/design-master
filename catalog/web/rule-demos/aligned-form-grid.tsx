@@ -2,11 +2,11 @@ import { useId } from "react";
 import { k } from "../demos/_kit";
 
 const FIELDS = [
-  { name: "ten-du-an", label: "Tên dự án", ph: "VD: Khoá IELTS T12", w: 190 },
+  { name: "project-name", label: "Tên dự án", ph: "VD: Khoá IELTS T12", w: 190 },
   { name: "khach-hang", label: "Khách hàng", ph: "VD: Bee Center", w: 140 },
   { name: "bat-dau", label: "Bắt đầu", ph: "VD: 01/12/2026", w: 110 },
   { name: "ngan-sach", label: "Ngân sách", ph: "VD: 15.000.000 ₫", w: 160 },
-  { name: "ghi-chu", label: "Ghi chú", ph: "VD: Ưu tiên TikTok", w: 120, wide: true },
+  { name: "note", label: "Ghi chú", ph: "VD: Ưu tiên TikTok", w: 120, wide: true },
 ];
 const labelStyle = { fontSize: 13, fontWeight: 600 } as const;
 const inputStyle = { padding: "6px 10px" } as const;

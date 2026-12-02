@@ -2,6 +2,7 @@
 id: contrast-aa
 name_vi: Chữ và điều khiển đủ tương phản (AA)
 rule: "Chữ thường đạt tương phản ≥ 4.5:1 với nền, chữ lớn ≥ 3:1. Viền ô nhập, icon điều khiển và trạng thái đạt ≥ 3:1. Không dùng chữ xám nhạt cho thanh lịch."
+short: "Chữ thường tương phản ≥ 4.5:1, chữ lớn ≥ 3:1; viền ô nhập, icon điều khiển, trạng thái ≥ 3:1; không dùng chữ xám nhạt."
 group: color
 kind: guideline
 strength: must

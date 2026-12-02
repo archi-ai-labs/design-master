@@ -2,6 +2,7 @@
 id: consult-before-changing
 name_vi: "Chế độ tư vấn: khảo sát trước, người dùng duyệt rồi mới sửa"
 rule: "Mặc định làm luôn. Gọi /dm-web review, nói tư vấn hoặc khảo sát, hoặc DESIGN.md đặt Chế độ mặc định: tư vấn thì chưa sửa code: làm trang HTML đặt hiện tại cạnh đề xuất, người dùng duyệt từng mục, chỉ sửa mục được duyệt."
+short: "Mặc định làm luôn; /dm-web review, “tư vấn”, “khảo sát” hay DESIGN.md đặt tư vấn: chưa sửa code, chỉ sửa mục được duyệt."
 group: process
 kind: process
 strength: must

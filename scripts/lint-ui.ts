@@ -34,7 +34,24 @@ export const CHECKS: Record<string, { severity: Severity; desc: string }> = {
   "example-placeholder": { severity: "warn", desc: "Placeholder không phải ví dụ cụ thể bắt đầu bằng \"VD:\"." },
   "allow-zoom": { severity: "error", desc: "Chặn phóng to: viewport có user-scalable=no hoặc maximum-scale < 2, hay chặn chụm trên cả trang." },
   "allow-paste": { severity: "error", desc: "Chặn dán (onPaste gọi preventDefault)." },
+  "entry-form-in-dialog": { severity: "error", desc: "Form tạo mới/nhập liệu bung tại chỗ trên trang. Mở nó trong dialog, drawer hoặc trang riêng; trang phía sau không xê dịch." },
   "image-dimensions": { severity: "warn", desc: "<img>/<video> thiếu width và height (hoặc khung aspect-ratio): trang nhảy khi ảnh tải xong." },
+  "alt-text-for-meaning": { severity: "error", desc: "<img> thiếu thuộc tính alt: trình đọc màn hình đọc tên file. Ảnh trang trí thì alt=\"\"." },
+  "link-vs-button": { severity: "error", desc: "Điều hướng phải là <a href> thật; hành động là <button>. Không dùng <a> không href, href=\"#\" hay javascript:." },
+  "headings-in-order": { severity: "warn", desc: "Tiêu đề nhảy cấp khi đi xuống: lồng theo cấp, chỉnh cỡ chữ bằng CSS." },
+  "right-input-type": { severity: "warn", desc: "Ô nhập sai type/inputMode: bàn phím điện thoại và tự điền không đúng." },
+  "password-manager-friendly": { severity: "warn", desc: "Ô đăng nhập không hợp với trình quản lý mật khẩu." },
+  "no-spellcheck-codes": { severity: "warn", desc: "Ô tên tài khoản/mã thiếu spellCheck={false} (kèm autoCorrect=\"off\" autoCapitalize=\"none\")." },
+  "mobile-input-16px": { severity: "warn", desc: "Chữ trong ô nhập < 16px: Safari iOS tự phóng to khi chạm. Đặt ≥ 16px ở màn hẹp." },
+  "no-default-gradient": { severity: "warn", desc: "Gradient trang trí: nền, thẻ, nút dùng màu phẳng từ token. Gradient kỹ thuật (mặt nạ mờ mép, skeleton) thì ghi lint-ui-allow." },
+  "no-glow-affordance": { severity: "warn", desc: "Quầng sáng màu quanh phần tử: bóng chỉ để báo lớp, màu xám trung tính. Vòng focus là ngoại lệ." },
+  "z-index-scale": { severity: "warn", desc: "z-index số lớn để đè cho chắc: dùng token của thang lớp (dropdown, sticky, overlay, modal, toast)." },
+  "radius-scale": { severity: "warn", desc: "Bo góc lớn ngoài thang (sm/md/lg + full): thẻ bo lớn nhất, nút nhỏ hơn, nhãn nhỏ nhất." },
+  "one-ui-language": { severity: "warn", desc: "Chữ giao diện tiếng Anh trong giao diện tiếng Việt." },
+  "vi-number-date-format": { severity: "warn", desc: "Định dạng số/ngày không theo vi-VN: truyền locale \"vi-VN\" cho toLocale*/Intl." },
+  "ellipsis-char": { severity: "warn", desc: "Ba dấu chấm \"...\" trong chữ giao diện: dùng một ký tự \"…\"." },
+  "decorative-icons-hidden": { severity: "warn", desc: "<svg> không aria-hidden và không có tên: icon trang trí thì aria-hidden=\"true\", icon mang nghĩa thì role=\"img\" + aria-label." },
+  "safe-area-insets": { severity: "warn", desc: "Thanh cố định dính đáy thiếu env(safe-area-inset-bottom)." },
 };
 
 type Kind = "js" | "css" | "html";
@@ -320,7 +337,387 @@ export function lintUiSource(file: string, src: string): Finding[] {
     add(t.start, "image-dimensions");
   }
 
+  // entry-form-in-dialog: form nằm trong vùng bung tại chỗ (<details>, Disclosure/Accordion…, hoặc {open && (…)}) mà không có dialog bọc
+  const FORM_RE = /<(?:form|(?:[A-Z][\w.]*)?Form)(?=[\s/>])/;
+  const DIALOG_RE = /<dialog\b|\brole\s*=\s*\{?\s*["'](?:alert)?dialog["']|<(?:[A-Z][\w.]*)?(?:Dialog|Drawer|Sheet|Modal|Popover)(?=[\s/>])|\bshowModal\s*\(/;
+  const formAt = (seg: string) => { const f = FORM_RE.exec(seg); return f && !DIALOG_RE.test(seg) ? f.index : -1; };
+  // Đang nằm trong một <dialog>/Dialog/Drawer… mở phía trên (khung luôn render, chỉ nội dung có điều kiện)
+  const SHELL = "dialog|(?:[A-Z][\\w.]*)?(?:Dialog|Drawer|Sheet|Modal|Popover)";
+  const insideShell = (idx: number) => {
+    const before = code.slice(0, idx);
+    const opens = [...before.matchAll(new RegExp(`<(${SHELL})(?=[\\s>])`, "g"))].length;
+    const closes = [...before.matchAll(new RegExp(`</(${SHELL})>`, "g"))].length;
+    return opens > closes || /\brole\s*=\s*\{?\s*["'](?:alert)?dialog["']/.test(before.slice(-1500));
+  };
+  for (const m of code.matchAll(/<(details|(?:[A-Z][\w.]*)?(?:Disclosure|Collapsible|Accordion|Expander|Expandable))(?=[\s>])/g)) {
+    const idx = m.index ?? 0;
+    const head = scanTags(code.slice(idx), m[1].replace(/[.$]/g, "\\$&"))[0];
+    if (!head || code.startsWith("/>", idx + head.end)) continue; // tự đóng: không bọc gì
+    const close = code.indexOf(`</${m[1]}>`, idx);
+    if (close < 0) continue;
+    if (formAt(code.slice(idx + head.end, close)) >= 0) add(idx, "entry-form-in-dialog", `<${m[1]}> bọc form`);
+  }
+  for (const m of code.matchAll(/\{\s*([\w.$]+)\s*(?:&&|\?)\s*\(?\s*</g)) {
+    if (!/open|show|expand|adding|creating|visible/i.test(m[1])) continue; // `editing`: sửa tại chỗ là ngoại lệ của quy tắc
+    const idx = m.index ?? 0;
+    const seg = code.slice(idx, skipBraces(code, idx));
+    const at = formAt(seg);
+    if (at >= 0 && !insideShell(idx)) add(idx + at, "entry-form-in-dialog", `form hiện bằng {${m[1]} && …}`, "warn");
+  }
+
+  lintMore({ kind, code, lines, lineOf, add });
+
   return out.sort((a, b) => a.line - b.line);
+}
+
+// ───────────── Nhóm check thứ hai: trợ năng thẻ, form, CSS, chữ ─────────────
+
+type Add = (idx: number, rule: string, detail?: string, severity?: Severity, own?: string) => void;
+interface Ctx { kind: Kind; code: string; lines: string[]; lineOf: (idx: number) => number; add: Add }
+
+/** Chữ tiếng Việt có dấu: file có chữ này thì coi là giao diện tiếng Việt */
+const VI_RE = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
+/** "userName", "user_name", "${id}-email" → ["user", "name"], ["id", "email"] */
+const words = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+const escRe = (s: string) => s.replace(/[$.]/g, "\\$&");
+
+/** Giá trị onClick={tên} → thân hàm cùng tên trong file; còn lại trả nguyên biểu thức */
+function handlerText(code: string, v: string): string {
+  const id = /^\s*(?:this\.)?([A-Za-z_$][\w$]*)\s*$/.exec(v)?.[1];
+  if (!id) return v;
+  const def = new RegExp(`(?:function\\s+${escRe(id)}\\s*\\(|(?:const|let|var)\\s+${escRe(id)}\\s*(?::[^=]+)?=)`).exec(code);
+  if (!def) return v;
+  const seg = code.slice(def.index + def[0].length, def.index + def[0].length + 800);
+  const b = seg.indexOf("{"), semi = seg.search(/;|\n\s*\n/);
+  return b >= 0 && (semi < 0 || b < semi) ? seg.slice(0, skipBraces(seg, b)) : seg.slice(0, semi < 0 ? seg.length : semi);
+}
+
+/** Vùng CSS: cả file .css; <style> trong HTML; <style>{`…`}</style>, css`…`, styled.x`…` trong JS */
+function cssRegions(code: string, kind: Kind): { text: string; base: number }[] {
+  if (kind === "css") return [{ text: code, base: 0 }];
+  const re = kind === "html"
+    ? /<style\b[^>]*>([\s\S]*?)<\/style>/gi
+    : /(?:<style[^>]*>\s*\{\s*|\bcss\s*|\bstyled(?:\.\w+|\([^)]*\))\s*|\bcreateGlobalStyle\s*)`([^`]*)`/g;
+  return [...code.matchAll(re)].map((m) => ({ text: m[1], base: (m.index ?? 0) + m[0].lastIndexOf(m[1]) }));
+}
+
+/** Khối CSS lá (không chứa khối con): selector, thân, vị trí đầu thân, các at-rule/selector bao ngoài */
+function cssBlocks(text: string, base: number) {
+  const out: { sel: string; body: string; at: number; parents: string[] }[] = [];
+  const stack: { sel: string; start: number; child: boolean }[] = [];
+  let p = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === "{") {
+      if (stack.length) stack[stack.length - 1].child = true;
+      stack.push({ sel: text.slice(p, i).trim(), start: i + 1, child: false });
+      p = i + 1;
+    } else if (c === "}") {
+      const b = stack.pop();
+      if (b && !b.child) out.push({ sel: b.sel, body: text.slice(b.start, i), at: base + b.start, parents: stack.map((s) => s.sel) });
+      p = i + 1;
+    } else if (c === ";") p = i + 1;
+  }
+  return out;
+}
+
+/** Object {…} bao quanh vị trí idx (lùi tới "{" chưa đóng) */
+function enclosingObject(code: string, idx: number): string {
+  let d = 0;
+  for (let j = idx; j >= Math.max(0, idx - 1500); j--) {
+    if (code[j] === "}") d++;
+    else if (code[j] === "{" && d-- === 0) return code.slice(j, skipBraces(code, j));
+  }
+  return code.slice(Math.max(0, idx - 200), idx + 200);
+}
+
+/** Tách theo dấu phẩy ngoài ngoặc: "0 0 4px a, 0 0 8px rgb(1,2,3)" → 2 phần */
+function splitTop(v: string): string[] {
+  const parts: string[] = [];
+  let d = 0, from = 0;
+  for (let i = 0; i < v.length; i++) {
+    if (v[i] === "(") d++;
+    else if (v[i] === ")") d--;
+    else if (v[i] === "," && d === 0) { parts.push(v.slice(from, i)); from = i + 1; }
+  }
+  return [...parts, v.slice(from)];
+}
+
+/** true = xám/đen/trắng, false = có màu, null = không biết (var(), oklch…) */
+function neutralColor(color: string): boolean | null {
+  const c = color.trim().toLowerCase();
+  if (/^(black|white|gray|grey|silver|transparent|currentcolor)$/.test(c)) return true;
+  const hsl = /^hsla?\(\s*[\d.]+(?:deg)?[\s,]+([\d.]+)%/.exec(c);
+  if (hsl) return Number(hsl[1]) <= 12;
+  let rgb: number[] | null = null;
+  const hex = /^#([0-9a-f]{3,8})$/.exec(c);
+  if (hex) {
+    const h = hex[1].length <= 4 ? hex[1].split("").map((x) => x + x).join("") : hex[1];
+    rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  }
+  const fn = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/.exec(c);
+  if (fn) rgb = [fn[1], fn[2], fn[3]].map(Number);
+  if (rgb) return Math.max(...rgb) - Math.min(...rgb) <= 24;
+  if (/^[a-z]+$/.test(c)) return false; // red, indigo, hotpink…
+  return null;
+}
+
+/** Bóng lệch 0, nhoè ≥ 8px, màu không trung tính → trả phần bóng đó */
+function glowIn(value: string): string | null {
+  for (const part of splitTop(value)) {
+    if (/\binset\b|var\(|okl(?:ch|ab)|\blab\(|\blch\(|color-mix/i.test(part)) continue;
+    const color = /rgba?\([^)]*\)|hsla?\([^)]*\)|#[0-9a-f]{3,8}\b|\b(?!px\b|rem\b|em\b|inset\b)[a-z]+\b/i.exec(part)?.[0];
+    if (!color || neutralColor(color) !== false) continue;
+    const nums = [...part.replace(color, " ").matchAll(/(-?\d*\.?\d+)(px|rem|em)?/g)].map((m) => Number(m[1]) * (m[2] === "rem" || m[2] === "em" ? 16 : 1));
+    if (nums.length >= 3 && nums[0] === 0 && nums[1] === 0 && nums[2] >= 8) return part.trim();
+  }
+  return null;
+}
+
+/** Lấy giá trị class/className của một thẻ (cả chuỗi trong cn(…)) */
+const classText = (t: Tag) => {
+  const a = get(t, "classname", "class");
+  if (!a?.value) return "";
+  return a.literal ? a.value : [...a.value.matchAll(/(["'`])((?:(?!\1)[^\\]|\\.)*)\1/g)].map((q) => q[2]).join(" ");
+};
+const unprefixed = (cls: string) => cls.split(/\s+/).filter((c) => c && !c.includes(":"));
+
+/** s[i] === "(" → vị trí sau ")" khớp */
+function skipParens(s: string, i: number): number {
+  let d = 0;
+  for (let j = i; j < s.length; j++) { if (s[j] === "(") d++; else if (s[j] === ")" && --d === 0) return j + 1; }
+  return s.length;
+}
+
+function lintMore({ kind, code, lines, lineOf, add }: Ctx): void {
+  const isVi = VI_RE.test(code);
+  const tagsAll = kind === "css" ? [] : scanTags(code, "[A-Za-z][\\w.]*");
+  const tags = (re: RegExp) => tagsAll.filter((t) => re.test(t.name));
+
+  // alt-text-for-meaning: <img> thiếu alt (alt="" là hợp lệ cho ảnh trang trí); alt là tên file / "ảnh" / "icon"
+  for (const t of tags(/^img$/)) {
+    if (t.spread) continue;
+    const alt = get(t, "alt");
+    if (!alt) add(t.start, "alt-text-for-meaning");
+    else if (alt.literal && alt.value?.trim() && /^\s*(?:image|img|ảnh|hình|hình ảnh|icon|photo|picture)\s*$|\.(?:png|jpe?g|gif|svg|webp|avif)\s*$/i.test(alt.value))
+      add(t.start, "alt-text-for-meaning", `alt="${alt.value.trim()}"`, "warn", "alt là tên file hoặc chữ chung chung (image, ảnh, icon): nói điều ảnh cho thấy, hoặc alt=\"\" nếu trang trí.");
+  }
+
+  // link-vs-button: <a> không href mà có onClick, href="#"/javascript:; <button> chỉ để điều hướng
+  for (const t of tags(/^a$/)) {
+    if (t.spread) continue;
+    const href = get(t, "href");
+    const click = get(t, "onclick", "@click", "v-on:click", "on:click");
+    if (!href) { if (click) add(t.start, "link-vs-button", "<a> có onClick, không có href"); }
+    else if (href.literal && /^\s*(?:#\s*$|javascript:)/i.test(href.value ?? "")) add(t.start, "link-vs-button", `href="${href.value}"`);
+  }
+  const NAV = /\b(?:router|history)\.(?:push|replace)\s*\(|\bnavigate\s*\(|\blocation(?:\.href)?\s*=(?!=)|\blocation\.(?:assign|replace)\s*\(/;
+  for (const t of tags(/^(?:button|Button)$/)) {
+    const click = get(t, "onclick", "@click", "v-on:click", "on:click");
+    if (click?.value && NAV.test(handlerText(code, click.value)))
+      add(t.start, "link-vs-button", "", "warn", "<button> dùng để điều hướng (router.push/navigate/location): dùng <a href> hoặc Link để mở tab mới, xem đường dẫn được.");
+  }
+
+  // headings-in-order: trong một component, tiêu đề đi xuống nhảy cấp (h2 → h4). Sang component/dialog mới thì tính lại.
+  let prev = 0;
+  for (const m of code.matchAll(/<h([1-6])(?=[\s>])|^(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s+[A-Z]|^(?:export\s+)?const\s+[A-Z]\w*\s*[:=]|<dialog\b|\brole\s*=\s*\{?\s*["'](?:alert)?dialog/gm)) {
+    if (!m[1]) { prev = 0; continue; }
+    const lv = Number(m[1]);
+    if (prev && lv > prev + 1) add(m.index ?? 0, "headings-in-order", `h${prev} → h${lv}`);
+    prev = lv;
+  }
+
+  // Ô nhập: right-input-type, password-manager-friendly, no-spellcheck-codes, mobile-input-16px
+  const CODE_WORDS = new Set(["username", "code", "otp", "slug", "coupon", "token", "voucher", "referral", "promo", "handle"]);
+  for (const t of tags(/^(?:input|textarea|[A-Za-z]*(?:Input|TextField|Textarea|TextArea))$/)) {
+    if (t.spread) continue;
+    const type = get(t, "type");
+    const tv = !type ? "" : type.literal ? (type.value ?? "").trim().toLowerCase() : null;
+    const ac = get(t, "autocomplete");
+    const acv = (ac?.value ?? "").trim().toLowerCase();
+    const w = words([get(t, "name")?.value ?? "", get(t, "id")?.value ?? ""].join(" "));
+    const isTextInput = t.name !== "textarea" && !/Textarea|TextArea/.test(t.name) && (tv === "" || tv === "text");
+
+    if (tv === "number") add(t.start, "right-input-type", "", "warn", "type=\"number\": dễ tăng giảm nhầm khi cuộn, không báo ký tự sai. Tiền/số lượng: type=\"text\" inputMode=\"numeric\"; giữ thì ghi lý do.");
+    else if (isTextInput) {
+      let want = "";
+      if (w.includes("email") || acv === "email") want = "email";
+      else if (w.some((x) => ["phone", "tel", "sdt", "mobile"].includes(x)) || acv.startsWith("tel")) want = "tel";
+      else if (w.some((x) => ["url", "website", "homepage"].includes(x)) || acv === "url") want = "url";
+      if (want) add(t.start, "right-input-type", `ô ${want} cần type="${want}"`);
+      else if ((w.includes("otp") || acv === "one-time-code") && !get(t, "inputmode")) add(t.start, "right-input-type", "ô mã xác nhận cần inputMode=\"numeric\" autoComplete=\"one-time-code\"");
+    }
+
+    if (tv === "password" && !ac) add(t.start, "password-manager-friendly", "", "warn", "Ô mật khẩu thiếu autoComplete: current-password (đăng nhập) hoặc new-password (đăng ký, đổi mật khẩu).");
+    else if ((tv === "password" || w.includes("username") || acv === "username") && acv === "off") add(t.start, "password-manager-friendly", "", "warn", "autoComplete=\"off\" trên ô tài khoản/mật khẩu chặn trình quản lý mật khẩu.");
+
+    if (isTextInput && (w.some((x) => CODE_WORDS.has(x)) || w.join("-").includes("user-name"))) {
+      const sp = get(t, "spellcheck");
+      if (!sp || !/^false$/.test((sp.value ?? "").trim())) add(t.start, "no-spellcheck-codes", `name/id "${w.join("-")}"`);
+    }
+
+    // mobile-input-16px (JSX): chữ trong ô < 16px qua style hoặc Tailwind không tiền tố màn
+    if (tv !== null && /^(?:|text|email|tel|url|search|password|number)$/.test(tv)) {
+      const style = get(t, "style")?.value ?? "";
+      const fs = /\bfontSize\s*:\s*["'`]?(\d*\.?\d+)(px|rem|em)?/.exec(style);
+      const px = fs ? Number(fs[1]) * (fs[2] === "rem" || fs[2] === "em" ? 16 : 1) : 16;
+      const twSmall = unprefixed(classText(t)).find((c) => /^text-(?:xs|sm)$/.test(c) || Number(/^text-\[(\d+)px\]$/.exec(c)?.[1] ?? 16) < 16);
+      if (px < 16) add(t.start, "mobile-input-16px", `fontSize ${fs?.[1]}${fs?.[2] ?? "px"}`);
+      else if (twSmall) add(t.start, "mobile-input-16px", twSmall);
+    }
+  }
+
+  // CSS: mobile-input-16px, safe-area-insets
+  const blocks = cssRegions(code, kind).flatMap((r) => cssBlocks(r.text, r.base));
+  const INPUT_SEL = /(?<![\w-])(?:input|textarea|select)(?![\w-])/;
+  const inputBlocks = blocks.filter((b) => INPUT_SEL.test(b.sel) && !/::?placeholder|\[type=["']?(?:checkbox|radio|range|color|file|submit|button)/.test(b.sel));
+  const sizeOf = (body: string) => {
+    const m = /\bfont-size\s*:\s*(\d*\.?\d+)(px|rem|em)\b/.exec(body) ?? /\bfont\s*:[^;]*?(\d*\.?\d+)(px|rem)\b/.exec(body);
+    return m ? { px: Number(m[1]) * (m[2] === "px" ? 1 : 16), at: m.index, text: `${m[1]}${m[2]}` } : null;
+  };
+  // Đã có khối nâng ô lên ≥ 16px ở màn hẹp (media max-width) thì cỡ nhỏ ở màn rộng là hợp lệ
+  const hasMobileOverride = inputBlocks.some((b) => b.parents.some((p) => /max-width/.test(p)) && (sizeOf(b.body)?.px ?? 0) >= 16);
+  if (!hasMobileOverride) for (const b of inputBlocks) {
+    if (b.parents.some((p) => /@media[^{]*min-width/.test(p))) continue; // chỉ màn rộng
+    const s = sizeOf(b.body);
+    if (s && s.px < 16) add(b.at + s.at, "mobile-input-16px", `${b.sel.replace(/\s+/g, " ").slice(0, 40)} { font-size: ${s.text} }`);
+  }
+  const SAFE_MSG = "Thanh cố định dính đáy thiếu env(safe-area-inset-bottom): với viewport-fit=cover, nút chạm thanh home của iPhone. Trang không dùng viewport-fit=cover thì bỏ qua.";
+  for (const b of blocks) {
+    if (/\bposition\s*:\s*fixed\b/.test(b.body) && /\bbottom\s*:\s*0(?:px)?\s*(?:;|!|$)/.test(b.body) && !/safe-area-inset|\btop\s*:|\binset\s*:/.test(b.body)) // có top: là cột/lớp phủ cao hết màn, không phải thanh đáy
+      add(b.at, "safe-area-insets", "", "warn", SAFE_MSG);
+  }
+  if (kind !== "css") {
+    for (const m of code.matchAll(/\bposition\s*:\s*["'`]fixed["'`]/g)) {
+      const obj = enclosingObject(code, m.index ?? 0);
+      if (/\bbottom\s*:\s*["'`]?0(?:px)?["'`]?\s*[,}]/.test(obj) && !/safe-area-inset|\btop\s*:|\binset\s*:/.test(obj)) add(m.index ?? 0, "safe-area-insets", "", "warn", SAFE_MSG);
+    }
+    for (const t of tagsAll) {
+      const cls = classText(t);
+      if (!cls) continue;
+      const u = unprefixed(cls);
+      if (u.includes("fixed") && u.includes("bottom-0") && !u.some((c) => /^(?:top-|inset-0|inset-y-)/.test(c)) && !/safe/.test(cls))
+        add(t.start, "safe-area-insets", "", "warn", SAFE_MSG);
+    }
+  }
+
+  // no-default-gradient: gradient trang trí (trừ mặt nạ mờ mép, skeleton, bóng báo cuộn — các stop trong suốt)
+  for (const m of code.matchAll(/(?:repeating-)?(?:linear|radial|conic)-gradient\s*\(/g)) {
+    const idx = m.index ?? 0;
+    const l = lineOf(idx);
+    const ctx = lines.slice(Math.max(0, l - 3), l + 1).join("\n");
+    const decl = code.slice(Math.max(code.lastIndexOf(";", idx), code.lastIndexOf("{", idx), code.lastIndexOf("\n", idx), 0), idx);
+    const args = code.slice(idx, skipParens(code, idx + m[0].length - 1));
+    if (/mask/i.test(decl) || /skeleton|shimmer|scroll-?shadow/i.test(ctx) || /transparent|rgba?\([^)]*[,/]\s*0(?:\.0+)?\s*\)/.test(args)) continue;
+    add(idx, "no-default-gradient", m[0].replace(/\s*\($/, ""));
+  }
+  for (const m of code.matchAll(/(?<![\w-])(?:[\w-]+:)*bg-(?:gradient-to|linear-to|linear|radial|conic)(?:-[\w[\]]+)?(?![\w-])/g)) {
+    if (!/skeleton|shimmer/i.test(lines[lineOf(m.index ?? 0)])) add(m.index ?? 0, "no-default-gradient", m[0]);
+  }
+  for (const m of code.matchAll(/background-clip\s*:\s*text|backgroundClip\s*:\s*["']text|(?<![\w-])bg-clip-text(?![\w-])/gi))
+    add(m.index ?? 0, "no-default-gradient", "", "warn", "Chữ tô gradient (background-clip: text): chữ dùng một màu phẳng.");
+
+  // no-glow-affordance: quầng sáng màu (lệch 0, nhoè lớn); bỏ qua quy tắc focus (vòng focus là ngoại lệ)
+  const nearFocus = (idx: number) => { const l = lineOf(idx); return /focus/i.test(lines.slice(Math.max(0, l - 4), l + 1).join("\n")); };
+  for (const m of code.matchAll(/\b(?:box-shadow|boxShadow)\s*:\s*["'`]?([^;"'`}\n]+)|drop-shadow\(((?:[^()]|\([^()]*\))*)\)/g)) {
+    const g = glowIn(m[1] ?? m[2] ?? "");
+    if (g && !nearFocus(m.index ?? 0)) add(m.index ?? 0, "no-glow-affordance", g);
+  }
+  for (const m of code.matchAll(/(?<![\w-])((?:[\w-]+:)*)(?:drop-)?shadow-(?:\[([^\]]+)\]|(?!(?:sm|md|lg|xl|2xl|inner|none|black|white|gray|grey|slate|zinc|neutral|stone)\b)([a-z]+)-(\d{2,3})(?:\/\d+)?)(?![\w-])/g)) {
+    if (/focus/.test(m[1])) continue;
+    const g = m[2] ? glowIn(m[2].replace(/_/g, " ")) : m[3] ? m[0] : null;
+    if (g && !nearFocus(m.index ?? 0)) add(m.index ?? 0, "no-glow-affordance", m[0].slice(m[1].length));
+  }
+
+  // z-index-scale: số lớn "đè cho chắc"; trong file có z-index thì 9999… đứng riêng cũng tính (Cách kiểm: tìm 9999)
+  const zLines = new Set<number>();
+  for (const m of code.matchAll(/\b(?:z-index|zIndex)\s*:\s*["'`]?(\d+)|(?<![\w-])(?:[\w-]+:)*z-\[(\d+)\]/g)) {
+    const n = Number(m[1] ?? m[2]);
+    if (n >= 1000) { add(m.index ?? 0, "z-index-scale", `${n}`); zLines.add(lineOf(m.index ?? 0)); }
+  }
+  if (/\bz-index\b|\bzIndex\b|(?<![\w-])z-\[/.test(code)) for (const m of code.matchAll(/(?<![\w.#-])9{4,}(?![\w.])/g)) {
+    if (!zLines.has(lineOf(m.index ?? 0))) add(m.index ?? 0, "z-index-scale", `${m[0]} trong file có z-index`);
+  }
+
+  // radius-scale: bo góc ≥ 20px (trừ pill/tròn: %, ≥ 999, hay bằng nửa cạnh), Tailwind rounded-2xl/3xl/[≥20px]
+  for (const m of code.matchAll(/\b(?:border(?:-(?:top|bottom)-(?:left|right))?-radius|border(?:Top|Bottom)?(?:Left|Right)?Radius)\s*:\s*["'`]?([^;"'`}\n,]+)/g)) {
+    const v = m[1];
+    if (/%|var\(|calc\(/.test(v)) continue;
+    const vals = [...v.matchAll(/(\d*\.?\d+)(px|rem|em)?/g)].map((x) => Number(x[1]) * (x[2] === "rem" || x[2] === "em" ? 16 : 1));
+    const big = Math.max(0, ...vals);
+    if (big < 20 || big >= 999) continue;
+    const l = lineOf(m.index ?? 0);
+    const sides = [...lines[l].matchAll(/\b(?:width|height)\s*:\s*["'`]?(\d+)/g)].map((x) => Number(x[1]));
+    if (sides.length && Math.min(...sides) <= big * 2) continue; // tròn hoặc pill
+    if (/avatar|pill|chip|switch|toggle|dot|circle|fab|knob|thumb/i.test(lines.slice(Math.max(0, l - 2), l + 1).join("\n"))) continue;
+    add(m.index ?? 0, "radius-scale", `${big}px`);
+  }
+  for (const m of code.matchAll(/(?<![\w-])(?:[\w-]+:)*rounded(?:-(?:t|b|l|r|s|e|tl|tr|bl|br|ss|se|es|ee))?-(2xl|3xl|\[(\d+)px\])(?![\w-])/g)) {
+    if (m[2] && Number(m[2]) < 20) continue;
+    add(m.index ?? 0, "radius-scale", m[0]);
+  }
+
+  // one-ui-language + vi-number-date-format: chỉ trong file có chữ tiếng Việt
+  if (isVi && kind !== "css") {
+    const EN = /^(?:Submit|Cancel|Save|Delete|Edit|Loading|Search|Close|Back|Next|Settings|Error|Copy)\b[A-Za-z .!…]*$/;
+    const english = (s: string) => { const x = s.replace(/^[^A-Za-z]+/, "").trim(); return x && EN.test(x) && !VI_RE.test(x) ? x : ""; };
+    for (const m of code.matchAll(/>([^<>{}\n]+)</g)) {
+      const x = english(m[1]);
+      if (x) add((m.index ?? 0) + 1 + m[1].indexOf(x), "one-ui-language", `"${x}"`);
+    }
+    for (const m of code.matchAll(/>\s*\{\s*(["'])([^"'\n]+)\1\s*\}\s*</g)) {
+      const x = english(m[2]);
+      if (x) add(m.index ?? 0, "one-ui-language", `"${x}"`);
+    }
+    // Bảng chữ khai bằng object: { save: "Save", copy: "Copy" }
+    for (const m of code.matchAll(/\b\w+\s*:\s*(["'])(Submit|Cancel|Save|Delete|Edit|Loading|Search|Close|Back|Next|Settings|Copy)\1/g))
+      add(m.index ?? 0, "one-ui-language", `"${m[2]}"`);
+    for (const t of tagsAll) for (const n of ["aria-label", "title", "placeholder", "label"]) {
+      const a = t.attrs.get(n);
+      const x = a?.literal && a.value ? english(a.value) : "";
+      if (x) add(t.start, "one-ui-language", `${n}="${x}"`);
+    }
+    for (const m of code.matchAll(/\.(toLocale(?:Date|Time)?String)\s*\(\s*(?:\)|undefined\b|(["'`])([^"'`]*)\2)|\bIntl\.(NumberFormat|DateTimeFormat)\s*\(\s*(?:\)|undefined\b|(["'`])([^"'`]*)\5)/g)) {
+      const locale = m[3] ?? m[6];
+      if (locale === undefined || !/^vi\b/i.test(locale)) add(m.index ?? 0, "vi-number-date-format", `${m[1] ?? `Intl.${m[4]}`}(${locale ? `"${locale}"` : ""})`);
+    }
+    for (const m of code.matchAll(/\bdateStyle\s*:\s*["']short["']/g))
+      add(m.index ?? 0, "vi-number-date-format", "", "warn", "dateStyle: \"short\" với vi-VN ra 5/12/26: dùng { day: \"2-digit\", month: \"2-digit\", year: \"numeric\" }.");
+  }
+
+  // ellipsis-char: "..." trong chữ giao diện (không phải spread/rest, không phải placeholder)
+  if (kind !== "css") for (const m of code.matchAll(/(?<!\.)\.\.\.(?!\.)/g)) {
+    const idx = m.index ?? 0;
+    const prevC = code[idx - 1] ?? "", nextC = code[idx + 3] ?? "";
+    if (/[\s{(\[,<|&?:=]/.test(prevC) && /[A-Za-z_$({\[]/.test(nextC)) continue; // spread, rest
+    if (nextC === "/") continue;
+    const prefix = code.slice(code.lastIndexOf("\n", idx - 1) + 1, idx);
+    if (/console\.|^\s*import\b|\bthrow\b|Error\(/.test(lines[lineOf(idx)]) || /placeholder\s*=\s*\{?\s*["'`][^"'`]*$/.test(prefix)) continue;
+    add(idx, "ellipsis-char");
+  }
+
+  // decorative-icons-hidden (ký tự): icon Unicode/emoji đứng cạnh chữ trong nút, link, tiêu đề mà không bọc aria-hidden;
+  // nút/link chỉ có icon mà không có aria-label
+  const ICON = "(?:(?:\\p{Extended_Pictographic}|[\\u2190-\\u21FF\\u2295-\\u23FF\\u2600-\\u27BF\\u29C9\\u2B00-\\u2BFF\\uFF0B\\u203A\\u2039\\u00AB\\u00BB])\\uFE0F?)";
+  const LEAD = new RegExp(`^${ICON}+\\s+\\p{L}`, "u"), TRAIL = new RegExp(`\\p{L}[^<>]*\\s${ICON}+$`, "u"), ONLY = new RegExp(`^(?:${ICON}|\\s)+$`, "u");
+  if (kind !== "css") for (const m of code.matchAll(/>([^<>{}\n]+)</g)) {
+    const text = m[1].trim();
+    if (!text) continue;
+    const open = code.lastIndexOf("<", m.index ?? 0);
+    const tag = /^<([A-Za-z][\w.]*)/.exec(code.slice(open, open + 40))?.[1] ?? "";
+    if (!/^(?:button|a|h[1-6]|label|li|summary|th|Button|Link)$/.test(tag)) continue;
+    const head = code.slice(open, (m.index ?? 0) + 1);
+    if (ONLY.test(text)) { if (!/aria-label(?:ledby)?\s*=/.test(head)) add(open, "decorative-icons-hidden", `<${tag}>${text}</${tag}>`, "warn", "Nút/link chỉ có icon mà không có aria-label: ký tự icon thành tên truy cập."); }
+    else if ((LEAD.test(text) || TRAIL.test(text)) && !/aria-label(?:ledby)?\s*=/.test(head)) add((m.index ?? 0) + 1, "decorative-icons-hidden", `"${text.slice(0, 30)}"`, "warn", "Icon cạnh chữ không bọc <span aria-hidden=\"true\">: trình đọc màn hình đọc cả tên ký tự.");
+  }
+
+  // decorative-icons-hidden: <svg> không aria-hidden, không tên (aria-label/labelledby, role="img", <title>)
+  if (kind !== "css") for (const t of tags(/^svg$/)) {
+    if (t.spread || get(t, "aria-hidden", "aria-label", "aria-labelledby", "role")) continue;
+    if (/^\s*>?\s*<title\b/.test(code.slice(t.end, t.end + 300))) continue;
+    if (/aria-hidden\s*=\s*\{?\s*["']?true["']?\s*\}?[^<>]*>\s*$/.test(code.slice(Math.max(0, t.start - 300), t.start))) continue; // bọc trong <span aria-hidden>
+    add(t.start, "decorative-icons-hidden");
+  }
 }
 
 // ───────────── CLI ─────────────

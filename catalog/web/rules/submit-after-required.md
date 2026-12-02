@@ -2,6 +2,7 @@
 id: submit-after-required
 name_vi: Khoá nút gửi tới khi điền đủ, rê vào để biết thiếu gì
 rule: "Nút gửi/tạo chính luôn hiện nhưng bị khoá (aria-disabled, không dùng disabled) khi còn trường bắt buộc trống. Rê chuột hoặc Tab tới nút thì bong bóng nói \"Còn thiếu: …\". Bấm khi đang khoá: không gửi, focus tới ô thiếu đầu tiên."
+short: "Nút gửi luôn hiện, khoá bằng `aria-disabled` (không `disabled`) khi còn ô bắt buộc trống; bong bóng “Còn thiếu: …”."
 group: form
 kind: pattern
 strength: must
@@ -17,9 +18,9 @@ autoplay:
   - [click, "button[type=submit]"]
   - [wait, 800]
   - [leave, "button[type=submit]"]
-  - [type, "input[name=tieu-de]", "Ra mắt khoá IELTS"]
+  - [type, "input[name=title]", "Ra mắt khoá IELTS"]
   - [wait, 300]
-  - [type, "input[name=ngay-dang]", "05/12/2026"]
+  - [type, "input[name=publish-date]", "05/12/2026"]
   - [wait, 1100]
 status: approved
 review_note: ""

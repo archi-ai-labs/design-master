@@ -39,7 +39,7 @@ function Table({ Name }: { Name: (p: { row: (typeof ROWS)[number] }) => ReactEle
 export function Wrong() {
   return (
     <Table Name={({ row }) => (
-      <a href={`#chien-dich-${row.id}`} data-name={row.id} title={row.name} onClick={(e) => e.preventDefault()}
+      <a href={`#campaigns-${row.id}`} data-name={row.id} title={row.name} onClick={(e) => e.preventDefault()}
         style={{ ...link, display: "block", maxWidth: 196, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
         {row.name}
       </a>
@@ -74,7 +74,7 @@ function ClampedName({ row }: { row: (typeof ROWS)[number] }) {
   return (
     <div style={{ position: "relative" }}
       onMouseEnter={() => { setHover(true); setDismissed(false); }} onMouseLeave={() => setHover(false)}>
-      <a ref={ref} href={`#chien-dich-${row.id}`} data-name={row.id} onClick={(e) => e.preventDefault()}
+      <a ref={ref} href={`#campaigns-${row.id}`} data-name={row.id} onClick={(e) => e.preventDefault()}
         onFocus={() => { setFocus(true); setDismissed(false); }} onBlur={() => setFocus(false)}
         style={{ ...link, ...clamp2 }}>
         {row.name}

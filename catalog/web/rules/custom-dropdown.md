@@ -2,6 +2,7 @@
 id: custom-dropdown
 name_vi: Dropdown tự vẽ, không dùng select gốc
 rule: "Không dùng <select> gốc của trình duyệt. Dùng dropdown tự vẽ theo mẫu combobox + listbox, đủ bàn phím và trình đọc màn hình, gửi giá trị qua input ẩn."
+short: "Không dùng `<select>` gốc; dropdown tự vẽ (combobox + listbox), đủ bàn phím, trình đọc màn hình, giá trị qua input ẩn."
 group: controls
 kind: pattern
 strength: must

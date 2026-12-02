@@ -2,6 +2,7 @@
 id: keep-input-on-error
 name_vi: Báo lỗi không xoá dữ liệu đã nhập
 rule: "Khi gửi form bị lỗi (lỗi kiểm tra hay lỗi máy chủ), giữ nguyên mọi giá trị người dùng đã nhập, cả ô đúng lẫn ô sai. Báo lỗi cạnh ô sai và đưa focus tới đó. Không reset form, không tải lại trang trắng, không để dòng lỗi đẩy nút đi."
+short: "Gửi form lỗi thì giữ mọi giá trị đã nhập, báo lỗi cạnh ô sai, focus tới đó; không reset form, không tải lại trang trắng."
 group: form
 kind: pattern
 strength: must

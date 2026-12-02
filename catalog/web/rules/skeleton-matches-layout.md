@@ -2,6 +2,7 @@
 id: skeleton-matches-layout
 name_vi: Skeleton đúng hình bố cục thật, không spinner che cả trang
 rule: "Trang hoặc một phần trang đang tải hiện skeleton đúng hình nội dung sắp tới (cùng số dòng, cùng chỗ ảnh, chữ), ngay tại chỗ đó. Không dùng spinner che cả trang. Skeleton không chứa chữ hay số giả."
+short: "Đang tải thì hiện skeleton đúng hình nội dung ngay tại chỗ; không spinner che cả trang; skeleton không có chữ, số giả."
 group: feedback
 kind: pattern
 strength: should

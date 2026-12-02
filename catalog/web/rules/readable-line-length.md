@@ -2,6 +2,7 @@
 id: readable-line-length
 name_vi: Cột chữ vừa đọc, cột phụ lấp chỗ trống
 rule: "Đoạn văn dài giữ khoảng 50–75 ký tự mỗi dòng (không quá 80) bằng max-width. Màn rộng thì phần thừa bên phải là cột phụ có ích (mục lục trang, tóm tắt, việc cần làm), không để trống; màn hẹp thì cột phụ xuống dưới hoặc thu gọn."
+short: "Đoạn văn dài giữ 50–75 ký tự/dòng (tối đa 80) bằng max-width; màn rộng thì phần thừa là cột phụ có ích, không để trống."
 group: layout
 kind: guideline
 strength: should

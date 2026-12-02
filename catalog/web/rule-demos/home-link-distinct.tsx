@@ -66,7 +66,7 @@ export function Wrong() {
 export function Right() {
   return (
     <Shell>
-      <a href="#" onClick={(e) => e.preventDefault()} aria-label="Bee Center, về trang chủ"
+      <a href="/" onClick={(e) => e.preventDefault() /* chỉ trong demo: không rời gallery */} aria-label="Bee Center, về trang chủ"
         style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px 6px 6px", borderRadius: 999, background: "#ffd23f", color: "var(--k-fg)", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
         <span aria-hidden="true" style={{ width: 22, height: 22, borderRadius: 999, background: "var(--k-fg)", color: "#ffd23f", display: "grid", placeItems: "center", fontSize: 12, fontWeight: 800 }}>B</span>
         Bee Center

@@ -2,6 +2,7 @@
 id: mock-options-on-reject
 name_vi: Người dùng không ưng thì mock 2–3 phương án để chọn
 rule: "Khi người dùng từ chối một chỉnh sửa (ví dụ kích thước), mock 2–3 phương án trực quan để họ chọn. Không đoán tiếp từng bản một."
+short: "Khi người dùng từ chối một chỉnh sửa, mock 2–3 phương án trực quan để họ chọn; không đoán tiếp từng bản một."
 group: process
 kind: process
 strength: must

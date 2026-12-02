@@ -30,7 +30,7 @@ function Card({ nav, act }: { nav: ReactNode; act: ReactNode }) {
 export function Wrong() {
   return (
     <Card
-      nav={<span style={{ display: "grid", gap: 4 }}><button type="button" className={k.btn} style={btnLook} onClick={() => { /* router.push("/lich-dang/…") */ }}>Xem chi tiết →</button><Tag>{"<button onClick>"}</Tag></span>}
+      nav={<span style={{ display: "grid", gap: 4 }}><button type="button" className={k.btn} style={btnLook} onClick={() => { /* router.push("/schedule/…") */ }}>Xem chi tiết →</button><Tag>{"<button onClick>"}</Tag></span>}
       act={<span style={{ display: "grid", gap: 4, justifyItems: "end" }}><a href="#" style={linkLook} onClick={(e) => e.preventDefault()}>Duyệt bài</a><Tag>{'<a href="#">'}</Tag></span>}
     />
   );
@@ -40,8 +40,8 @@ export function Wrong() {
 export function Right() {
   return (
     <Card
-      nav={<span style={{ display: "grid", gap: 4 }}><a href="/lich-dang/ra-mat-khoa-hoc" style={linkLook} onClick={(e) => e.preventDefault() /* chỉ trong demo: không rời gallery */}>Xem chi tiết →</a><Tag>{'<a href="/lich-dang/…">'}</Tag></span>}
-      act={<span style={{ display: "grid", gap: 4, justifyItems: "end" }}><button type="button" className={k.btn} style={btnLook}>✓ Duyệt bài</button><Tag>{"<button>"}</Tag></span>}
+      nav={<span style={{ display: "grid", gap: 4 }}><a href="/schedule/course-launch" style={linkLook} onClick={(e) => e.preventDefault() /* chỉ trong demo: không rời gallery */}>Xem chi tiết <span aria-hidden="true">→</span></a><Tag>{'<a href="/schedule/…">'}</Tag></span>}
+      act={<span style={{ display: "grid", gap: 4, justifyItems: "end" }}><button type="button" className={k.btn} style={btnLook}><span aria-hidden="true">✓</span> Duyệt bài</button><Tag>{"<button>"}</Tag></span>}
     />
   );
 }

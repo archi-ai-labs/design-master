@@ -2,6 +2,7 @@
 id: not-color-alone
 name_vi: Không dùng màu làm dấu hiệu duy nhất
 rule: "Màu không được là dấu hiệu duy nhất. Trạng thái dùng icon màu, mỗi trạng thái một hình (✓, !, ◷, ✕), gọn như chấm màu; nghĩa của nó giải thích khi rê chuột/focus hoặc trong chú giải. Không bắt buộc nhãn chữ."
+short: "Màu không là dấu hiệu duy nhất: mỗi trạng thái một icon khác hình (✓ ! ◷ ✕), nghĩa hiện khi rê/focus hay ở chú giải."
 group: color
 kind: guideline
 strength: must

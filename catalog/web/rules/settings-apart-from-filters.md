@@ -2,6 +2,7 @@
 id: settings-apart-from-filters
 name_vi: Tuỳ chọn hiển thị tách khỏi bộ lọc
 rule: "Bộ lọc đổi tập dữ liệu đang xem; tuỳ chọn hiển thị (tự chạy, mật độ, chế độ xem thử) chỉ đổi cách trình bày. Gom tuỳ chọn hiển thị vào một menu riêng có icon ⚙, không đặt lẫn trong thanh lọc."
+short: "Tuỳ chọn hiển thị (tự chạy, mật độ, chế độ xem thử) gom vào một menu riêng có icon ⚙, không đặt lẫn trong thanh bộ lọc."
 group: filter
 kind: pattern
 strength: should

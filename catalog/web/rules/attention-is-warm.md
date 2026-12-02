@@ -2,6 +2,7 @@
 id: attention-is-warm
 name_vi: Cần chú ý, chờ mình xử lý là cam hoặc vàng
 rule: "Trạng thái cần chú ý hoặc đang chờ mình xử lý (vd. Chờ duyệt) dùng cam hoặc vàng. Không dùng đỏ, không dùng màu accent hay màu giống các trạng thái thường."
+short: "Trạng thái cần chú ý hoặc đang chờ mình xử lý dùng cam hoặc vàng; không dùng đỏ, accent hay màu của trạng thái thường."
 group: color
 kind: guideline
 strength: must

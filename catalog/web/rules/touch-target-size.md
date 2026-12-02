@@ -2,6 +2,7 @@
 id: touch-target-size
 name_vi: Vùng bấm đủ lớn
 rule: "Mọi nút, link, ô chọn có vùng bấm ≥ 24×24 px (WCAG 2.5.8); màn cảm ứng nhắm 44×44 pt. Không phóng to nút, chỉ nới vùng bấm: nút nhìn vẫn nhỏ gọn, một lớp vô hình (::before) phủ rộng ra để nhận cú bấm."
+short: "Vùng bấm mọi nút, link, ô chọn ≥ 24×24 px (cảm ứng nhắm 44×44 pt); nới bằng lớp vô hình `::before`, không phóng to nút."
 group: controls
 kind: guideline
 strength: must

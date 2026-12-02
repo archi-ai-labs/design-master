@@ -64,7 +64,7 @@ function Card({ scope }: { scope: string }) {
             <span aria-hidden="true" style={{ color: "var(--k-warn)" }}>◷ </span>Chờ duyệt
           </span>
         </div>
-        <a href="/lich-dang/ra-mat-khoa-hoc" onClick={(e) => e.preventDefault()} {...f(0)}
+        <a href="/schedule/course-launch" onClick={(e) => e.preventDefault()} {...f(0)}
           style={{ justifySelf: "start", color: "var(--k-accent)", textDecoration: "underline", textUnderlineOffset: 2, borderRadius: 4 }}>Xem bản nháp</a>
         <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
           <button type="button" className={k.btnGhost} {...f(1)} style={{ padding: "8px 12px", fontSize: 13 }}>Yêu cầu sửa</button>

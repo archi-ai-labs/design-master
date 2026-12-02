@@ -2,6 +2,7 @@
 id: plain-words
 name_vi: Dùng lời của người dùng, không dùng mã và thuật ngữ hệ thống
 rule: "Chữ giao diện dùng từ người dùng vẫn nói về công việc của họ. Không hiện mã trạng thái (PENDING_REVIEW, Lỗi 500), ID nội bộ, null, hay thuật ngữ kỹ thuật (bản ghi, đồng bộ, token)."
+short: "Chữ giao diện dùng từ người dùng vẫn nói; không hiện mã trạng thái, ID nội bộ, null hay thuật ngữ kỹ thuật."
 group: content
 kind: content
 strength: should

@@ -89,6 +89,10 @@ Trang duyệt tách thân bài thành từng phần (`gallery/ruleSections.ts`),
 
 Demo: `export function Wrong()` (cùng nội dung, chỉ sai đúng điểm quy tắc nói tới) và `export function Right()` (snippet skill dùng).
 
+**Viết câu quy tắc theo ý định, không theo ví dụ.** Câu `rule` nói điều phải giữ ở **mọi nơi** nó đúng; một loại trang, một nút cụ thể chỉ đứng sau "vd." hoặc nằm ở Sai/Đúng. Sai: "Form nhập liệu không nằm inline trên trang phân tích" (Claude rà trang danh sách sẽ coi là ngoài phạm vi). Đúng: "Form tạo mới hay nhập liệu mở trong dialog, drawer hoặc trang riêng; không bung tại chỗ trên trang (vd. trang phân tích, banner)". Chỉ thu hẹp khi quy tắc thật sự chỉ đúng ở đó (như `analytics-order`), và khi đó ghi rõ ở "Ngoại lệ" vì sao nơi khác không áp dụng.
+
+**Định danh trong demo và ví dụ viết tiếng Anh** (`name="title"`, `#update-metrics`, `/campaigns`), tiếng Việt có dấu chỉ cho chữ hiển thị. Không dùng tiếng Việt bỏ dấu (`tieu-de`, `kenh`, `#chien-dich`): skill dạy theo demo, dự án sẽ chép theo. `validate` báo lỗi khi gặp.
+
 ## Hiệu ứng (`catalog/web/effects`)
 
 ```yaml

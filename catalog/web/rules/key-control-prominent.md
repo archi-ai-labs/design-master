@@ -2,6 +2,7 @@
 id: key-control-prominent
 name_vi: Điều khiển quan trọng nhất trang phải trông quan trọng
 rule: "Điều khiển quan trọng nhất trang (vd. trạng thái trong luồng duyệt) phải nổi bật, có nhãn, nhóm với hành động liên quan (duyệt, bước tiếp). Không phải dropdown trơn đứng một mình."
+short: "Điều khiển quan trọng nhất trang nổi bật, có nhãn, nhóm cùng hành động liên quan; không là dropdown trơn đứng một mình."
 group: hierarchy
 kind: pattern
 strength: must

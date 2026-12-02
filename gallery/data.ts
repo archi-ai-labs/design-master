@@ -57,7 +57,7 @@ export const systemKeys = Object.keys(taxonomy.systems);
 export interface Rule {
   id: string; name_vi: string; rule: string; group: string; kind: string;
   strength: "must" | "should"; origin: "user" | "proposed"; quote?: string;
-  scope?: "fixed" | "project"; verified_at?: string;
+  scope?: "fixed" | "project"; verified_at?: string; short?: string;
   components: string[]; interaction: string; demo?: boolean; related?: string[];
   status: "draft" | "approved" | "rejected" | "changes"; review_note?: string;
   sources?: { title: string; url: string }[];

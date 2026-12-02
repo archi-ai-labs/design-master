@@ -2,6 +2,7 @@
 id: no-dead-ends
 name_vi: Không có ngõ cụt
 rule: "Mọi trang và trạng thái cả màn hình (xong việc, kết quả rỗng, trang không tìm thấy, danh sách chưa có gì) có ít nhất một lối đi tiếp rõ ràng ngay tại chỗ: bước tiếp, về danh sách, xoá bộ lọc hoặc tạo mới."
+short: "Mọi trang và màn trạng thái (xong việc, rỗng, không tìm thấy) có ít nhất một lối đi tiếp rõ ràng ngay tại chỗ."
 group: hierarchy
 kind: pattern
 strength: should

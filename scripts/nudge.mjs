@@ -20,10 +20,16 @@ const UI = word("nút|màu|chữ|ô nhập|ô|form|dropdown|menu|hiệu ứng|ch
 // Câu hỏi, lệnh slash, câu chỉ báo lỗi kỹ thuật: không nhắc
 const SKIP = [/[?？]\s*$/u, /^\s*\//u, word("build|compile|lỗi build|stack trace|typeerror|exception")];
 
+import { appendFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
 let raw = "";
 process.stdin.setEncoding("utf8");
 process.stdin.on("data", (c) => (raw += c));
 process.stdin.on("end", () => {
+  // Nhật ký một dòng mỗi lần hook chạy (thư mục tạm của máy): để biết hook có thật sự được gọi
+  try { appendFileSync(join(tmpdir(), "dm-web-hooks.log"), `${new Date().toISOString()} nudge ${process.argv[2] ?? ""}\n`); } catch { /* bỏ qua */ }
   try {
     const prompt = String(JSON.parse(raw || "{}").prompt ?? "").trim();
     if (!prompt) return;

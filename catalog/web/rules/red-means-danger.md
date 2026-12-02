@@ -2,6 +2,7 @@
 id: red-means-danger
 name_vi: Đỏ chỉ cho lỗi, nguy hiểm, xoá
 rule: "Đỏ chỉ dùng cho lỗi, cảnh báo nguy hiểm và hành động xoá. Không dùng đỏ làm màu nhấn, mục đang chọn hay trạng thái chờ."
+short: "Đỏ chỉ cho lỗi, nguy hiểm, xoá; không làm màu nhấn, mục đang chọn hay trạng thái chờ."
 group: color
 kind: guideline
 strength: must

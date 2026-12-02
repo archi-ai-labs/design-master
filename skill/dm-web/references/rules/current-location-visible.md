@@ -10,7 +10,7 @@ Thứ bậc & định hướng · Mẫu giải pháp UX (pattern) · nên
 ## Quy tắc
 - Mọi trang có đúng **một** mục menu được đánh dấu "đang ở đây", ở mỗi cấp menu.
 - Trang khớp đúng một mục menu: mục đó có `aria-current="page"`.
-- Trang con, trang chi tiết (vd. `/chien-dich/tet-2026`): đánh dấu mục cha "Chiến dịch" với `aria-current="true"`. So khớp theo tiền tố đường dẫn, không so khớp tuyệt đối.
+- Trang con, trang chi tiết (vd. `/campaigns/lunar-new-year-2026`): đánh dấu mục cha "Chiến dịch" với `aria-current="true"`. So khớp theo tiền tố đường dẫn, không so khớp tuyệt đối.
 - Cách nhấn mạnh (nền, độ đậm, màu) theo `selected-is-neutral`; quy tắc này chỉ yêu cầu dấu đó luôn có mặt.
 - Mục đang chọn vẫn là link bấm được (về trang gốc của mục đó).
 
@@ -44,12 +44,12 @@ const ICON: Record<string, string> = {
 };
 const MENU = [
   { label: "Tổng quan", icon: "home", href: "/" },
-  { label: "Lịch đăng", icon: "calendar", href: "/lich-dang" },
-  { label: "Chiến dịch", icon: "flag", href: "/chien-dich" },
-  { label: "Kênh", icon: "channel", href: "/kenh" },
+  { label: "Lịch đăng", icon: "calendar", href: "/schedule" },
+  { label: "Chiến dịch", icon: "flag", href: "/campaigns" },
+  { label: "Kênh", icon: "channel", href: "/channel" },
 ];
 /** Trang đang mở là trang CON của mục "Chiến dịch" */
-const PATH = "/chien-dich/tet-2026";
+const PATH = "/campaigns/lunar-new-year-2026";
 
 function Icon({ d }: { d: string }) {
   return (
@@ -91,7 +91,7 @@ function Screen({ match }: { match: (href: string) => "page" | "true" | undefine
   );
 }
 
-/** Sai: chỉ đánh dấu khi đường dẫn khớp tuyệt đối. Vào trang con /chien-dich/tet-2026 thì menu không mục nào sáng. */
+/** Sai: chỉ đánh dấu khi đường dẫn khớp tuyệt đối. Vào trang con /campaigns/lunar-new-year-2026 thì menu không mục nào sáng. */
 export function Wrong() {
   return <Screen match={(href) => (href === PATH ? "page" : undefined)} />;
 }

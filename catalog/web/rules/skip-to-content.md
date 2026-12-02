@@ -2,6 +2,7 @@
 id: skip-to-content
 name_vi: Link "Bỏ qua tới nội dung chính" là điểm Tab đầu tiên
 rule: "Trang có menu hay header lặp lại thì phần tử focus được đầu tiên là link \"Bỏ qua tới nội dung chính\". Link ẩn khi không focus, hiện rõ khi Tab tới, bấm thì focus chuyển vào vùng <main>."
+short: "Có menu/header lặp thì focus đầu tiên là link “Bỏ qua tới nội dung chính”, hiện khi Tab tới, đưa focus vào `<main>`."
 group: hierarchy
 kind: pattern
 strength: should

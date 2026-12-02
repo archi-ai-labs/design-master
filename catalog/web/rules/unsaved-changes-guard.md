@@ -1,7 +1,8 @@
 ---
 id: unsaved-changes-guard
 name_vi: Hỏi trước khi rời form đang sửa dở
-rule: "Rời trang, đóng drawer/dialog hay chuyển tab khi form có thay đổi chưa lưu thì hỏi bằng alertdialog tự vẽ: \"Ở lại\" là focus mặc định, \"Bỏ thay đổi\" màu đỏ. Chưa sửa gì thì không hỏi. Không dùng confirm()."
+rule: "Rời trang, đóng drawer/dialog/panel, bấm Huỷ hay chuyển tab khi form có thay đổi chưa lưu thì hỏi bằng alertdialog tự vẽ: \"Ở lại\" là focus mặc định, \"Bỏ thay đổi\" màu đỏ. Chưa sửa gì thì không hỏi. Không dùng confirm()."
+short: "Rời đi khi chưa lưu: alertdialog tự vẽ, focus “Ở lại”, “Bỏ thay đổi” đỏ; không dùng `confirm()`; chưa sửa thì không hỏi."
 group: confirm
 kind: pattern
 strength: must
@@ -10,7 +11,7 @@ components: [modal, sheet, tabs, button]
 interaction: tap
 related: [confirm-delete-and-edit, red-means-danger, keep-input-on-error, action-button-labels, detail-in-drawer, url-keeps-state, modal-scale-fade, drawer-slide]
 autoplay:
-  - [type, "input[name=tieu-de]", "Ra mắt khoá IELTS mùa hè"]
+  - [type, "input[name=title]", "Ra mắt khoá IELTS mùa hè"]
   - [wait, 500]
   - [click, "[aria-label=Đóng]"]
   - [wait, 1800]

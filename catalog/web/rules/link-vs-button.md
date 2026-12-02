@@ -2,6 +2,7 @@
 id: link-vs-button
 name_vi: Đi tới là link, làm việc là nút
 rule: "Đi tới trang hoặc địa chỉ khác dùng <a href> với URL thật, trông như link. Làm một việc tại chỗ (lưu, duyệt, mở dialog, xoá) dùng <button>, trông như nút. Không đổi vai cho nhau."
+short: "Điều hướng: `<a href>` có URL thật, trông như link; làm việc tại chỗ: `<button>`, trông như nút; không đổi vai."
 group: controls
 kind: guideline
 strength: should
@@ -26,7 +27,7 @@ Link thật cho người dùng những thứ họ quen: mở tab mới, sao ché
 
 ## Sai và đúng
 **Sai:** Thẻ "Bài ra mắt khoá học" có "Xem chi tiết →" là `<button onClick>` dạng nút đặc, còn "Duyệt bài" là `<a href="#">` dạng chữ gạch chân. Không mở được chi tiết ở tab mới; bấm Duyệt bằng Space không chạy.
-**Đúng:** Cùng thẻ. "Xem chi tiết →" là `<a href="/lich-dang/…">` dạng link; "✓ Duyệt bài" là `<button>` dạng nút đặc.
+**Đúng:** Cùng thẻ. "Xem chi tiết →" là `<a href="/schedule/…">` dạng link; "✓ Duyệt bài" là `<button>` dạng nút đặc.
 **Tại sao khác:** Hình thức khớp với việc xảy ra khi bấm: link đưa đi nơi khác, nút làm việc tại chỗ. Người dùng đoán đúng trước khi bấm, và trình duyệt cho đủ tính năng của từng loại.
 
 ## Ngoại lệ

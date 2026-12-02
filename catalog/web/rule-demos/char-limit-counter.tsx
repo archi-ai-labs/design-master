@@ -24,7 +24,7 @@ export function Wrong() {
   return (
     <div style={wrap}>
       <label htmlFor={id} style={lab}>Tiêu đề quảng cáo</label>
-      <input id={id} name="tieu-de" className={k.input} maxLength={MAX} placeholder="VD: Ưu đãi học phí tháng 12"
+      <input id={id} name="title" className={k.input} maxLength={MAX} placeholder="VD: Ưu đãi học phí tháng 12"
         value={value} onChange={(e) => setValue(e.target.value.slice(0, MAX))} />
       <p className={k.muted} style={{ margin: 0, textAlign: "right", fontSize: 12 }}>{value.length}/{MAX}</p>
     </div>
@@ -53,7 +53,7 @@ export function Right() {
     <div style={wrap}>
       <label htmlFor={id} style={lab}>Tiêu đề quảng cáo</label>
       <p id={`${id}-hint`} className={k.muted} style={{ margin: 0, fontSize: 12 }}>Tối đa {MAX} ký tự</p>
-      <input id={id} name="tieu-de" className={k.input} placeholder="VD: Ưu đãi học phí tháng 12"
+      <input id={id} name="title" className={k.input} placeholder="VD: Ưu đãi học phí tháng 12"
         aria-describedby={`${id}-hint`} aria-invalid={over || undefined}
         value={value} onChange={(e) => setValue(e.target.value)}
         style={over ? { borderColor: "var(--k-danger)", boxShadow: "inset 0 0 0 1px var(--k-danger)" } : undefined} />

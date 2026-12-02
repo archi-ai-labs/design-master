@@ -2,6 +2,7 @@
 id: recognizable-icons
 name_vi: Icon phải nhận ra ngay
 rule: "Icon điều khiển phải nhận ra ngay: ưu tiên chevron, mũi tên đơn giản hơn glyph mơ hồ như panel-left. Thu gọn sidebar là nút chevron tròn ở giữa mép sidebar, không phải icon nhỏ ở góc."
+short: "Icon điều khiển phải nhận ra ngay, ưu tiên chevron, mũi tên hơn glyph mơ hồ; thu gọn sidebar là chevron tròn giữa mép."
 group: controls
 kind: pattern
 strength: must

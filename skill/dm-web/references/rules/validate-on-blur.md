@@ -101,7 +101,7 @@ function Form({ email, onEmail, onEmailBlur, error }: { email: string; onEmail: 
         {error && <><span aria-hidden="true">⚠</span><span><span style={hidden}>Lỗi: </span>Cần có dạng tên@miền, VD: lan@beecenter.vn</span></>}
       </p>
       <label htmlFor={`${id}-p`} style={lab}>Số điện thoại</label>
-      <input id={`${id}-p`} name="sdt" type="tel" inputMode="tel" autoComplete="tel" className={k.input} placeholder="VD: 0912 345 678" style={{ padding: "6px 10px" }} />
+      <input id={`${id}-p`} name="phone" type="tel" inputMode="tel" autoComplete="tel" className={k.input} placeholder="VD: 0912 345 678" style={{ padding: "6px 10px" }} />
       <div style={{ minHeight: 34, display: "flex", alignItems: "center", justifyContent: "flex-end", marginTop: 4 }}>
         <SubmitButton label="Lưu cài đặt" missing={email.trim() ? [] : ["Email nhận báo cáo"]}
           onBlocked={() => { setFlag(true); emailRef.current?.focus({ preventScroll: true }); }} />

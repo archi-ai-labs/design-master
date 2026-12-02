@@ -2,6 +2,7 @@
 id: image-dimensions
 name_vi: Ảnh và video giữ chỗ sẵn, trang không nhảy khi tải xong
 rule: "Mọi <img> và <video> khai width và height (hoặc khung có aspect-ratio) để trình duyệt giữ đúng chỗ trước khi tải xong. Chữ và nút bên dưới không bị đẩy đi khi ảnh hiện ra."
+short: "Mọi `<img>`, `<video>` khai width, height (hoặc khung aspect-ratio) để giữ chỗ; nội dung dưới không bị đẩy khi tải xong."
 group: performance
 kind: guideline
 strength: should

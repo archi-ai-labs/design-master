@@ -2,6 +2,7 @@
 id: delete-on-item
 name_vi: Nút xoá nằm ngay trên mục
 rule: "Nút xoá hiện ngay trên từng mục (dòng, thẻ), cạnh nút sửa. Không giấu xoá trong panel hay form sửa. Bấm xoá vẫn mở dialog xác nhận."
+short: "Nút xoá hiện ngay trên từng mục, cạnh nút sửa, không giấu trong panel hay form sửa; bấm xoá vẫn mở dialog xác nhận."
 group: confirm
 kind: pattern
 strength: must

@@ -52,8 +52,8 @@ const wrap = { padding: 18, display: "grid", gap: 6, alignContent: "start" } as 
 export function Wrong() {
   return (
     <div style={wrap}>
-      <label htmlFor="kenh-wrong" style={{ fontWeight: 600, fontSize: 13 }}>Kênh đăng</label>
-      <select id="kenh-wrong" name="kenh" defaultValue="facebook" style={{ font: "inherit", padding: 6 }}>
+      <label htmlFor="channel-wrong" style={{ fontWeight: 600, fontSize: 13 }}>Kênh đăng</label>
+      <select id="channel-wrong" name="channel" defaultValue="facebook" style={{ font: "inherit", padding: 6 }}>
         {OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label} ({o.count})</option>)}
       </select>
     </div>
@@ -91,7 +91,7 @@ export function Right() {
   return (
     <div style={{ ...wrap, position: "relative" }}>
       <span id={`${id}-l`} style={{ fontWeight: 600, fontSize: 13 }}>Kênh đăng</span>
-      <input type="hidden" name="kenh" value={value} />
+      <input type="hidden" name="channel" value={value} />
       <button
         type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-lb`} aria-labelledby={`${id}-l`}
         aria-activedescendant={open ? `${id}-o${active}` : undefined}

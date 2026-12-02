@@ -74,7 +74,7 @@ export function Plain() {
       <div style={toolbar}>
         <span className={k.chip}>Lọc</span>
         <span className={k.chip}>Sắp xếp</span>
-        <button className={k.chip} style={newChip}>✨ Mới: Xuất CSV</button>
+        <button className={k.chip} style={newChip}><span aria-hidden="true">✨ </span>Mới: Xuất CSV</button>
       </div>
       <p className={k.muted}>Chip lắc sau ~1s (giả lập người dùng đứng yên)</p>
     </Center>

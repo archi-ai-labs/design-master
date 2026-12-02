@@ -2,6 +2,7 @@
 id: sort-state-visible
 name_vi: Cột đang sắp xếp có mũi tên chỉ chiều
 rule: "Cột đang sắp xếp hiện mũi tên chỉ chiều (▲ tăng, ▼ giảm) ngay trong tiêu đề, và báo cho trình đọc màn hình bằng aria-sort trên đúng một th. Tiêu đề sắp xếp được là một button."
+short: "Cột đang sắp xếp hiện ▲/▼ trong tiêu đề và `aria-sort` trên đúng một th; tiêu đề sắp xếp được là một `<button>`."
 group: data
 kind: pattern
 strength: should

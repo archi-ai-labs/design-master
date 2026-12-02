@@ -2,6 +2,7 @@
 id: detail-in-drawer
 name_vi: Xem chi tiết một mục trong drawer bên phải
 rule: "Mở chi tiết một mục từ danh sách thì dùng drawer bên phải, danh sách vẫn thấy và bấm được. Chi tiết phức tạp (nhiều tab, nhiều section) thì dùng trang riêng có URL. Không mở dialog chồng dialog, trừ alertdialog xác nhận."
+short: "Chi tiết mục: drawer phải, danh sách vẫn bấm được; phức tạp: trang có URL; không dialog chồng dialog trừ alertdialog."
 group: page
 kind: pattern
 strength: should
@@ -28,7 +29,7 @@ sources:
 - Drawer không có lớp nền tối che danh sách; danh sách vẫn thấy và bấm được (drawer không modal).
 - Bấm mục khác trong danh sách thì drawer đổi sang mục đó. Mục đang mở được đánh dấu bằng màu trung tính (`selected-is-neutral`) và `aria-current="true"`.
 - Drawer có tiêu đề là tên mục, nút ✕ "Đóng" ở góc trên. Esc đóng drawer. Mở thì focus vào drawer; đóng thì focus quay về dòng đã mở nó.
-- Drawer ghi vào URL (ví dụ `?bai=1042`) theo `url-keeps-state`: gửi link mở thẳng drawer; nút Quay lại đóng drawer.
+- Drawer ghi vào URL (ví dụ `?post=1042`) theo `url-keeps-state`: gửi link mở thẳng drawer; nút Quay lại đóng drawer.
 - **Chi tiết phức tạp** (nhiều tab, nhiều section, cần đọc lâu hay so sánh) thì mở **trang riêng có URL**, không nhồi vào drawer. Drawer có thể có link "Mở trang đầy đủ".
 - **Không chồng dialog:** từ drawer hay dialog không mở thêm drawer hay dialog khác. Việc cần thêm chỗ (sửa, xem mục liên quan) thì làm ngay trong drawer, hoặc chuyển sang trang riêng.
 - Ngoại lệ duy nhất được chồng lên drawer: alertdialog xác nhận (xoá, lưu thay đổi theo `confirm-delete-and-edit`; rời khi chưa lưu theo `unsaved-changes-guard`).

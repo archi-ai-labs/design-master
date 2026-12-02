@@ -41,13 +41,13 @@ import { k } from "../demo-kit";
 const RED = "var(--k-danger)";
 const hidden = { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" } as const;
 const FIELDS = [
-  { name: "tieu-de", label: "Tiêu đề bài", ph: "VD: Ra mắt khoá IELTS" },
-  { name: "noi-dung", label: "Nội dung", ph: "VD: Lớp mới khai giảng tháng 12" },
-  { name: "ngay-dang", label: "Ngày đăng", ph: "VD: 30/11/2026" },
+  { name: "title", label: "Tiêu đề bài", ph: "VD: Ra mắt khoá IELTS" },
+  { name: "content", label: "Nội dung", ph: "VD: Lớp mới khai giảng tháng 12" },
+  { name: "publish-date", label: "Ngày đăng", ph: "VD: 30/11/2026" },
 ] as const;
 type Name = (typeof FIELDS)[number]["name"];
-const FILLED: Record<Name, string> = { "tieu-de": "Ra mắt khoá IELTS", "noi-dung": "Lớp mới khai giảng tháng 12", "ngay-dang": "31/11/2026" };
-const EMPTY: Record<Name, string> = { "tieu-de": "", "noi-dung": "", "ngay-dang": "" };
+const FILLED: Record<Name, string> = { "title": "Ra mắt khoá IELTS", "content": "Lớp mới khai giảng tháng 12", "publish-date": "31/11/2026" };
+const EMPTY: Record<Name, string> = { "title": "", "content": "", "publish-date": "" };
 
 /**
  * Nút gửi chính theo submit-after-required: luôn hiện, khoá bằng aria-disabled khi còn ô bắt buộc trống.
@@ -103,7 +103,7 @@ function ScheduleForm({ keep }: { keep: boolean }) {
     <form ref={formRef} noValidate style={{ padding: 10, display: "grid", gap: 3, alignContent: "start" }}
       onSubmit={(e) => { e.preventDefault(); setErr(true); if (!keep) setV(EMPTY); }}>
       {FIELDS.map((f) => {
-        const isDate = f.name === "ngay-dang";
+        const isDate = f.name === "publish-date";
         const bad = isDate && err;
         const pending = flag && !v[f.name].trim();
         return (

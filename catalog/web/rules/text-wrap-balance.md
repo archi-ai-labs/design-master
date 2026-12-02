@@ -2,6 +2,7 @@
 id: text-wrap-balance
 name_vi: Tiêu đề ngắt dòng cân, không để một chữ lẻ ở dòng cuối
 rule: "Tiêu đề và chữ ngắn vài dòng (tiêu đề trang, thẻ, banner, dialog) dùng text-wrap: balance để các dòng dài gần bằng nhau, không còn một chữ đứng lẻ ở dòng cuối. Đoạn văn dài được thêm text-wrap: pretty."
+short: "Tiêu đề, chữ ngắn vài dòng dùng `text-wrap: balance`; đoạn văn dài dùng `text-wrap: pretty`."
 group: layout
 kind: guideline
 strength: should

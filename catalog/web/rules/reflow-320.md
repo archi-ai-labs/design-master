@@ -2,6 +2,7 @@
 id: reflow-320
 name_vi: Rộng 320 px không phải cuộn ngang
 rule: "Ở bề rộng 320 CSS px (bằng 1280 px phóng to 400%), mọi nội dung và chức năng vẫn dùng được mà không phải cuộn ngang. Chỉ bảng dữ liệu, bản đồ, sơ đồ được cuộn hai chiều."
+short: "Ở 320 CSS px, mọi nội dung và chức năng dùng được không cuộn ngang; chỉ bảng dữ liệu, bản đồ, sơ đồ được cuộn hai chiều."
 group: layout
 kind: guideline
 strength: must

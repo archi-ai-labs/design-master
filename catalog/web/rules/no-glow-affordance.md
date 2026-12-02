@@ -2,6 +2,7 @@
 id: no-glow-affordance
 name_vi: Không dùng quầng sáng để gây chú ý
 rule: "Không dùng quầng sáng (glow, bóng màu nhoè, viền neon) để báo thứ gì bấm được hay quan trọng. Bấm được nhờ hình nút và tương phản; quan trọng nhờ một nút chính, màu trạng thái và vị trí."
+short: "Không dùng glow, bóng màu nhoè, viền neon để báo thứ bấm được hay quan trọng; dùng hình nút, tương phản, vị trí."
 group: style
 kind: guideline
 strength: should

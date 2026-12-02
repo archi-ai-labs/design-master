@@ -13,6 +13,11 @@
      problem (đang sai gì, lời thường), proposal (sẽ sửa thế nào), effort ("nhỏ" | "vừa" | "lớn"),
      before / after: { "img": "shots/f1-before.png" } hoặc { "html": "<button>…</button>", "css": "…" } hoặc { "text": "…" }.
      Ngoài items: "not_checked": ["Trang Bảo mật: cần đăng nhập", …] — phần chưa kiểm được và vì sao (để [] nếu kiểm đủ).
+     "coverage": BẮT BUỘC, một dòng cho MỌI quy tắc [cố định] và [bắt buộc] trong RULES.md (kể cả quy tắc tưởng không liên quan):
+       { "rule": "entry-form-in-dialog", "status": "pass" | "fail" | "unchecked" | "n/a", "items": ["F3"], "note": "…" }
+       pass = đã đối chiếu, không lệch; fail = có lệch, "items" trỏ tới mục tương ứng (mọi fail phải có mục);
+       unchecked = chưa kiểm được, "note" nói vì sao; n/a = phạm vi không có thứ quy tắc nói tới, "note" nói vì sao.
+       Bảng này để lộ ra chỗ chưa kiểm, không để lặng lẽ bỏ sót một quy tắc bắt buộc.
   4. Mở bằng trình duyệt. Người dùng chọn Duyệt / Bỏ / Cần bàn, ghi chú, rồi bấm "Chép kết quả" và dán lại cho Claude.
   Chữ trong trang theo đúng quy tắc của skill: một ngôn ngữ, màu mang nghĩa (cam = chờ, đỏ chỉ cho lỗi), không dùng màu làm dấu hiệu duy nhất.
 -->
@@ -70,6 +75,18 @@
   .count .pend { color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 2px 9px; font-weight: 700; }
   .copy { margin-left: auto; border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 9px 16px; font-weight: 700; cursor: pointer; }
   .copied { font-size: 13px; color: var(--good); }
+  .cov { margin: 28px 0 0; }
+  .cov h2 { margin: 0 0 4px; font-size: 18px; }
+  .cov .sum { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
+  .cov table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cov th, .cov td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  .cov th { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+  .cov code { font-size: 12px; }
+  .st { white-space: nowrap; font-weight: 600; }
+  .st.pass { color: var(--good); }
+  .st.fail { color: var(--bad); }
+  .st.unchecked { color: var(--warn); }
+  .st.na { color: var(--ink-2); font-weight: 500; }
   @media (max-width: 760px) { .cmp { grid-template-columns: 1fr; } .copy { margin-left: 0; } }
 </style>
 </head>
@@ -83,6 +100,14 @@
   "scope": "/settings: Hồ sơ, Thông báo, Bảo mật",
   "date": "01/12/2026",
   "not_checked": ["Trang Bảo mật: cần tài khoản đăng nhập, chỉ đọc code"],
+  "coverage": [
+    { "rule": "required-mark-warm", "status": "fail", "items": ["F1"] },
+    { "rule": "keep-input-on-error", "status": "fail", "items": ["F3"] },
+    { "rule": "entry-form-in-dialog", "status": "pass", "note": "Thêm thành viên mở dialog #new-member" },
+    { "rule": "custom-dropdown", "status": "pass" },
+    { "rule": "visible-focus", "status": "unchecked", "note": "Trang Bảo mật cần đăng nhập" },
+    { "rule": "analytics-order", "status": "n/a", "note": "Phạm vi không có trang phân tích" }
+  ],
   "items": [
     {
       "id": "F1", "where": "Hồ sơ · nút Lưu", "file": "src/pages/Settings.tsx:88",
@@ -199,6 +224,18 @@ function render() {
       </div>
     </article>`;
   }).join("") || `<p>Không còn mục nào khớp bộ lọc.</p>`;
+  const cov = R.coverage || [];
+  const ST = { pass: ["✓", "Đạt"], fail: ["✕", "Vi phạm"], unchecked: ["◷", "Chưa kiểm"], "n/a": ["–", "Không áp dụng"] };
+  if (cov.length) {
+    const nOf = (k) => cov.filter((c) => c.status === k).length;
+    box.insertAdjacentHTML("beforeend", `<section class="cov" aria-labelledby="cov-h"><h2 id="cov-h">Quy tắc bắt buộc đã đối chiếu (${cov.length})</h2>
+      <p class="sum">✓ ${nOf("pass")} đạt · ✕ ${nOf("fail")} vi phạm · ◷ ${nOf("unchecked")} chưa kiểm · – ${nOf("n/a")} không áp dụng</p>
+      <table><thead><tr><th scope="col">Quy tắc</th><th scope="col">Kết quả</th><th scope="col">Ghi chú</th></tr></thead><tbody>
+      ${cov.map((c) => { const [g, t] = ST[c.status] || ["?", esc(c.status)]; return `<tr><td><code>${esc(c.rule)}</code></td>
+        <td><span class="st ${c.status === "n/a" ? "na" : esc(c.status)}"><span aria-hidden="true">${g}</span> ${t}${(c.items || []).length ? " · " + c.items.map(esc).join(", ") : ""}</span></td>
+        <td>${esc(c.note || "")}</td></tr>`; }).join("")}
+      </tbody></table></section>`);
+  } else box.insertAdjacentHTML("beforeend", `<section class="how" aria-labelledby="cov-h"><b id="cov-h">Chưa có bảng đối chiếu quy tắc bắt buộc</b><p style="margin:4px 0 0">Báo cáo này chưa cho biết quy tắc bắt buộc nào đã được kiểm. Nhờ Claude điền "coverage" trước khi duyệt.</p></section>`);
   const nc = R.not_checked || [];
   if (nc.length) box.insertAdjacentHTML("beforeend", `<section class="how" aria-labelledby="nc-h"><b id="nc-h">Chưa kiểm được</b><ul>${nc.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>`);
   count();

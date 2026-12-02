@@ -37,8 +37,8 @@ function Form({ busy, onSubmit, button, status }: { busy: boolean; onSubmit: (e:
       <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: "4px 10px" }}>
         <label htmlFor={`${id}-t`} style={label}>Tiêu đề bài{star}</label>
         <label htmlFor={`${id}-d`} style={label}>Ngày đăng{star}</label>
-        <input id={`${id}-t`} name="tieu-de" className={k.input} defaultValue={TITLE} placeholder="VD: Ra mắt khoá IELTS" aria-required="true" style={{ padding: "6px 10px", fontSize: 13 }} />
-        <input id={`${id}-d`} name="ngay-dang" className={k.input} defaultValue="05/12/2026" placeholder="VD: 05/12/2026" aria-required="true" style={{ padding: "6px 10px", fontSize: 13 }} />
+        <input id={`${id}-t`} name="title" className={k.input} defaultValue={TITLE} placeholder="VD: Ra mắt khoá IELTS" aria-required="true" style={{ padding: "6px 10px", fontSize: 13 }} />
+        <input id={`${id}-d`} name="publish-date" className={k.input} defaultValue="05/12/2026" placeholder="VD: 05/12/2026" aria-required="true" style={{ padding: "6px 10px", fontSize: 13 }} />
       </div>
       <div style={{ justifySelf: "start", marginTop: 2 }}>{button}</div>
       <div role="status" style={{ display: "grid", gap: 2, fontSize: 12, color: "var(--k-ok)", fontWeight: 600, minHeight: 34 }}>{status}</div>

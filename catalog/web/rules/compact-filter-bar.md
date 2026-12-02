@@ -2,6 +2,7 @@
 id: compact-filter-bar
 name_vi: Một thanh lọc gọn, không phải các hàng pill
 rule: "Bộ lọc gom vào một thanh: mỗi bộ lọc là dropdown có nhãn + icon riêng, lựa chọn kèm số lượng. Bộ lọc đang bật hiện thành chip gỡ được, kèm \"Xoá bộ lọc\". Không đổ mọi lựa chọn thành các hàng pill giống nhau."
+short: "Bộ lọc gom một thanh: mỗi cái là dropdown có nhãn + icon, lựa chọn kèm số; lọc đang bật là chip gỡ được + “Xoá bộ lọc”."
 group: filter
 kind: pattern
 strength: must
@@ -12,7 +13,7 @@ related: [custom-dropdown, selected-is-neutral, recognizable-icons, filter-layou
 autoplay:
   - [click, "[role=combobox]"]
   - [wait, 900]
-  - [click, "[data-value=cho-duyet]"]
+  - [click, "[data-value=pending-review]"]
   - [wait, 1500]
   - [click, "text=Xoá bộ lọc"]
   - [wait, 1000]

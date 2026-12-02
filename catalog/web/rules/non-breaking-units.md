@@ -2,6 +2,7 @@
 id: non-breaking-units
 name_vi: Không ngắt dòng giữa số và đơn vị, giữa các phím tắt
 rule: "Số và đơn vị đi liền một dòng (\"500 MB\", \"10 phút\", \"3 bài\"), các phím trong một tổ hợp phím tắt cũng vậy (\"Ctrl K\"). Dùng khoảng trắng không ngắt dòng (&nbsp;, U+00A0) hoặc bọc cụm đó bằng white-space: nowrap."
+short: "Số với đơn vị, các phím trong một phím tắt đi liền một dòng: dùng `&nbsp;` (U+00A0) hoặc `white-space: nowrap`."
 group: content
 kind: content
 strength: should

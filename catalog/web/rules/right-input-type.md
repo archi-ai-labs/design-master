@@ -2,6 +2,7 @@
 id: right-input-type
 name_vi: Ô nhập khai đúng type, inputmode, autocomplete
 rule: "Ô nhập thông tin của người dùng khai autocomplete đúng mục đích (WCAG 1.3.5) và type/inputmode đúng loại: email, tel, số. Số tiền, số lượng dùng inputmode=\"numeric\", không dùng type=\"number\"."
+short: "Ô nhập khai đúng autocomplete, type/inputmode; tiền, số lượng dùng `inputmode=\"numeric\"`, không `type=\"number\"`."
 group: form
 kind: guideline
 strength: must
@@ -10,9 +11,9 @@ components: [input]
 interaction: focus
 related: [validate-on-blur, vi-number-date-format, aligned-form-grid, example-placeholder]
 autoplay:
-  - [focus, "input[name=sdt]"]
+  - [focus, "input[name=phone]"]
   - [wait, 1600]
-  - [focus, "input[name=coc]"]
+  - [focus, "input[name=deposit]"]
   - [wait, 1600]
 status: approved
 review_note: ""

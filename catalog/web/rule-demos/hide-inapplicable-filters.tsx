@@ -13,7 +13,7 @@ const ITEMS: Item[] = [
   { title: "Video hậu trường", type: "video", channel: "YouTube", dur: "Trên 5 phút" },
 ];
 const TYPES: { v: Type; label: string; slug: string }[] = [
-  { v: "post", label: "Bài viết", slug: "bai-viet" },
+  { v: "post", label: "Bài viết", slug: "posts" },
   { v: "video", label: "Video", slug: "video" },
 ];
 const CHANNELS = ["Facebook", "TikTok", "YouTube"];

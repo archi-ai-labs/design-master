@@ -2,6 +2,7 @@
 id: bulk-actions-bar
 name_vi: Thanh hành động hàng loạt khi chọn nhiều mục
 rule: "Chọn từ 1 mục trở lên thì hiện thanh hành động hàng loạt ở đầu danh sách: số đã chọn (\"Đã chọn 3\"), \"Chọn tất cả\", \"Bỏ chọn\" và các hành động. Xoá hàng loạt vẫn qua dialog xác nhận nói rõ số mục."
+short: "Chọn ≥ 1 mục thì hiện thanh đầu danh sách: số đã chọn, Chọn tất cả, Bỏ chọn, hành động; xoá vẫn qua dialog nêu số mục."
 group: controls
 kind: pattern
 strength: should

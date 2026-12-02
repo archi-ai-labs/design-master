@@ -2,6 +2,7 @@
 id: no-vertical-text-labels
 name_vi: Nhãn điều hướng nằm ngang, không xoay chữ dọc
 rule: "Nhãn tab, mục điều hướng và tiêu đề cột luôn nằm ngang. Không xoay chữ 90° để nhét vừa cột hẹp; thiếu chỗ thì rút gọn nhãn, dùng icon có nhãn ngắn bên dưới, hoặc đổi sang danh sách dọc chữ ngang."
+short: "Nhãn tab, điều hướng, tiêu đề cột luôn ngang, không xoay 90°; hẹp thì rút gọn, icon kèm nhãn ngắn hoặc danh sách dọc."
 group: layout
 kind: guideline
 strength: should
@@ -13,7 +14,7 @@ autoplay:
   - [wait, 1300]
   - [click, "[data-nav=bao-cao]"]
   - [wait, 1200]
-  - [click, "[data-nav=tong-quan]"]
+  - [click, "[data-nav=overview]"]
   - [wait, 900]
 related: [recognizable-icons, truncate-with-full-text, current-location-visible]
 status: approved

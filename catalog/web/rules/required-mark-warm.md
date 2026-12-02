@@ -2,6 +2,7 @@
 id: required-mark-warm
 name_vi: Dấu * bắt buộc không dùng đỏ
 rule: "Dấu * của trường bắt buộc không dùng đỏ, vì đỏ dành cho lỗi. Màu nào khác cũng được: trung tính (màu chữ phụ) hoặc màu \"chờ xử lý\" (cam). Dấu * chỉ để nhìn; trạng thái bắt buộc báo bằng required / aria-required."
+short: "Dấu * bắt buộc không dùng đỏ (dùng trung tính hoặc cam), chỉ để nhìn; bắt buộc báo bằng `required`/`aria-required`."
 group: form
 kind: guideline
 strength: must

@@ -2,6 +2,7 @@
 id: sticky-table-header
 name_vi: Bảng dài giữ dòng tiêu đề khi cuộn
 rule: "Bảng dài hơn khung nhìn giữ dòng tiêu đề cột cố định ở mép trên khi cuộn (position: sticky), để đọc hàng nào cũng biết cột nào là gì."
+short: "Bảng dài hơn khung nhìn giữ dòng tiêu đề cột dính ở mép trên khi cuộn (`position: sticky`)."
 group: data
 kind: pattern
 strength: should

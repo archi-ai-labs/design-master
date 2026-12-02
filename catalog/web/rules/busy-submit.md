@@ -2,6 +2,7 @@
 id: busy-submit
 name_vi: Nút gửi khoá lại khi đang gửi
 rule: "Bấm gửi form thì nút khoá ngay (không nhận bấm hay Enter lần hai), đổi chữ thành \"Đang lưu…\" kèm chỉ báo, giữ nguyên bề rộng. Lỗi thì mở lại nút và báo lỗi. Máy chủ cũng phải chặn gửi trùng."
+short: "Bấm gửi thì khoá nút ngay (cả Enter), đổi “Đang lưu…” kèm chỉ báo, giữ bề rộng; lỗi thì mở lại; máy chủ cũng chặn trùng."
 group: feedback
 kind: pattern
 strength: should

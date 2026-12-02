@@ -2,6 +2,7 @@
 id: safe-area-insets
 name_vi: Thanh và nút cố định tránh tai thỏ, thanh home
 rule: "Trang dùng viewport-fit=cover thì mọi thứ dính mép màn hình (header, thanh dưới, nút nổi, toast) cộng thêm env(safe-area-inset-*) vào padding hoặc vị trí, để tai thỏ, góc bo và thanh home không che chữ hay nút."
+short: "Trang `viewport-fit=cover` thì mọi thứ dính mép màn hình cộng `env(safe-area-inset-*)` vào padding hoặc vị trí."
 group: mobile
 kind: guideline
 strength: should

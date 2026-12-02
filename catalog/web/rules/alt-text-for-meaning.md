@@ -2,6 +2,7 @@
 id: alt-text-for-meaning
 name_vi: Ảnh mang nghĩa có alt, ảnh trang trí alt=""
 rule: "Ảnh mang thông tin có alt nói đúng thông tin đó; ảnh là liên kết hay nút có alt nói nơi đến hoặc việc nó làm; ảnh chỉ để trang trí có alt=\"\" để trình đọc màn hình bỏ qua."
+short: "Ảnh mang thông tin: alt nói thông tin đó; ảnh là link/nút: alt nói nơi đến hay việc làm; ảnh trang trí: `alt=\"\"`."
 group: illustration
 kind: content
 strength: must

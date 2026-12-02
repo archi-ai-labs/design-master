@@ -2,6 +2,7 @@
 id: action-button-labels
 name_vi: Nút có chữ ghi rõ hành động
 rule: "Chữ trên nút gọi tên hành động (\"Đăng ngay\", \"Lưu\"), thêm đối tượng khi ngữ cảnh chưa rõ (\"Thêm kênh\"). Không dùng nhãn không phải hành động như \"OK\", \"Có\", \"Không\", \"Đồng ý\", \"Xong\"."
+short: "Nhãn nút gọi tên hành động (“Lưu”, “Thêm kênh”); không dùng nhãn không phải hành động như “OK”, “Có”, “Đồng ý”, “Xong”."
 group: content
 kind: content
 strength: should

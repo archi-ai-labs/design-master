@@ -14,14 +14,14 @@ Thứ bậc & định hướng · Mẫu giải pháp UX (pattern) · nên
 - Trang đọc trạng thái **từ URL** khi tải. Dán URL sang tab khác hay gửi cho đồng nghiệp: thấy đúng màn đó.
 - Dialog, drawer mở bằng deep link (xem `entry-form-in-dialog`): Back đóng nó, không rời trang.
 - Từ trang chi tiết bấm Back: về đúng chỗ đã cuộn trong danh sách.
-- Tên tham số đọc được, không dấu: `?trang-thai=cho-duyet`, không phải `?f=2`.
+- Tên tham số đọc được, không dấu: `?status=pending-review`, không phải `?f=2`.
 
 ## Vì sao
 Người dùng coi mỗi lần đổi bộ lọc hay tab là sang một màn mới, nên họ bấm Back để quay lại màn trước. Nếu trạng thái không nằm trong URL, Back đưa họ ra khỏi trang và mất hết lựa chọn. URL giữ trạng thái còn cho phép tải lại, đánh dấu và chia sẻ đúng màn đang xem.
 
 ## Sai và đúng
-**Sai:** Trong "Lịch đăng", bấm tab trạng thái "Chờ duyệt": danh sách đổi theo nhưng địa chỉ vẫn là `/lich-dang`. Bấm Back thì ra hẳn trang "Tổng quan", tab vừa chọn mất.
-**Đúng:** Bấm tab "Chờ duyệt": địa chỉ thành `/lich-dang?trang-thai=cho-duyet`. Bấm Back thì vẫn ở Lịch đăng, trở lại tab "Tất cả".
+**Sai:** Trong "Lịch đăng", bấm tab trạng thái "Chờ duyệt": danh sách đổi theo nhưng địa chỉ vẫn là `/schedule`. Bấm Back thì ra hẳn trang "Tổng quan", tab vừa chọn mất.
+**Đúng:** Bấm tab "Chờ duyệt": địa chỉ thành `/schedule?status=pending-review`. Bấm Back thì vẫn ở Lịch đăng, trở lại tab "Tất cả".
 **Tại sao khác:** Back làm đúng điều người dùng chờ đợi: lùi một bước, không lùi cả trang. Cùng URL đó dán sang tab trình duyệt khác vẫn mở ra đúng danh sách đó.
 
 ## Ngoại lệ
@@ -42,22 +42,22 @@ import { k } from "../demo-kit";
 
 const FILTERS = [
   { key: "", label: "Tất cả" },
-  { key: "cho-duyet", label: "Chờ duyệt" },
-  { key: "da-dang", label: "Đã đăng" },
+  { key: "pending-review", label: "Chờ duyệt" },
+  { key: "published", label: "Đã đăng" },
 ];
 const POSTS = [
-  { title: "Bài ra mắt khoá học", state: "cho-duyet" },
-  { title: "Video hậu trường", state: "da-dang" },
-  { title: "Livestream tư vấn", state: "cho-duyet" },
+  { title: "Bài ra mắt khoá học", state: "pending-review" },
+  { title: "Video hậu trường", state: "published" },
+  { title: "Livestream tư vấn", state: "pending-review" },
 ];
-const urlOf = (f: string) => (f ? `/lich-dang?trang-thai=${f}` : "/lich-dang");
+const urlOf = (f: string) => (f ? `/schedule?status=${f}` : "/schedule");
 
 /**
  * Mô phỏng lịch sử trình duyệt bên trong khung (không đụng history thật của gallery).
  * Code thật: router.push(url) khi đổi tab trạng thái, đọc trạng thái từ URLSearchParams.
  */
 function useFakeHistory() {
-  const [stack, setStack] = useState(["/tong-quan", "/lich-dang"]);
+  const [stack, setStack] = useState(["/overview", "/schedule"]);
   return { url: stack[stack.length - 1], push: (u: string) => setStack((s) => [...s, u]), back: () => setStack((s) => (s.length > 1 ? s.slice(0, -1) : s)) };
 }
 
@@ -105,7 +105,7 @@ export function Wrong() {
   const [filter, setFilter] = useState("");
   return (
     <Browser url={h.url} onBack={h.back}>
-      {h.url === "/tong-quan" ? <Overview /> : (
+      {h.url === "/overview" ? <Overview /> : (
         <Schedule filter={filter} item={(f) => (
           <button key={f.key} type="button" onClick={() => setFilter(f.key)} style={seg(filter === f.key)}>{f.label}</button>
         )} />
@@ -114,13 +114,13 @@ export function Wrong() {
   );
 }
 
-/** Đúng: tab trạng thái là một phần của URL (?trang-thai=…). Mỗi lần đổi tạo một mục lịch sử; Back trả về tab trước. */
+/** Đúng: tab trạng thái là một phần của URL (?status=…). Mỗi lần đổi tạo một mục lịch sử; Back trả về tab trước. */
 export function Right() {
   const h = useFakeHistory();
-  const filter = new URLSearchParams(h.url.split("?")[1] ?? "").get("trang-thai") ?? "";
+  const filter = new URLSearchParams(h.url.split("?")[1] ?? "").get("status") ?? "";
   return (
     <Browser url={h.url} onBack={h.back}>
-      {h.url === "/tong-quan" ? <Overview /> : (
+      {h.url === "/overview" ? <Overview /> : (
         <Schedule filter={filter} item={(f) => (
           <a key={f.key} href={urlOf(f.key)} aria-current={filter === f.key ? "page" : undefined}
             onClick={(e) => { e.preventDefault(); if (filter !== f.key) h.push(urlOf(f.key)); }} style={seg(filter === f.key)}>{f.label}</a>

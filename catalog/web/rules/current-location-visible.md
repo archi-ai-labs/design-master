@@ -2,6 +2,7 @@
 id: current-location-visible
 name_vi: Menu luôn cho biết mình đang ở đâu
 rule: "Ở mọi trang, kể cả trang con và trang chi tiết, menu điều hướng đánh dấu đúng một mục: mục của trang này hoặc mục cha chứa nó. Đánh dấu bằng hình (theo selected-is-neutral) và aria-current."
+short: "Mọi trang, kể cả trang con/chi tiết, menu đánh dấu đúng một mục (của trang hoặc mục cha) bằng hình và `aria-current`."
 group: hierarchy
 kind: pattern
 strength: should
@@ -19,7 +20,7 @@ sources:
 ## Quy tắc
 - Mọi trang có đúng **một** mục menu được đánh dấu "đang ở đây", ở mỗi cấp menu.
 - Trang khớp đúng một mục menu: mục đó có `aria-current="page"`.
-- Trang con, trang chi tiết (vd. `/chien-dich/tet-2026`): đánh dấu mục cha "Chiến dịch" với `aria-current="true"`. So khớp theo tiền tố đường dẫn, không so khớp tuyệt đối.
+- Trang con, trang chi tiết (vd. `/campaigns/lunar-new-year-2026`): đánh dấu mục cha "Chiến dịch" với `aria-current="true"`. So khớp theo tiền tố đường dẫn, không so khớp tuyệt đối.
 - Cách nhấn mạnh (nền, độ đậm, màu) theo `selected-is-neutral`; quy tắc này chỉ yêu cầu dấu đó luôn có mặt.
 - Mục đang chọn vẫn là link bấm được (về trang gốc của mục đó).
 

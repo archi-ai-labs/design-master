@@ -53,11 +53,11 @@ function Fields({ firstRef }: { firstRef?: Ref<HTMLInputElement> }) {
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
       <div style={{ display: "grid", gap: 3 }}>
         <label htmlFor={`${id}-v`} style={{ fontSize: 13, fontWeight: 600 }}>Lượt xem tuần</label>
-        <input ref={firstRef} id={`${id}-v`} name="luot-xem" className={k.input} placeholder="VD: 12.500" style={{ padding: "6px 10px" }} />
+        <input ref={firstRef} id={`${id}-v`} name="views" className={k.input} placeholder="VD: 12.500" style={{ padding: "6px 10px" }} />
       </div>
       <div style={{ display: "grid", gap: 3 }}>
         <label htmlFor={`${id}-f`} style={{ fontSize: 13, fontWeight: 600 }}>Theo dõi mới</label>
-        <input id={`${id}-f`} name="theo-doi-moi" className={k.input} placeholder="VD: 240" style={{ padding: "6px 10px" }} />
+        <input id={`${id}-f`} name="new-followers" className={k.input} placeholder="VD: 240" style={{ padding: "6px 10px" }} />
       </div>
     </div>
   );
@@ -66,17 +66,27 @@ function Fields({ firstRef }: { firstRef?: Ref<HTMLInputElement> }) {
 const pageStyle = { padding: 14, display: "grid", gap: 8 } as const;
 const saveStyle = { background: "var(--k-fg)" } as const;
 
-/** Sai: form cập nhật nằm inline giữa số chính và biểu đồ — biểu đồ bị đẩy ra khỏi khung. */
+/** Sai: bấm "Cập nhật số liệu" thì form bung tại chỗ giữa số chính và biểu đồ — biểu đồ bị đẩy ra khỏi khung. */
 export function Wrong() {
+  const [open, setOpen] = useState(false);
   return (
     <div style={pageStyle}>
-      <Header />
+      <Header action={
+        <button type="button" className={k.btnGhost} aria-expanded={open} onClick={() => setOpen((v) => !v)} style={{ padding: "7px 10px", fontSize: 13 }}>
+          <span aria-hidden="true">✎</span> Cập nhật số liệu
+        </button>
+      } />
       <Kpis />
-      <form className={k.card} style={{ display: "grid", gap: 6, padding: "8px 12px" }} onSubmit={(e) => e.preventDefault()}>
-        <strong style={{ fontSize: 13 }}>Cập nhật số liệu</strong>
-        <Fields />
-        <div className={k.row}><button type="submit" className={k.btn} style={{ ...saveStyle, padding: "7px 14px" }}>Lưu</button></div>
-      </form>
+      {open && (
+        <form className={k.card} style={{ display: "grid", gap: 6, padding: "8px 12px" }} onSubmit={(e) => e.preventDefault()}>
+          <strong style={{ fontSize: 13 }}>Cập nhật số liệu</strong>
+          <Fields />
+          <div className={k.row}>
+            <button type="button" className={k.btnGhost} onClick={() => setOpen(false)} style={{ padding: "7px 14px" }}>Huỷ</button>
+            <button type="submit" className={k.btn} style={{ ...saveStyle, padding: "7px 14px" }}>Lưu</button>
+          </div>
+        </form>
+      )}
       <Chart />
     </div>
   );
@@ -87,7 +97,7 @@ export function Right() {
   const [open, setOpen] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
   const close = () => { setOpen(false); opener.current?.focus({ preventScroll: true }); };
-  // Ở app thật: mở dialog khi URL có #cap-nhat-so-lieu, đặt/gỡ hash khi mở/đóng (xem mục Quy tắc).
+  // Ở app thật: mở dialog khi URL có #update-metrics, đặt/gỡ hash khi mở/đóng (xem mục Quy tắc).
   return (
     <div style={pageStyle}>
       <Header action={

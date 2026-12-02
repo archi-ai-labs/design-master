@@ -2,6 +2,7 @@
 id: control-beside-target
 name_vi: Điều khiển nằm ngay cạnh thứ nó điều khiển
 rule: "Điều khiển đặt ngay cạnh thứ nó điều khiển (vd. ‹ Hôm nay › ở header lịch), không đặt ở hero cạnh tiêu đề trang. Hero chỉ chứa hành động tạo chính của trang."
+short: "Điều khiển đặt ngay cạnh thứ nó điều khiển, không đặt ở hero cạnh tiêu đề; hero chỉ chứa hành động tạo chính của trang."
 group: controls
 kind: pattern
 strength: must

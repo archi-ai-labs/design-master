@@ -2,6 +2,7 @@
 id: scroll-margin-anchor
 name_vi: Nhảy tới mục bằng link neo thì tiêu đề không nằm dưới header dính
 rule: "Trang có header dính thì mục được nhảy tới bằng link #neo (mục lục, link chia sẻ tới một phần) dừng ngay dưới header: đặt scroll-margin-top trên tiêu đề đích, hoặc scroll-padding-top trên khung cuộn, bằng chiều cao header cộng một khoảng nhỏ."
+short: "Có header dính thì đích link #neo đặt `scroll-margin-top` (hoặc `scroll-padding-top`) bằng chiều cao header cộng chút."
 group: hierarchy
 kind: guideline
 strength: should

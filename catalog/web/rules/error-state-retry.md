@@ -2,6 +2,7 @@
 id: error-state-retry
 name_vi: Tải lỗi thì có nút Thử lại, giữ phần đã tải
 rule: "Một phần trang tải lỗi thì chỉ phần đó báo lỗi, ngay tại chỗ: nói bằng lời thường cái gì chưa tải được, kèm nút \"Thử lại\" tải lại đúng phần đó. Các phần đã tải giữ nguyên, không thay cả trang bằng trang lỗi."
+short: "Phần trang tải lỗi thì báo tại chỗ bằng lời thường + nút “Thử lại” đúng phần đó; giữ phần đã tải, không thay cả trang."
 group: feedback
 kind: pattern
 strength: should

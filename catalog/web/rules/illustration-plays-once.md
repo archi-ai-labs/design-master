@@ -2,6 +2,7 @@
 id: illustration-plays-once
 name_vi: Animation minh hoạ chạy một lần rồi dừng
 rule: "Animation minh hoạ chạy một lần rồi dừng ở khung cuối, chỉ giữ chuyển động nghỉ rất nhẹ. Không lặp lại cả câu chuyện. Reduced motion: hiện thẳng khung cuối."
+short: "Animation minh hoạ chạy một lần, dừng ở khung cuối, chỉ giữ chuyển động nghỉ rất nhẹ; reduced motion: hiện khung cuối."
 group: illustration
 kind: guideline
 strength: must

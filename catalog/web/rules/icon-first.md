@@ -2,6 +2,7 @@
 id: icon-first
 name_vi: Icon trước chữ, khi icon nhận ra ngay
 rule: "Mọi nút và tiêu đề section/card có icon, nếu icon nhận ra ngay; không có icon rõ nghĩa thì để chữ. Icon tự nói rõ thì bỏ chữ, giữ aria-label + title. CTA chính và chú giải giữ chữ."
+short: "Mọi nút, tiêu đề section/card có icon nếu dễ nhận; icon tự rõ: bỏ chữ, giữ aria-label + title, trừ CTA chính, chú giải."
 group: icons
 kind: guideline
 strength: must

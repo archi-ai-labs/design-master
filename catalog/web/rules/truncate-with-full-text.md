@@ -2,6 +2,7 @@
 id: truncate-with-full-text
 name_vi: Chữ bị cắt thì xem được đầy đủ, ưu tiên xuống dòng
 rule: "Có chỗ thì cho chữ dài xuống tối đa 2 dòng thay vì cắt. Chữ vẫn bị cắt bằng … thì xem được đầy đủ khi rê chuột và khi focus bằng bàn phím. Không cắt mất phần chữ dùng để phân biệt các mục với nhau."
+short: "Chữ dài ưu tiên xuống tối đa 2 dòng; bị cắt bằng … thì hiện đủ khi rê và focus; không cắt phần chữ phân biệt các mục."
 group: content
 kind: pattern
 strength: should

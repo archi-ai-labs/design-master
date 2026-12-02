@@ -2,6 +2,7 @@
 id: choice-label-hit-area
 name_vi: Bấm vào chữ của checkbox, radio cũng chọn được
 rule: "Checkbox và radio có <label> gắn với ô, và nhãn cùng ô là một vùng bấm liền: bấm vào chữ, vào ô hay khoảng giữa đều đổi lựa chọn. Không đặt link hay nút bên trong nhãn."
+short: "Checkbox/radio có `<label>` gắn ô; chữ, ô và khoảng giữa là một vùng bấm liền; không đặt link hay nút trong nhãn."
 group: form
 kind: guideline
 strength: should

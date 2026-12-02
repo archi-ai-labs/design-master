@@ -2,6 +2,7 @@
 id: hide-empty-sections
 name_vi: Ẩn section không có dữ liệu
 rule: "Section không có dữ liệu thì ẩn đi. Thay hộp rỗng bằng một dòng gọn, hoặc không hiện gì."
+short: "Section không có dữ liệu thì ẩn đi; thay hộp rỗng bằng một dòng gọn hoặc không hiện gì."
 group: page
 kind: guideline
 strength: must

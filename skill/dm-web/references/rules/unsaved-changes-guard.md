@@ -3,7 +3,7 @@
 # unsaved-changes-guard — Hỏi trước khi rời form đang sửa dở
 Xác nhận xoá & sửa · Mẫu giải pháp UX (pattern) · bắt buộc
 
-> Rời trang, đóng drawer/dialog hay chuyển tab khi form có thay đổi chưa lưu thì hỏi bằng alertdialog tự vẽ: "Ở lại" là focus mặc định, "Bỏ thay đổi" màu đỏ. Chưa sửa gì thì không hỏi. Không dùng confirm().
+> Rời trang, đóng drawer/dialog/panel, bấm Huỷ hay chuyển tab khi form có thay đổi chưa lưu thì hỏi bằng alertdialog tự vẽ: "Ở lại" là focus mặc định, "Bỏ thay đổi" màu đỏ. Chưa sửa gì thì không hỏi. Không dùng confirm().
 
 - **Liên quan:** `confirm-delete-and-edit`, `red-means-danger`, `keep-input-on-error`, `action-button-labels`, `detail-in-drawer`, `url-keeps-state`, `modal-scale-fade`, `drawer-slide`
 
@@ -112,7 +112,7 @@ function Screen({ guard }: { guard: boolean }) {
               style={{ border: 0, background: "none", cursor: "pointer", fontSize: 16, padding: 4, color: "var(--k-fg)" }}>✕</button>
           </div>
           <label htmlFor={`${id}-t`} style={{ fontSize: 13, fontWeight: 600, marginTop: 6 }}>Tiêu đề bài</label>
-          <input id={`${id}-t`} name="tieu-de" className={k.input} value={draft} onChange={(e) => setDraft(e.target.value)}
+          <input id={`${id}-t`} name="title" className={k.input} value={draft} onChange={(e) => setDraft(e.target.value)}
             placeholder="VD: Ra mắt khoá IELTS" style={{ padding: "7px 10px", fontSize: 13 }} />
           <p className={k.muted}>Ngày đăng: 05/12/2026</p>
           {dirty && (

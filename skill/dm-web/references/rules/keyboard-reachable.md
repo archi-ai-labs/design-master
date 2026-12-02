@@ -87,7 +87,7 @@ export function Right() {
   return (
     <Layout
       create={<><Order n={1} /><button type="button" className={k.btn} style={btnLook}>+ Tạo bài</button></>}
-      title={(i) => <><Order n={2 + i * 2} /><a href={`/lich-dang/bai-${i + 1}`} onClick={(e) => e.preventDefault()} style={{ fontWeight: 600, color: "inherit" }}>{POSTS[i]}</a></>}
+      title={(i) => <><Order n={2 + i * 2} /><a href={`/schedule/post-${i + 1}`} onClick={(e) => e.preventDefault()} style={{ fontWeight: 600, color: "inherit" }}>{POSTS[i]}</a></>}
       edit={(i) => <><Order n={3 + i * 2} /><button type="button" aria-label={`Sửa ${POSTS[i]}`} title={`Sửa ${POSTS[i]}`} style={editLook}>✎</button></>}
     />
   );

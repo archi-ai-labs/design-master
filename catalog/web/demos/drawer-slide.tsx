@@ -9,7 +9,7 @@ import { k, useReduced } from "./_kit";
  *  - Bấm một dòng: drawer chi tiết KHÔNG modal (rule detail-in-drawer): không nền tối, danh sách vẫn bấm được,
  *    focus không bị nhốt, vào dur.md. Bấm dòng khác chỉ đổi nội dung, không trượt lại.
  */
-const nav = ["Tổng quan", "Hoá đơn", "Khách hàng", "Báo cáo", "Cài đặt"];
+const nav = [["overview", "Tổng quan"], ["invoices", "Hoá đơn"], ["customers", "Khách hàng"], ["reports", "Báo cáo"], ["settings", "Cài đặt"]];
 const rows = [
   { id: 1, title: "Hoá đơn #1042", meta: "2.450.000 ₫ · An Phát" },
   { id: 2, title: "Hoá đơn #1043", meta: "980.000 ₫ · Minh Long" },
@@ -76,7 +76,7 @@ function Nav({ onClose }: { onClose: () => void }) {
   return (
     <>
       <p style={{ margin: "0 0 8px", fontWeight: 600 }}>Menu</p>
-      {nav.map((n) => <a key={n} href="#" style={navItem} onClick={(e) => { e.preventDefault(); onClose(); }}>{n}</a>)}
+      {nav.map(([path, n]) => <a key={path} href={`/${path}`} style={navItem} onClick={(e) => { e.preventDefault(); onClose(); }}>{n}</a>)}
     </>
   );
 }

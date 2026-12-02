@@ -2,6 +2,7 @@
 id: allow-paste
 name_vi: Không chặn dán vào ô nhập
 rule: "Không bao giờ chặn dán (paste) vào input hay textarea, kể cả ô mật khẩu, ô nhập lại email và ô mã xác nhận (OTP). Ô mã chia nhiều ô thì dán vào ô đầu điền đủ cả dãy."
+short: "Không bao giờ chặn dán vào input/textarea, kể cả mật khẩu, nhập lại email, OTP; dán vào ô mã đầu điền đủ cả dãy."
 group: form
 kind: guideline
 strength: must

@@ -2,6 +2,7 @@
 id: hide-inapplicable-filters
 name_vi: Bộ lọc không áp dụng thì ẩn, không để cả nhóm mờ
 rule: "Bộ lọc chỉ có nghĩa với một phạm vi (vd. lọc theo hệ thống chỉ cho hiệu ứng) thì chỉ hiện khi phạm vi đó đang xem. Không giữ cả nhóm bộ lọc mờ trên thanh chỉ để thanh không xê dịch."
+short: "Bộ lọc chỉ có nghĩa với một phạm vi thì chỉ hiện khi đang xem phạm vi đó; không giữ bộ lọc mờ cho thanh khỏi xê dịch."
 group: filter
 kind: pattern
 strength: should
@@ -15,7 +16,7 @@ autoplay:
   - [wait, 500]
   - [click, "[data-value=duoi-1-phut]"]
   - [wait, 900]
-  - [click, "[data-type=bai-viet]"]
+  - [click, "[data-type=posts]"]
   - [hover, "[data-filter=duration]"]
   - [wait, 1100]
   - [leave, "[data-filter=duration]"]

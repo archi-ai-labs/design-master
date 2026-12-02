@@ -2,6 +2,7 @@
 id: visible-focus
 name_vi: Luôn thấy focus bàn phím đang ở đâu
 rule: "Phần tử đang nhận focus bàn phím luôn có vòng focus nhìn thấy rõ (:focus-visible). Không xoá outline mà không thay bằng gì. Focus không bị header dính hay lớp phủ che hết."
+short: "Focus bàn phím luôn có vòng rõ (`:focus-visible`); xoá outline phải có thay thế; header dính, lớp phủ không che hết."
 group: controls
 kind: guideline
 strength: must

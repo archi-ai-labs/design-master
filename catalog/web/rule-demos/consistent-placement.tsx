@@ -3,7 +3,7 @@ import { k } from "../demos/_kit";
 
 const PAGES = [
   { id: "lich", nav: "Lịch đăng", title: "Lịch đăng", action: "+ Tạo bài", items: ["Ra mắt khoá IELTS", "Video hậu trường", "Mẹo luyện nghe"] },
-  { id: "kenh", nav: "Kênh", title: "Kênh đã kết nối", action: "+ Thêm kênh", items: ["Facebook", "TikTok", "YouTube"] },
+  { id: "channel", nav: "Kênh", title: "Kênh đã kết nối", action: "+ Thêm kênh", items: ["Facebook", "TikTok", "YouTube"] },
 ];
 
 function App({ actionAt }: { actionAt: (pageIndex: number) => "header" | "bottom" }) {

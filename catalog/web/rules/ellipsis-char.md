@@ -2,6 +2,7 @@
 id: ellipsis-char
 name_vi: Dấu "…" một ký tự, đặt cuối lệnh còn hỏi thêm
 rule: "Dùng ký tự \"…\" (U+2026), không gõ ba dấu chấm. Mục trong menu mà bấm vào còn phải nhập hay chọn thêm mới xong việc thì kết thúc bằng \"…\" (\"Đổi tên…\"); lệnh chạy ngay, chỉ mở chỗ xem, hay nút trên trang thì không."
+short: "Dùng “…” (U+2026), không gõ ba chấm; mục menu còn cần nhập/chọn thêm thì kết thúc bằng “…”, lệnh chạy ngay thì không."
 group: content
 kind: content
 strength: should

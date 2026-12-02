@@ -2,6 +2,7 @@
 id: char-limit-counter
 name_vi: Ô giới hạn ký tự có bộ đếm, không cắt chữ âm thầm
 rule: "Ô có giới hạn ký tự không cắt chữ âm thầm: vẫn cho gõ và dán quá giới hạn, báo đỏ phần vượt. Gợi ý nói trước giới hạn; bộ đếm \"Còn X ký tự\" hiện từ 75% giới hạn, gần hết thì cam. Trình đọc màn hình nghe bộ đếm khi ngừng gõ, không theo từng phím."
+short: "Ô giới hạn ký tự không cắt âm thầm: cho gõ/dán quá, báo đỏ phần vượt; đếm “Còn X ký tự” từ 75%, gần hết thì cam."
 group: form
 kind: pattern
 strength: must
@@ -10,9 +11,9 @@ components: [input]
 interaction: tap
 related: [attention-is-warm, red-means-danger, helpful-error-messages, validate-on-blur, keep-input-on-error, example-placeholder]
 autoplay:
-  - [type, "input[name=tieu-de]", "Khoá học Canva cơ bản giảm 30% đến hết 15/12"]
+  - [type, "input[name=title]", "Khoá học Canva cơ bản giảm 30% đến hết 15/12"]
   - [wait, 1300]
-  - [type, "input[name=tieu-de]", "Khoá Canva cơ bản giảm 30% đến 15/12"]
+  - [type, "input[name=title]", "Khoá Canva cơ bản giảm 30% đến 15/12"]
   - [wait, 1000]
 status: approved
 review_note: ""

@@ -2,6 +2,7 @@
 id: decorative-icons-hidden
 name_vi: Icon trang trí cạnh chữ được ẩn khỏi trình đọc màn hình
 rule: "Icon, ký tự hay emoji đứng cạnh chữ cùng nghĩa (＋ Tạo bài, 📅 Lịch đăng, Xem báo cáo →) nằm trong phần tử aria-hidden=\"true\", để tên đọc lên chỉ còn chữ. Không ẩn icon trạng thái mang nghĩa riêng, không đặt aria-hidden lên thứ focus được."
+short: "Icon/emoji cạnh chữ cùng nghĩa bọc trong `aria-hidden=\"true\"`; không ẩn icon trạng thái mang nghĩa hay thứ focus được."
 group: icons
 kind: guideline
 strength: should

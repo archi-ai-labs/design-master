@@ -2,6 +2,7 @@
 id: undo-instead-of-confirm
 name_vi: Có hoàn tác thật thì làm ngay, khỏi hỏi
 rule: "Khi dự án đã chọn có hoàn tác thật (ghi trong DESIGN.md), xoá đảo ngược được thì làm ngay và hiện toast có nút Hoàn tác khoảng 6–8 giây, thay cho dialog. Việc không đảo ngược được hoặc ảnh hưởng lớn vẫn hỏi theo confirm-delete-and-edit."
+short: "Có hoàn tác (DESIGN.md): xoá đảo ngược được làm ngay + toast Hoàn tác 6–8 giây; mất hẳn hay ảnh hưởng lớn vẫn hỏi."
 group: confirm
 kind: pattern
 strength: should

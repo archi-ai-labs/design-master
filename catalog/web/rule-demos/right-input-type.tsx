@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type InputHTMLAttributes } from "react";
 import { k } from "../demos/_kit";
 
-type Field = { name: "sdt" | "coc"; label: string; ph: string; attrs: InputHTMLAttributes<HTMLInputElement>; pad: "qwerty" | "tel" | "numeric" };
+type Field = { name: "phone" | "deposit"; label: string; ph: string; attrs: InputHTMLAttributes<HTMLInputElement>; pad: "qwerty" | "tel" | "numeric" };
 
 const QWERTY = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 const TEL = ["123", "456", "789", "*0#"];
@@ -71,7 +71,7 @@ function Form({ fields }: { fields: Field[] }) {
   const id = useId();
   // Giữ ô chạm gần nhất (không xoá khi blur) để minh hoạ bàn phím vẫn hiện trong lúc xem
   const [last, setLast] = useState<Field | null>(null);
-  const [v, setV] = useState<Record<Field["name"], string>>({ sdt: "", coc: "" });
+  const [v, setV] = useState<Record<Field["name"], string>>({ phone: "", deposit: "" });
   const missingF = fields.filter((f) => !v[f.name].trim());
   const [flag, setFlag] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -108,8 +108,8 @@ function Form({ fields }: { fields: Field[] }) {
 export function Wrong() {
   return (
     <Form fields={[
-      { name: "sdt", label: "Số điện thoại", ph: "VD: 0912 345 678", attrs: { type: "text" }, pad: "qwerty" },
-      { name: "coc", label: "Tiền đặt cọc (₫)", ph: "VD: 2.000.000", attrs: { type: "text" }, pad: "qwerty" },
+      { name: "phone", label: "Số điện thoại", ph: "VD: 0912 345 678", attrs: { type: "text" }, pad: "qwerty" },
+      { name: "deposit", label: "Tiền đặt cọc (₫)", ph: "VD: 2.000.000", attrs: { type: "text" }, pad: "qwerty" },
     ]} />
   );
 }
@@ -118,8 +118,8 @@ export function Wrong() {
 export function Right() {
   return (
     <Form fields={[
-      { name: "sdt", label: "Số điện thoại", ph: "VD: 0912 345 678", attrs: { type: "tel", autoComplete: "tel" }, pad: "tel" },
-      { name: "coc", label: "Tiền đặt cọc (₫)", ph: "VD: 2.000.000", attrs: { type: "text", inputMode: "numeric", spellCheck: false }, pad: "numeric" },
+      { name: "phone", label: "Số điện thoại", ph: "VD: 0912 345 678", attrs: { type: "tel", autoComplete: "tel" }, pad: "tel" },
+      { name: "deposit", label: "Tiền đặt cọc (₫)", ph: "VD: 2.000.000", attrs: { type: "text", inputMode: "numeric", spellCheck: false }, pad: "numeric" },
     ]} />
   );
 }

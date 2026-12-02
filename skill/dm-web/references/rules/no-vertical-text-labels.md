@@ -34,17 +34,17 @@ import { useState, type CSSProperties } from "react";
 import { k } from "../demo-kit";
 
 const ICON: Record<string, string> = {
-  "tong-quan": "M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z",
-  "lich-dang": "M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4",
-  "chien-dich": "M5 21V4M5 4h11l-2 4 2 4H5",
+  "overview": "M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z",
+  "schedule": "M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4",
+  "campaigns": "M5 21V4M5 4h11l-2 4 2 4H5",
   "binh-luan": "M4 5h16v11H9l-5 4z",
   "bao-cao": "M5 20V10M12 20V4M19 20v-7",
 };
 /** label: tên đầy đủ (tiêu đề trang); short: nhãn ngắn cho cột hẹp */
 const NAV = [
-  { id: "tong-quan", label: "Tổng quan", short: "Tổng quan", note: "4 bài lên lịch tuần này" },
-  { id: "lich-dang", label: "Lịch đăng bài", short: "Lịch đăng", note: "Thứ Hai: 2 bài, thứ Tư: 1 bài" },
-  { id: "chien-dich", label: "Chiến dịch", short: "Chiến dịch", note: "Khoá IELTS, Black Friday" },
+  { id: "overview", label: "Tổng quan", short: "Tổng quan", note: "4 bài lên lịch tuần này" },
+  { id: "schedule", label: "Lịch đăng bài", short: "Lịch đăng", note: "Thứ Hai: 2 bài, thứ Tư: 1 bài" },
+  { id: "campaigns", label: "Chiến dịch", short: "Chiến dịch", note: "Khoá IELTS, Black Friday" },
   { id: "binh-luan", label: "Bình luận khách hàng", short: "Bình luận", note: "3 bình luận chưa trả lời" },
   { id: "bao-cao", label: "Báo cáo hiệu quả", short: "Báo cáo", note: "Báo cáo tháng 11 đã sẵn sàng" },
 ];

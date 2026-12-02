@@ -2,6 +2,7 @@
 id: mostly-neutral-color
 name_vi: Khoảng 90% màu trung tính
 rule: "Giao diện chuyên nghiệp, tiết chế: khoảng 90% là màu trung tính. Sự khác biệt đến từ cấu trúc và cách mã hoá trạng thái, không từ tô màu trang trí."
+short: "Khoảng 90% giao diện là màu trung tính; khác biệt đến từ cấu trúc và mã hoá trạng thái, không từ tô màu trang trí."
 group: color
 kind: guideline
 strength: should

@@ -2,6 +2,7 @@
 id: z-index-scale
 name_vi: Thứ tự lớp theo thang có tên
 rule: "Thứ tự lớp lấy từ một thang có tên: nền, dropdown, header dính, lớp phủ, dialog, toast. Không viết z-index tuỳ hứng như 999 hay 9999 để đè lên cho chắc."
+short: "z-index lấy từ thang có tên (nền, dropdown, header dính, lớp phủ, dialog, toast); không viết số tuỳ hứng như 999, 9999."
 group: style
 kind: guideline
 strength: should

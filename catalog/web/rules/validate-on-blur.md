@@ -2,6 +2,7 @@
 id: validate-on-blur
 name_vi: Kiểm định dạng khi rời ô, không báo lỗi khi đang gõ
 rule: "Kiểm định dạng một ô khi người dùng rời ô đó, không báo lỗi khi họ đang gõ dở. Lỗi đã hiện thì kiểm lại mỗi lần gõ và tắt ngay khi đúng. Ô bắt buộc còn trống không báo lỗi: nút gửi bị khoá và bong bóng trên nút lo việc đó."
+short: "Kiểm định dạng khi rời ô, không khi gõ dở; lỗi đã hiện thì kiểm lại khi gõ, đúng là tắt; ô bắt buộc trống không báo lỗi."
 group: form
 kind: pattern
 strength: should
@@ -12,7 +13,7 @@ related: [submit-after-required, helpful-error-messages, keep-input-on-error, ri
 autoplay:
   - [type, "input[name=email]", "lan@beecenter"]
   - [wait, 700]
-  - [focus, "input[name=sdt]"]
+  - [focus, "input[name=phone]"]
   - [wait, 1500]
   - [type, "input[name=email]", "lan@beecenter.vn"]
   - [wait, 1300]

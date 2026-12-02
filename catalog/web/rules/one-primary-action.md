@@ -2,6 +2,7 @@
 id: one-primary-action
 name_vi: Mỗi vùng chỉ một nút chính
 rule: "Mỗi vùng (hero trang, thẻ, khối điều khiển, dialog) có tối đa một nút chính dạng đặc. Các hành động khác trong vùng là nút phụ (viền hoặc chữ), nhóm cạnh nút chính."
+short: "Mỗi vùng (hero, thẻ, khối điều khiển, dialog) tối đa một nút chính dạng đặc; hành động khác là nút viền/chữ cạnh nó."
 group: color
 kind: guideline
 strength: should

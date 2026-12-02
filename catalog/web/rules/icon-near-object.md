@@ -2,6 +2,7 @@
 id: icon-near-object
 name_vi: Icon đặt cạnh hoặc trong đối tượng nó tác động
 rule: "Chỉ dùng nút chỉ có icon khi vị trí cho thấy rõ nó tác động vào đâu. Icon lẻ không rõ đối tượng (vd. Copy trôi dưới tiêu đề) là sai: đặt nó cạnh/trong đối tượng, hoặc thêm chữ."
+short: "Chỉ dùng nút chỉ có icon khi vị trí cho rõ nó tác động vào đâu; không thì đặt cạnh/trong đối tượng hoặc thêm chữ."
 group: icons
 kind: guideline
 strength: must

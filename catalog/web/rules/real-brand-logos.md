@@ -2,6 +2,7 @@
 id: real-brand-logos
 name_vi: Nền tảng luôn dùng logo thật
 rule: "Nền tảng (YouTube, Facebook, TikTok…) luôn hiện bằng logo thật của nó, không dùng chip chữ hay chấm màu."
+short: "Nền tảng (YouTube, Facebook, TikTok…) luôn hiện bằng logo thật của nó, không dùng chip chữ hay chấm màu."
 group: icons
 kind: guideline
 strength: must

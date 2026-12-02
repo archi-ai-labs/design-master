@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 
 const NAV = ["Tổng quan", "Lịch đăng", "Kênh"];
-const LINK = "https://www.tiktok.com/@beecenter.ielts/video/ra-mat-khoa-hoc-thang-12";
+const NAV_HREF = ["/overview", "/schedule", "/channels"];
+const LINK = "https://www.tiktok.com/@beecenter.ielts/video/course-launch-december";
 
 /** Khung mô phỏng màn hình rộng 320 CSS px (bằng trình duyệt 1280 px phóng 400%). */
 function Viewport({ children, scroll }: { children: ReactNode; scroll: boolean }) {
@@ -29,7 +30,7 @@ export function Wrong() {
     <Viewport scroll>
       <div style={{ width: 540, display: "flex" }}>
         <nav aria-label="Chính" style={{ width: 130, flex: "none", borderRight: "1px solid var(--k-line)", padding: 10, display: "grid", gap: 2, alignContent: "start" }}>
-          {NAV.map((n) => <a key={n} href="#" onClick={(e) => e.preventDefault()} style={navLink}>{n}</a>)}
+          {NAV.map((n, i) => <a key={n} href={NAV_HREF[i]} onClick={(e) => e.preventDefault()} style={navLink}>{n}</a>)}
         </nav>
         <main style={{ padding: 12, display: "grid", gap: 6, alignContent: "start" }}>
           <strong style={{ fontSize: 15 }}>Kênh TikTok</strong>
@@ -46,12 +47,12 @@ export function Right() {
   return (
     <Viewport scroll={false}>
       <nav aria-label="Chính" style={{ display: "flex", flexWrap: "wrap", gap: 2, padding: 8, borderBottom: "1px solid var(--k-line)" }}>
-        {NAV.map((n) => <a key={n} href="#" onClick={(e) => e.preventDefault()} style={navLink}>{n}</a>)}
+        {NAV.map((n, i) => <a key={n} href={NAV_HREF[i]} onClick={(e) => e.preventDefault()} style={navLink}>{n}</a>)}
       </nav>
       <main style={{ padding: 12, display: "grid", gap: 6, minWidth: 0 }}>
         <strong style={{ fontSize: 15 }}>Kênh TikTok</strong>
         <span style={{ fontSize: 13 }}>Đã kết nối ngày 01/12. Bài mới tự đăng theo lịch.</span>
-        <a href="#" onClick={(e) => e.preventDefault()} style={{ fontSize: 13, overflowWrap: "anywhere" }}>{LINK}</a>
+        <a href={LINK} onClick={(e) => e.preventDefault()} style={{ fontSize: 13, overflowWrap: "anywhere" }}>{LINK}</a>
       </main>
     </Viewport>
   );

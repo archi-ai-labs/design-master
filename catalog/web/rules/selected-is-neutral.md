@@ -2,6 +2,7 @@
 id: selected-is-neutral
 name_vi: Mục đang chọn nhấn trung tính
 rule: "Mục đang chọn (menu, tab) nhấn bằng màu trung tính: nền đậm hơn một bậc, icon và chữ đậm hơn. Không tô màu accent chói."
+short: "Mục đang chọn (menu, tab) nhấn bằng màu trung tính: nền đậm hơn một bậc, icon và chữ đậm hơn; không tô màu accent chói."
 group: color
 kind: guideline
 strength: must
