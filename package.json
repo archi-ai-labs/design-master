@@ -1,6 +1,7 @@
 {
   "name": "design-master",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

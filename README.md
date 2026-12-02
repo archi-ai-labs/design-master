@@ -73,3 +73,7 @@ Repo public: issue góp ý và `reports.jsonl` (có trích lời người dùng,
 ## Đóng góp
 
 Góp ý quy tắc hay hiệu ứng: mở issue, chọn form **Góp ý quy tắc / hiệu ứng**. Cách góp ý, điều gì xảy ra sau khi gửi, và cách mở PR: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Giấy phép
+
+[MIT](LICENSE) © 2026 Archi AI Labs. Dùng, sửa, phân phối lại tự do, giữ dòng bản quyền và giấy phép.
