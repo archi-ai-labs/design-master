@@ -17,7 +17,7 @@ autoplay:
   - [wait, 1300]
   - [click, "text=Dài"]
   - [wait, 1500]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

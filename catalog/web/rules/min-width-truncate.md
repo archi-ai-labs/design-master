@@ -10,7 +10,7 @@ origin: proposed
 components: [list, card]
 interaction: static
 related: [truncate-with-full-text, reflow-320, resilient-content-length, equal-height-cards]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

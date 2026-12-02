@@ -12,7 +12,7 @@ components: []
 interaction: static
 demo: false
 related: [consult-before-changing, mock-options-on-reject]
-status: draft
+status: approved
 review_note: ""
 sources: []
 ---

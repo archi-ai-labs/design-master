@@ -15,7 +15,7 @@ autoplay:
   - [wait, 500]
   - [type, "input[name=coupon]", "ielts2026"]
   - [wait, 1800]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

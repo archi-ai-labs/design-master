@@ -16,7 +16,7 @@ autoplay:
   - [wait, 1600]
   - [scroll, "[data-sheet-list]", "start", 600]
   - [wait, 500]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

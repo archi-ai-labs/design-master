@@ -8,9 +8,9 @@
  },
  "perTask": {
   "file": "references/RULES.md",
-  "bytes": 17355,
-  "chars": 13915,
-  "lines": 120
+  "bytes": 21766,
+  "chars": 17617,
+  "lines": 150
  },
  "motion": {
   "file": "references/MOTION.md",
@@ -19,9 +19,9 @@
   "lines": 63
  },
  "rules": {
-  "count": 85,
-  "bytes": 649504,
-  "chars": 576395
+  "count": 109,
+  "bytes": 836018,
+  "chars": 742292
  },
  "effects": {
   "count": 53,
@@ -43,6 +43,16 @@
    "index": 148,
    "detail": 5117,
    "detailChars": 4415
+  },
+  "allow-paste": {
+   "index": 157,
+   "detail": 6876,
+   "detailChars": 6011
+  },
+  "allow-zoom": {
+   "index": 160,
+   "detail": 6421,
+   "detailChars": 5830
   },
   "alt-text-for-meaning": {
    "index": 167,
@@ -89,6 +99,11 @@
    "detail": 6763,
    "detailChars": 5901
   },
+  "choice-label-hit-area": {
+   "index": 147,
+   "detail": 6396,
+   "detailChars": 5519
+  },
   "clear-breadcrumb": {
    "index": 144,
    "detail": 6230,
@@ -134,6 +149,11 @@
    "detail": 8484,
    "detailChars": 7758
   },
+  "decorative-icons-hidden": {
+   "index": 167,
+   "detail": 7953,
+   "detailChars": 7029
+  },
   "delete-on-item": {
    "index": 151,
    "detail": 9458,
@@ -148,6 +168,16 @@
    "index": 150,
    "detail": 10550,
    "detailChars": 9287
+  },
+  "ellipsis-char": {
+   "index": 156,
+   "detail": 6540,
+   "detailChars": 5591
+  },
+  "enter-submits": {
+   "index": 136,
+   "detail": 7917,
+   "detailChars": 7140
   },
   "entry-form-in-dialog": {
    "index": 165,
@@ -168,6 +198,11 @@
    "index": 166,
    "detail": 4061,
    "detailChars": 3515
+  },
+  "focus-return": {
+   "index": 153,
+   "detail": 10866,
+   "detailChars": 9780
   },
   "gesture-has-alternative": {
    "index": 132,
@@ -214,6 +249,11 @@
    "detail": 8681,
    "detailChars": 7621
   },
+  "image-dimensions": {
+   "index": 162,
+   "detail": 6985,
+   "detailChars": 6101
+  },
   "keep-input-on-error": {
    "index": 161,
    "detail": 10443,
@@ -229,6 +269,11 @@
    "detail": 6653,
    "detailChars": 5870
   },
+  "lazy-below-fold": {
+   "index": 139,
+   "detail": 10453,
+   "detailChars": 9434
+  },
   "limited-type-scale": {
    "index": 148,
    "detail": 5533,
@@ -243,6 +288,21 @@
    "index": 154,
    "detail": 10937,
    "detailChars": 9829
+  },
+  "min-loading-duration": {
+   "index": 151,
+   "detail": 11049,
+   "detailChars": 9890
+  },
+  "min-width-truncate": {
+   "index": 148,
+   "detail": 6082,
+   "detailChars": 5298
+  },
+  "mobile-input-16px": {
+   "index": 162,
+   "detail": 6042,
+   "detailChars": 5414
   },
   "mock-options-on-reject": {
    "index": 152,
@@ -274,10 +334,20 @@
    "detail": 6170,
    "detailChars": 5468
   },
+  "no-spellcheck-codes": {
+   "index": 158,
+   "detail": 6655,
+   "detailChars": 5832
+  },
   "no-vertical-text-labels": {
    "index": 153,
    "detail": 8108,
    "detailChars": 7397
+  },
+  "non-breaking-units": {
+   "index": 142,
+   "detail": 6037,
+   "detailChars": 5266
   },
   "not-color-alone": {
    "index": 152,
@@ -289,6 +359,11 @@
    "detail": 5673,
    "detailChars": 4929
   },
+  "one-accent-per-view": {
+   "index": 135,
+   "detail": 6767,
+   "detailChars": 6052
+  },
   "one-primary-action": {
    "index": 147,
    "detail": 4648,
@@ -298,6 +373,11 @@
    "index": 166,
    "detail": 4855,
    "detailChars": 4212
+  },
+  "overscroll-contain": {
+   "index": 127,
+   "detail": 7392,
+   "detailChars": 6670
   },
   "page-banner-always": {
    "index": 158,
@@ -309,10 +389,20 @@
    "detail": 5841,
    "detailChars": 5173
   },
+  "password-manager-friendly": {
+   "index": 179,
+   "detail": 11378,
+   "detailChars": 10418
+  },
   "plain-words": {
    "index": 131,
    "detail": 6199,
    "detailChars": 5412
+  },
+  "radius-scale": {
+   "index": 139,
+   "detail": 6709,
+   "detailChars": 5950
   },
   "readable-line-length": {
    "index": 152,
@@ -345,14 +435,19 @@
    "detailChars": 9477
   },
   "report-feedback-to-library": {
-   "index": 187,
-   "detail": 5111,
-   "detailChars": 4034
+   "index": 164,
+   "detail": 5057,
+   "detailChars": 3994
   },
   "required-mark-warm": {
    "index": 155,
    "detail": 5069,
    "detailChars": 4321
+  },
+  "resilient-content-length": {
+   "index": 152,
+   "detail": 8828,
+   "detailChars": 7721
   },
   "response-time-feedback": {
    "index": 147,
@@ -363,6 +458,16 @@
    "index": 163,
    "detail": 11263,
    "detailChars": 10404
+  },
+  "safe-area-insets": {
+   "index": 153,
+   "detail": 7088,
+   "detailChars": 6349
+  },
+  "scroll-margin-anchor": {
+   "index": 151,
+   "detail": 7550,
+   "detailChars": 6655
   },
   "selected-is-neutral": {
    "index": 160,
@@ -419,6 +524,11 @@
    "detail": 8816,
    "detailChars": 7740
   },
+  "tooltip-delay-group": {
+   "index": 150,
+   "detail": 8461,
+   "detailChars": 7511
+  },
   "touch-target-size": {
    "index": 157,
    "detail": 6997,
@@ -454,10 +564,20 @@
    "detail": 6398,
    "detailChars": 5790
   },
+  "virtualize-long-lists": {
+   "index": 145,
+   "detail": 9430,
+   "detailChars": 8453
+  },
   "visible-focus": {
    "index": 163,
    "detail": 6559,
    "detailChars": 5884
+  },
+  "z-index-scale": {
+   "index": 158,
+   "detail": 6693,
+   "detailChars": 6023
   },
   "accordion-expand": {
    "index": 161,

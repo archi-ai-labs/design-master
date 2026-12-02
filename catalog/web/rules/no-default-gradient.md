@@ -10,7 +10,7 @@ origin: proposed
 components: [hero, card, button]
 interaction: static
 related: [mostly-neutral-color, no-glow-affordance, one-accent-per-view, contrast-aa, gradient-ambient-bg, page-banner-always]
-status: draft
+status: changes
 review_note: ""
 verified_at: 2026-12-01
 sources:

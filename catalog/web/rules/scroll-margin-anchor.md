@@ -17,7 +17,7 @@ autoplay:
   - [wait, 1300]
   - [click, "text=Chuẩn bị"]
   - [wait, 900]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

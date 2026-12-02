@@ -82,6 +82,22 @@
       "note": "Không ổn lắm nhìn để quá nhiều khoảng trống cần đề xuất khác",
       "at": "2026-11-30T14:56:06.911Z",
       "resolved": "2026-11-30: Theo 2A: cột chữ 50–75 ký tự cộng cột phụ có ích (mục lục, việc cần làm) để lấp màn rộng; màn hẹp thì cột phụ xuống dưới."
+    },
+    {
+      "id": "no-default-gradient",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "KHông đúng gradient vẫn ok thậm chí có cả hiệu ứng cũng được để không như vậy nhìn nhạt nhoà lắm",
+      "at": "2026-12-02T15:00:54.226Z"
+    },
+    {
+      "id": "no-glow-affordance",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "Tuỳ tình huống chứ trong landing page tôi thấy vẫn ok",
+      "at": "2026-12-02T15:01:29.804Z"
     }
   ]
 }

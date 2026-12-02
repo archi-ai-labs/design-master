@@ -10,7 +10,7 @@ origin: proposed
 components: [card, button, badge, input]
 interaction: static
 related: [spacing-scale, limited-type-scale, no-default-gradient, z-index-scale, equal-height-cards]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

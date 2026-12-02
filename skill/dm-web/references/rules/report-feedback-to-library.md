@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # report-feedback-to-library — Góp ý ngược về thư viện sau mỗi lần bị sửa
-Quy trình làm việc · Quy trình · bắt buộc · người dùng đặt ra, câu chữ chưa duyệt
+Quy trình làm việc · Quy trình · bắt buộc
 
 > Người dùng sửa lại thứ làm theo quy tắc, nêu sở thích chưa có quy tắc, hoặc quy tắc mơ hồ, chọi nhau: vẫn làm theo lời họ, rồi ghi một góp ý bằng scripts/report.mjs và báo một dòng. Không chặn việc đang làm.
 

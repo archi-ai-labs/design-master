@@ -19,7 +19,7 @@ autoplay:
   - [wait, 800]
   - [click, "[data-confirm]"]
   - [wait, 1500]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

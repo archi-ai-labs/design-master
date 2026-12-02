@@ -17,7 +17,7 @@ autoplay:
   - [wait, 2000]
   - [click, "[data-pinch]"]
   - [wait, 600]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

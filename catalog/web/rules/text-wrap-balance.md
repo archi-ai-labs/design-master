@@ -10,7 +10,7 @@ origin: proposed
 components: [card, hero, modal]
 interaction: static
 related: [readable-line-length, limited-type-scale, headings-in-order, page-banner-always]
-status: draft
+status: rejected
 review_note: ""
 verified_at: 2026-12-01
 sources:

@@ -16,7 +16,7 @@ autoplay:
   - [wait, 1200]
   - [click, "[data-autofill]"]
   - [wait, 1800]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

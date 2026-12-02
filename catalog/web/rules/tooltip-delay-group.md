@@ -17,7 +17,7 @@ autoplay:
   - [wait, 1000]
   - [leave, "[role=group]"]
   - [wait, 600]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

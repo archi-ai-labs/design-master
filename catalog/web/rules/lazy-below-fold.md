@@ -16,7 +16,7 @@ autoplay:
   - [wait, 1300]
   - [scroll, ".page-scroller", "start", 700]
   - [wait, 500]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

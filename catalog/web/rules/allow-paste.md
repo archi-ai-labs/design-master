@@ -15,7 +15,7 @@ autoplay:
   - [wait, 600]
   - [click, "[data-paste]"]
   - [wait, 2000]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

@@ -10,7 +10,7 @@ origin: proposed
 components: [modal, navigation, popover, toast]
 interaction: static
 related: [entry-form-in-dialog, detail-in-drawer, visible-focus, spacing-scale, radius-scale]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

@@ -10,7 +10,7 @@ origin: proposed
 components: [navigation, button, toast, sheet]
 interaction: static
 related: [thumb-zone-actions, touch-target-size, consistent-placement, overscroll-contain]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

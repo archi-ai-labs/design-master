@@ -10,7 +10,7 @@ origin: proposed
 components: [button, toggle, card]
 interaction: static
 related: [mostly-neutral-color, selected-is-neutral, red-means-danger, attention-is-warm, home-link-distinct, no-default-gradient]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

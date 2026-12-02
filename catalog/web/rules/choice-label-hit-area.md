@@ -15,7 +15,7 @@ autoplay:
   - [wait, 1000]
   - [click, "[data-label=comments]"]
   - [wait, 1600]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

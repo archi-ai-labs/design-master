@@ -10,7 +10,7 @@ origin: proposed
 components: [popover, button]
 interaction: static
 related: [action-button-labels, busy-submit, truncate-with-full-text, confirm-delete-and-edit, icon-first, sentence-case]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

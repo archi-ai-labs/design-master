@@ -14,7 +14,7 @@ autoplay:
   - [wait, 1800]
   - [click, "text=Tải lại ảnh"]
   - [wait, 1900]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

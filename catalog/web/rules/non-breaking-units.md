@@ -10,7 +10,7 @@ origin: proposed
 components: [card, button, popover]
 interaction: static
 related: [vi-number-date-format, readable-line-length, reflow-320, tooltip-delay-group, sentence-case]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

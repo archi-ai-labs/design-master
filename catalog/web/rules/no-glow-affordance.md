@@ -10,7 +10,7 @@ origin: proposed
 components: [button, card, badge]
 interaction: static
 related: [one-primary-action, attention-is-warm, attention-budget, visible-focus, no-default-gradient, key-control-prominent]
-status: draft
+status: changes
 review_note: ""
 verified_at: 2026-12-01
 sources:

@@ -16,7 +16,7 @@ autoplay:
   - [wait, 1800]
   - [blur, "input[name=comment]"]
   - [wait, 700]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

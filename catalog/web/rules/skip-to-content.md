@@ -12,7 +12,7 @@ interaction: auto
 autoplay:
   - [wait, 5200]
 related: [keyboard-reachable, visible-focus, headings-in-order, scroll-margin-anchor, consistent-placement]
-status: draft
+status: rejected
 review_note: ""
 verified_at: 2026-12-01
 sources:

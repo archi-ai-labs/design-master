@@ -10,7 +10,7 @@ origin: proposed
 components: [button, card, navigation]
 interaction: static
 related: [icon-first, alt-text-for-meaning, not-color-alone, recognizable-icons, real-brand-logos]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-01
 sources:

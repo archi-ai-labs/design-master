@@ -31,7 +31,7 @@ export function RulePage({ r, autoplay, forceReduce, runhead }: { r: Rule; autop
           </p>
           <h1>{r.name_vi}</h1>
           <p className="rule-line">{r.rule}</p>
-          {r.short && <p className="rule-short"><span>Dòng skill đọc mỗi lần làm UI</span>{r.short}</p>}
+          {r.short && <p className="rule-short"><span>Dòng skill đọc mỗi lần làm UI</span>{r.short.split(/`([^`]+)`/).map((t, i) => (i % 2 ? <code key={i}>{t}</code> : t))}</p>}
           {r.quote && <blockquote className="quote">“{r.quote}”</blockquote>}
           <OpenFeedback id={r.id} />
 
