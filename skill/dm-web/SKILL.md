@@ -64,7 +64,7 @@ Không có tham số thì xét theo thứ tự, cái đầu tiên có thì thắ
    primary: "Duyệt"                          # một hành động chính
    states: [đang tải, trống, lỗi, không có quyền, thành công]
    responsive: "390 px: bảng thành thẻ, nút chính dưới cùng"
-   reject: ["gradient", "thẻ bo 24px giống hệt nhau", "phát sáng quanh nút"]
+   reject: ["thẻ bo 24px giống hệt nhau", "z-index 9999", "icon trang trí vô nghĩa"]
    ```
 
 ### 2. Chuyển động (chỉ khi việc có animation, transition, microinteraction, loading, chuyển trang)

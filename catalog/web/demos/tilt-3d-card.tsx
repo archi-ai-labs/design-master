@@ -15,7 +15,6 @@ const cardStyle = {
   padding: 16,
   boxSizing: "border-box",
   color: "var(--k-accent-fg)",
-  // lint-ui-allow no-default-gradient mặt thẻ ngân hàng là hình minh hoạ vật thể, không phải nền thẻ dữ liệu
   background: "linear-gradient(135deg, var(--k-accent), var(--k-fg))",
   display: "flex",
   flexDirection: "column",

@@ -84,12 +84,13 @@
       "resolved": "2026-11-30: Theo 2A: cột chữ 50–75 ký tự cộng cột phụ có ích (mục lục, việc cần làm) để lấp màn rộng; màn hẹp thì cột phụ xuống dưới."
     },
     {
-      "id": "no-default-gradient",
+      "id": "gradient-for-depth",
       "kind": "rules",
       "part": "Cả quy tắc",
       "reasons": [],
       "note": "KHông đúng gradient vẫn ok thậm chí có cả hiệu ứng cũng được để không như vậy nhìn nhạt nhoà lắm",
-      "at": "2026-12-02T15:00:54.226Z"
+      "at": "2026-12-02T15:00:54.226Z",
+      "resolved": "2026-12-02: Đảo hướng theo góp ý: quy tắc đổi id thành gradient-for-depth (origin user), khuyến khích gradient màu thương hiệu, kể cả chuyển động chậm, cho hero, banner, thẻ nổi bật, nút chính; chỉ giữ tương phản chữ và tôn trọng giảm chuyển động. Bỏ luật lint chặn gradient; sửa UI brief, mẫu DESIGN.md, tài liệu chống na ná cho khớp."
     },
     {
       "id": "no-glow-affordance",
@@ -97,7 +98,8 @@
       "part": "Cả quy tắc",
       "reasons": [],
       "note": "Tuỳ tình huống chứ trong landing page tôi thấy vẫn ok",
-      "at": "2026-12-02T15:01:29.804Z"
+      "at": "2026-12-02T15:01:29.804Z",
+      "resolved": "2026-12-02: Thu hẹp: chỉ cấm glow làm dấu hiệu bấm được trong app làm việc (saas, fintech, quản trị, form); landing, marketing được dùng ở hero, CTA. lint-ui tự tắt luật này khi DESIGN.md đặt system: marketing."
     }
   ]
 }

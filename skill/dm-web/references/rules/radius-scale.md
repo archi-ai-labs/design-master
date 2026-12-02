@@ -5,7 +5,7 @@ Phong cách, chống na ná · Hướng dẫn sử dụng (usage guideline) · n
 
 > Bo góc lấy từ một thang nhỏ (vd. 4, 8, 12 px, cộng tròn hẳn cho pill) và theo cỡ phần tử: thẻ bo lớn hơn nút, nút lớn hơn huy hiệu. Phần tử lồng bên trong bo nhỏ hơn hoặc bằng khung ngoài.
 
-- **Liên quan:** `spacing-scale`, `limited-type-scale`, `no-default-gradient`, `z-index-scale`, `equal-height-cards`
+- **Liên quan:** `spacing-scale`, `limited-type-scale`, `gradient-for-depth`, `z-index-scale`, `equal-height-cards`
 
 ## Quy tắc
 - Khai **một thang bo góc** 2–3 bậc thành token, ví dụ `sm` 4 px, `md` 8 px, `lg` 12 px, cộng `full` (tròn hẳn) cho pill, avatar, công tắc.

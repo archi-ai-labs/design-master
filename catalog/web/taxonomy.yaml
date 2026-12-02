@@ -149,7 +149,7 @@ rule_groups:
   page: { vi: "Trang & tab", desc: "Mỗi trang chỉ hiện đúng thứ nó cần, theo thứ tự quan trọng" }
   data: { vi: "Bảng & số liệu", desc: "Đọc, so sánh và sắp xếp số liệu không sai" }
   layout: { vi: "Bố cục, chữ & khoảng cách", desc: "Lưới đều, thang cỡ chữ và khoảng cách, co giãn không vỡ" }
-  style: { vi: "Phong cách, chống na ná", desc: "Không gradient, phát sáng, bo góc lớn mặc định; trông như sản phẩm thật, không như AI dựng" }
+  style: { vi: "Phong cách, chống na ná", desc: "Có chiều sâu (gradient từ màu thương hiệu), có hệ thống (thang bo góc, lớp, một màu nhấn); trông như sản phẩm thật, không như template AI" }
   mobile: { vi: "Di động & chạm", desc: "Phóng to, bàn phím ảo, tai thỏ, cuộn trong lớp phủ" }
   performance: { vi: "Hiệu năng & tải trang", desc: "Trang không giật, danh sách dài không chậm, tải không nháy" }
   illustration: { vi: "Banner & minh hoạ", desc: "Minh hoạ phụ cho dữ liệu, không giả dữ liệu" }

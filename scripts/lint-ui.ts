@@ -43,8 +43,7 @@ export const CHECKS: Record<string, { severity: Severity; desc: string }> = {
   "password-manager-friendly": { severity: "warn", desc: "Ô đăng nhập không hợp với trình quản lý mật khẩu." },
   "no-spellcheck-codes": { severity: "warn", desc: "Ô tên tài khoản/mã thiếu spellCheck={false} (kèm autoCorrect=\"off\" autoCapitalize=\"none\")." },
   "mobile-input-16px": { severity: "warn", desc: "Chữ trong ô nhập < 16px: Safari iOS tự phóng to khi chạm. Đặt ≥ 16px ở màn hẹp." },
-  "no-default-gradient": { severity: "warn", desc: "Gradient trang trí: nền, thẻ, nút dùng màu phẳng từ token. Gradient kỹ thuật (mặt nạ mờ mép, skeleton) thì ghi lint-ui-allow." },
-  "no-glow-affordance": { severity: "warn", desc: "Quầng sáng màu quanh phần tử: bóng chỉ để báo lớp, màu xám trung tính. Vòng focus là ngoại lệ." },
+  "no-glow-affordance": { severity: "warn", desc: "Quầng sáng màu làm dấu hiệu bấm được trong app làm việc: dùng hình nút, tương phản, một nút chính. Trang landing/marketing thì được (DESIGN.md đặt system: marketing để tắt luật này)." },
   "z-index-scale": { severity: "warn", desc: "z-index số lớn để đè cho chắc: dùng token của thang lớp (dropdown, sticky, overlay, modal, toast)." },
   "radius-scale": { severity: "warn", desc: "Bo góc lớn ngoài thang (sm/md/lg + full): thẻ bo lớn nhất, nút nhỏ hơn, nhãn nhỏ nhất." },
   "one-ui-language": { severity: "warn", desc: "Chữ giao diện tiếng Anh trong giao diện tiếng Việt." },
@@ -482,12 +481,6 @@ const classText = (t: Tag) => {
 };
 const unprefixed = (cls: string) => cls.split(/\s+/).filter((c) => c && !c.includes(":"));
 
-/** s[i] === "(" → vị trí sau ")" khớp */
-function skipParens(s: string, i: number): number {
-  let d = 0;
-  for (let j = i; j < s.length; j++) { if (s[j] === "(") d++; else if (s[j] === ")" && --d === 0) return j + 1; }
-  return s.length;
-}
 
 function lintMore({ kind, code, lines, lineOf, add }: Ctx): void {
   const isVi = VI_RE.test(code);
@@ -601,22 +594,6 @@ function lintMore({ kind, code, lines, lineOf, add }: Ctx): void {
     }
   }
 
-  // no-default-gradient: gradient trang trí (trừ mặt nạ mờ mép, skeleton, bóng báo cuộn — các stop trong suốt)
-  for (const m of code.matchAll(/(?:repeating-)?(?:linear|radial|conic)-gradient\s*\(/g)) {
-    const idx = m.index ?? 0;
-    const l = lineOf(idx);
-    const ctx = lines.slice(Math.max(0, l - 3), l + 1).join("\n");
-    const decl = code.slice(Math.max(code.lastIndexOf(";", idx), code.lastIndexOf("{", idx), code.lastIndexOf("\n", idx), 0), idx);
-    const args = code.slice(idx, skipParens(code, idx + m[0].length - 1));
-    if (/mask/i.test(decl) || /skeleton|shimmer|scroll-?shadow/i.test(ctx) || /transparent|rgba?\([^)]*[,/]\s*0(?:\.0+)?\s*\)/.test(args)) continue;
-    add(idx, "no-default-gradient", m[0].replace(/\s*\($/, ""));
-  }
-  for (const m of code.matchAll(/(?<![\w-])(?:[\w-]+:)*bg-(?:gradient-to|linear-to|linear|radial|conic)(?:-[\w[\]]+)?(?![\w-])/g)) {
-    if (!/skeleton|shimmer/i.test(lines[lineOf(m.index ?? 0)])) add(m.index ?? 0, "no-default-gradient", m[0]);
-  }
-  for (const m of code.matchAll(/background-clip\s*:\s*text|backgroundClip\s*:\s*["']text|(?<![\w-])bg-clip-text(?![\w-])/gi))
-    add(m.index ?? 0, "no-default-gradient", "", "warn", "Chữ tô gradient (background-clip: text): chữ dùng một màu phẳng.");
-
   // no-glow-affordance: quầng sáng màu (lệch 0, nhoè lớn); bỏ qua quy tắc focus (vòng focus là ngoại lệ)
   const nearFocus = (idx: number) => { const l = lineOf(idx); return /focus/i.test(lines.slice(Math.max(0, l - 4), l + 1).join("\n")); };
   for (const m of code.matchAll(/\b(?:box-shadow|boxShadow)\s*:\s*["'`]?([^;"'`}\n]+)|drop-shadow\(((?:[^()]|\([^()]*\))*)\)/g)) {
@@ -722,6 +699,15 @@ function lintMore({ kind, code, lines, lineOf, add }: Ctx): void {
 
 // ───────────── CLI ─────────────
 
+/** `system:` trong DESIGN.md gần nhất (đi ngược lên từ thư mục đang chạy), hoặc null */
+export function projectSystem(dir: string): string | null {
+  for (let d = dir; ; d = dirname(d)) {
+    const f = join(d, "DESIGN.md");
+    if (existsSync(f)) return readFileSync(f, "utf8").match(/^system:\s*([a-z]+)/m)?.[1] ?? null;
+    if (dirname(d) === d) return null;
+  }
+}
+
 /** Luật có được bật không: refDir = thư mục references/rules của skill (null khi chạy trong repo → bật hết) */
 export function ruleEnabled(refDir: string | null, id: string): boolean {
   return refDir === null || existsSync(join(refDir, `${id}.md`));
@@ -744,14 +730,18 @@ if (isMain) {
   const files = targets.flatMap(walk);
   const ref = join(dirname(realpathSync(selfPath)), "..", "references", "rules");
   const refDir = existsSync(ref) ? ref : null;
-  const off = Object.keys(CHECKS).filter((id) => !ruleEnabled(refDir, id));
-  const findings = files.flatMap((f) => lintUiSource(relative(process.cwd(), f), readFileSync(f, "utf8"))).filter((f) => ruleEnabled(refDir, f.rule));
+  // DESIGN.md của dự án đặt system: marketing → phát sáng ở landing được phép (quy tắc no-glow-affordance, góp ý của chủ thư viện)
+  const system = projectSystem(process.cwd());
+  const off = Object.keys(CHECKS).filter((id) => !ruleEnabled(refDir, id) || (id === "no-glow-affordance" && system === "marketing"));
+  const findings = files.flatMap((f) => lintUiSource(relative(process.cwd(), f), readFileSync(f, "utf8"))).filter((f) => !off.includes(f.rule));
   const count = (s: Severity) => findings.filter((f) => f.severity === s).length;
   if (json) console.log(JSON.stringify({ errors: count("error"), findings }, null, 2));
   else {
     findings.forEach((f) => console.log(`${f.file}:${f.line}  ${f.severity}  ${f.rule}  ${f.message}`));
     console.log(`\n${count("error")} error, ${count("warn")} warn, ${count("info")} info (${files.length} file)`);
-    if (off.length) console.log(`Chưa bật (quy tắc chưa duyệt, chưa vào skill): ${off.join(", ")}`);
+    const draft = off.filter((id) => !ruleEnabled(refDir, id));
+    if (draft.length) console.log(`Chưa bật (quy tắc chưa duyệt, chưa vào skill): ${draft.join(", ")}`);
+    if (off.length > draft.length) console.log("Tắt no-glow-affordance: DESIGN.md đặt system: marketing (landing được dùng phát sáng)");
   }
   process.exit(count("error") ? 1 : 0);
 }

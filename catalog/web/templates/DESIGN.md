@@ -53,7 +53,7 @@ Mỗi dòng một quy tắc dm-web mà dự án làm khác. Quy tắc [cố đ�
 |---|---|---|
 
 ## Không bao giờ
-- <vd. gradient, bo góc 24px, đổ bóng phát sáng>
+- <vd. bo góc 24px mọi chỗ, nảy tưng trong app, z-index 9999>
 
 ## Chưa rõ
 - <thứ Claude chưa đo được hoặc chưa ai quyết>

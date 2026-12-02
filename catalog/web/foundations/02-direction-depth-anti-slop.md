@@ -53,7 +53,7 @@ Chiều sâu = người dùng cảm được **lớp nào nằm trên lớp nào
 3. **Chồng lớp có chủ đích:** card nội dung trượt *đè lên* ảnh hero khi cuộn (bo góc + bóng); header dính phía trên nội dung. Lớp đè chứng minh có lớp dưới.
 4. **Parallax tiết chế:** lớp xa di chuyển chậm hơn lớp gần. Chỉ dùng ở marketing, 1 chỗ, ≤ 20–30% chênh lệch tốc độ, tắt khi reduced motion.
 
-Thứ *không* tạo chiều sâu mà chỉ tạo nhiễu: glassmorphism blur ở mọi nơi, gradient mesh động làm nền, bóng đen đậm trên mọi card.
+Thứ *không* tạo chiều sâu mà chỉ tạo nhiễu: glassmorphism blur ở mọi nơi, bóng đen đậm trên mọi card. Gradient thì ngược lại: dùng màu thương hiệu, gradient (kể cả có chuyển động chậm) tạo chiều sâu và giúp giao diện không nhạt nhoà (quy tắc `gradient-for-depth`).
 
 ## 4. Danh sách "AI slop" — dấu hiệu nhận diện và cách thay
 
@@ -61,7 +61,7 @@ Thứ *không* tạo chiều sâu mà chỉ tạo nhiễu: glassmorphism blur �
 |---|---|---|
 | Mọi section `fade-up` khi cuộn, cùng thông số | Mặc định thống kê; không có thứ bậc | Reveal ở 3–5 điểm nhấn; phần còn lại tĩnh; hero dùng chữ ký riêng |
 | Mọi card `hover:-translate-y-1 shadow-lg` | Không phân biệt cái bấm được với cái không | Chỉ card bấm được mới lift; card tĩnh không phản ứng |
-| Gradient tím–xanh động làm nền hero | Thẩm mỹ mặc định của template 2023–2025 | Màu thương hiệu thật; nếu có nền động, gắn với ý nghĩa sản phẩm |
+| Gradient tím–xanh **mặc định của template** làm nền hero | Màu không thuộc thương hiệu nào, ai cũng dùng | Gradient từ màu thương hiệu thật (vẫn khuyến khích, kể cả động); chữ trên nền vẫn đạt tương phản |
 | Bounce/spring nảy ở mọi thứ | Vui nhưng mất uy tín; sai với fintech/SaaS | Chọn personality; chỉ tactile/expressive được nảy, và chỉ khoảnh khắc vui |
 | Stagger cho mọi danh sách, delay lớn | Bắt người dùng chờ để đọc | Stagger ≤ 50ms, tổng ≤ 300ms, chỉ lần tải đầu |
 | Number ticker cho mọi con số | Biến dữ liệu thành trò diễn | Chỉ số KPI tổng quan, lần đầu; không bao giờ cho số dư/giao dịch |

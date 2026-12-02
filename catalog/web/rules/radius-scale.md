@@ -9,7 +9,7 @@ strength: should
 origin: proposed
 components: [card, button, badge, input]
 interaction: static
-related: [spacing-scale, limited-type-scale, no-default-gradient, z-index-scale, equal-height-cards]
+related: [spacing-scale, limited-type-scale, gradient-for-depth, z-index-scale, equal-height-cards]
 status: approved
 review_note: ""
 verified_at: 2026-12-01

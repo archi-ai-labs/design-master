@@ -2,15 +2,15 @@
  "skill": "dm-web",
  "always": {
   "file": "SKILL.md",
-  "bytes": 17983,
-  "chars": 14980,
+  "bytes": 17991,
+  "chars": 14988,
   "lines": 142
  },
  "perTask": {
   "file": "references/RULES.md",
-  "bytes": 21766,
-  "chars": 17617,
-  "lines": 150
+  "bytes": 21983,
+  "chars": 17790,
+  "lines": 151
  },
  "motion": {
   "file": "references/MOTION.md",
@@ -19,19 +19,19 @@
   "lines": 63
  },
  "rules": {
-  "count": 109,
-  "bytes": 836018,
-  "chars": 742292
+  "count": 110,
+  "bytes": 843857,
+  "chars": 748977
  },
  "effects": {
   "count": 53,
-  "bytes": 473744,
-  "chars": 415138
+  "bytes": 473609,
+  "chars": 415028
  },
  "foundations": {
   "count": 5,
-  "bytes": 23699,
-  "chars": 19932
+  "bytes": 23939,
+  "chars": 20127
  },
  "items": {
   "action-button-labels": {
@@ -209,6 +209,11 @@
    "detail": 9316,
    "detailChars": 8259
   },
+  "gradient-for-depth": {
+   "index": 172,
+   "detail": 7841,
+   "detailChars": 6687
+  },
   "headings-in-order": {
    "index": 168,
    "detail": 6050,
@@ -361,8 +366,8 @@
   },
   "one-accent-per-view": {
    "index": 135,
-   "detail": 6767,
-   "detailChars": 6052
+   "detail": 6766,
+   "detailChars": 6051
   },
   "one-primary-action": {
    "index": 147,
@@ -401,8 +406,8 @@
   },
   "radius-scale": {
    "index": 139,
-   "detail": 6709,
-   "detailChars": 5950
+   "detail": 6708,
+   "detailChars": 5949
   },
   "readable-line-length": {
    "index": 152,
@@ -821,8 +826,8 @@
   },
   "tilt-3d-card": {
    "index": 133,
-   "detail": 7474,
-   "detailChars": 6538
+   "detail": 7339,
+   "detailChars": 6428
   },
   "toast-stack": {
    "index": 161,

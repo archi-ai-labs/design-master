@@ -3,6 +3,9 @@ import { k } from "../demos/_kit";
 
 type Look = { head: CSSProperties; title: CSSProperties; amount: CSSProperties; note: CSSProperties; button: CSSProperties };
 
+/** Điểm tối của gradient: cùng sắc màu nhấn, pha thêm mực. Không thêm sắc thứ hai (tím, hồng). */
+const accentDeep = "color-mix(in srgb, var(--k-accent) 62%, #0b1240)";
+
 function Revenue({ look }: { look: Look }) {
   const id = useId();
   return (
@@ -22,28 +25,31 @@ function Revenue({ look }: { look: Look }) {
   );
 }
 
-/** Sai: phần đầu thẻ nền gradient tím–xanh, nút gradient tím–hồng. Màu trang trí, không mang nghĩa. */
+/** Sai: mọi bề mặt một màu phẳng. Phần đầu thẻ xám nhạt, nút một màu: đọc được nhưng nhạt nhoà, không có chiều sâu. */
 export function Wrong() {
   return (
     <Revenue look={{
-      head: { background: "linear-gradient(135deg, #7c3aed, #2563eb)" },
-      title: { color: "rgb(255 255 255 / .9)" },
-      amount: { color: "#fff" },
-      note: { color: "rgb(255 255 255 / .85)" },
-      button: { background: "linear-gradient(90deg, #8b3fd9, #c42f86)", color: "#fff" },
-    }} />
-  );
-}
-
-/** Đúng: màu phẳng. Phần đầu nền trắng, ngăn bằng đường kẻ; nút một màu nhấn. */
-export function Right() {
-  return (
-    <Revenue look={{
-      head: { background: "var(--k-bg)", borderBottom: "1px solid var(--k-line)" },
+      head: { background: "var(--k-soft)" },
       title: { color: "var(--k-muted)" },
       amount: { color: "var(--k-fg)" },
       note: { color: "var(--k-muted)" },
       button: {},
+    }} />
+  );
+}
+
+/**
+ * Đúng: phần đầu thẻ và nút chính dùng gradient từ màu nhấn sang bản đậm hơn của chính nó.
+ * Chữ trắng đặc (không giảm độ mờ); chỗ nhạt nhất của gradient là màu nhấn, trắng trên đó ≈ 5.5:1.
+ */
+export function Right() {
+  return (
+    <Revenue look={{
+      head: { background: `linear-gradient(135deg, var(--k-accent) 0%, ${accentDeep} 100%)` },
+      title: { color: "var(--k-accent-fg)" },
+      amount: { color: "var(--k-accent-fg)" },
+      note: { color: "var(--k-accent-fg)" },
+      button: { background: `linear-gradient(180deg, var(--k-accent) 0%, ${accentDeep} 100%)` },
     }} />
   );
 }

@@ -5,7 +5,7 @@ Phong cách, chống na ná · Hướng dẫn sử dụng (usage guideline) · n
 
 > Mọi thứ bấm được trên một màn hình (nút chính, link, công tắc đang bật, vòng focus) dùng chung một màu nhấn. Không thêm màu nhấn thứ hai, ngoài màu trạng thái có nghĩa cố định.
 
-- **Liên quan:** `mostly-neutral-color`, `selected-is-neutral`, `red-means-danger`, `attention-is-warm`, `home-link-distinct`, `no-default-gradient`
+- **Liên quan:** `mostly-neutral-color`, `selected-is-neutral`, `red-means-danger`, `attention-is-warm`, `home-link-distinct`, `gradient-for-depth`
 
 ## Quy tắc
 - Dự án chọn **một** màu nhấn (accent) cho thứ bấm được: nút chính, link, công tắc và ô chọn đang bật, vòng focus.
