@@ -1,6 +1,6 @@
 # Brief cho agent viết quy tắc UI
 
-Bạn viết một nhóm quy tắc UI cho thư viện design-master: `/Users/apple/Projects/archi-ai-labs/design-master`.
+Bạn viết một nhóm quy tắc UI cho thư viện design-master: gốc repo này.
 
 ## Đọc trước (bắt buộc)
 1. `catalog/SCHEMA.md` (phần chung + phần Quy tắc): schema frontmatter, 5 mục thân, quy ước demo, kịch bản autoplay.
@@ -9,7 +9,7 @@ Bạn viết một nhóm quy tắc UI cho thư viện design-master: `/Users/app
    - `catalog/web/rules/custom-dropdown.md` + `.tsx` (tương tác, có autoplay)
    - `catalog/web/rules/confirm-delete-and-edit.md` + `.tsx` (tương tác, có autoplay)
 3. `.backup/skill-legacy/ui-rules/SKILL.md`: **nguồn nội dung**. Đây là quy tắc chính người dùng đặt ra. Giữ đúng ý, không thêm, không làm mềm. Đoạn nào là lời người dùng trích nguyên văn (trong ngoặc kép) thì đưa vào `quote`.
-4. `/Users/apple/Projects/archi-ai-labs/marketing-agents/DESIGN.md`: ví dụ thực tế quy tắc được áp dụng. Chỉ đọc, không sửa.
+4. DESIGN.md của một dự án thật (nếu có): ví dụ thực tế quy tắc được áp dụng. Chỉ đọc, không sửa.
 5. `catalog/web/demos/_kit.tsx` và `gallery/kit.css`: class `k.*` và biến màu dùng được (`--k-fg`, `--k-muted`, `--k-line`, `--k-soft`, `--k-accent`, `--k-danger`, `--k-ok`, `--k-warn`, `--k-warn-soft`).
 6. `catalog/web/taxonomy.yaml`: giá trị hợp lệ cho `group`, `kind`, `components`, `strength`, `origin`.
 
@@ -51,7 +51,7 @@ process: mock-options-on-reject
 
 ## Kiểm trước khi báo xong
 ```bash
-cd /Users/apple/Projects/archi-ai-labs/design-master
+cd <gốc repo design-master>
 npx tsx scripts/validate.ts          # lỗi "related ... không phải quy tắc" do agent khác chưa viết xong thì bỏ qua; lỗi khác phải sửa hết
 npx tsc --noEmit -p .
 npx tsx scripts/lint-motion.ts catalog/web/rule-demos

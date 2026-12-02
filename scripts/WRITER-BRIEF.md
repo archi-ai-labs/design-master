@@ -1,6 +1,6 @@
 # Brief cho agent viết hiệu ứng
 
-Dự án: /Users/apple/Projects/archi-ai-labs/design-master — thư viện hiệu ứng UI/UX (React + Motion v14, import từ "motion/react") để nạp cho một Claude Code skill. Người dùng duyệt từng hiệu ứng trong gallery: demo **Plain** (bản thuần) đặt cạnh **Animated** (có hiệu ứng).
+Dự án: repo design-master — thư viện hiệu ứng UI/UX (React + Motion v14, import từ "motion/react") để nạp cho một Claude Code skill. Người dùng duyệt từng hiệu ứng trong gallery: demo **Plain** (bản thuần) đặt cạnh **Animated** (có hiệu ứng).
 
 ## Đọc trước (bắt buộc)
 - catalog/SCHEMA.md — phần chung + phần Hiệu ứng: schema + quy tắc demo

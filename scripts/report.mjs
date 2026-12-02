@@ -53,7 +53,7 @@ function config() {
   }
   return {};
 }
-const { github: REPO, titlePrefix: PREFIX = "[dm-report]" } = config();
+const { github: REPO, titlePrefix: PREFIX = "[dm-report]", trusted: TRUSTED_LOGINS = [] } = config();
 
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -127,6 +127,31 @@ function sendIssue(e) {
   return gh(["issue", "create", "--repo", REPO, "--title", title, "--body-file", "-"], issueBody(e));
 }
 
+// Ai được coi là người trong (không đánh dấu external)
+const TRUSTED = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
+// Form issue (.github/ISSUE_TEMPLATE/rule-feedback.yml) ra thân dạng "### Nhãn\n\ngiá trị"
+const FORM = {
+  "Loại góp ý": "kind", "Id quy tắc hoặc hiệu ứng liên quan": "target", "Bạn muốn gì (nguyên lời)": "quote",
+  "Bối cảnh": "context", "Thư viện nên đổi thế nào": "suggestion", "Dự án / sản phẩm (tuỳ chọn)": "project",
+};
+function fromForm(body) {
+  const raw = {};
+  for (const m of body.matchAll(/^###\s+(.+?)\s*$\n([\s\S]*?)(?=^###\s|(?![\s\S]))/gm)) {
+    const key = FORM[m[1].trim()];
+    const val = m[2].trim();
+    if (key && val && val !== "_No response_") raw[key] = val;
+  }
+  if (!raw.kind) throw new Error("không phải form góp ý (thiếu \"Loại góp ý\")");
+  raw.kind = raw.kind.split(":")[0].trim();
+  // id gõ tay có thể sai dạng: giữ trong bối cảnh thay vì bỏ cả góp ý
+  if (raw.target) {
+    const t = raw.target.trim().toLowerCase().replace(/^`|`$/g, "");
+    if (ID.test(t)) raw.target = t;
+    else { raw.context = `${raw.context ?? ""}${raw.context ? " " : ""}(id ghi: ${raw.target})`; delete raw.target; }
+  }
+  return raw;
+}
+
 const why = (err) => String(err?.stderr || err?.message || err).trim().split("\n")[0];
 
 async function stdin() {
@@ -177,26 +202,36 @@ try {
   } else if (cmd === "pull") {
     if (!root) throw new Error("chạy pull trong repo design-master");
     if (!REPO) throw new Error("chưa cấu hình catalog/feedback-channel.json");
-    const issues = JSON.parse(gh(["issue", "list", "--repo", REPO, "--state", "open", "--limit", "200", "--json", "number,title,body,author,url"]));
+    // gh api để có author_association: người ngoài (không phải chủ / thành viên / cộng tác viên) được đánh dấu external
+    const issues = gh(["api", "--paginate", `repos/${REPO}/issues?state=open&per_page=100`, "--jq",
+      ".[] | {number, title, body, login: .user.login, assoc: .author_association, url: .html_url, pr: (.pull_request != null), labels: [.labels[].name]}"])
+      .split("\n").filter(Boolean).map((l) => JSON.parse(l));
     const known = new Map();
     for (const product of ["web"]) for (const r of readLines(libraryFile(product))) { if (r.issue) known.set(r.issue, r.id); known.set(r.id, r.id); }
     let added = 0, closed = 0, skipped = 0;
-    for (const is of issues.filter((i) => i.title.startsWith(PREFIX))) {
+    for (const is of issues.filter((i) => !i.pr && (i.title.startsWith(PREFIX) || i.labels.includes("dm-report")))) {
       let id = known.get(is.number);
+      const alreadyKnown = Boolean(id);
       if (!id) {
-        const m = BLOCK.exec(is.body ?? "");
         let e;
-        try { e = clean(JSON.parse(m?.[1] ?? "null"), "unknown", true); }
-        catch (err) { skipped++; console.error(`Bỏ qua issue #${is.number}: khối JSON hỏng (${why(err)})`); continue; }
+        try {
+          const m = BLOCK.exec(is.body ?? "");
+          // Có khối JSON (report.mjs add gửi) thì đọc khối đó; không thì đọc form issue người điền tay
+          e = clean(m ? JSON.parse(m[1]) : fromForm(is.body ?? ""), "unknown", Boolean(m));
+        } catch (err) { skipped++; console.error(`Bỏ qua issue #${is.number}: ${why(err)}`); continue; }
         if (known.has(e.id)) e.id = `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-        e.from = `gh:${is.author?.login ?? "unknown"}`;
+        e.from = `gh:${is.login ?? "unknown"}`;
         Object.assign(e, { issue: is.number, url: is.url });
+        // author_association có thể là NONE với tài khoản quản trị org (thành viên ẩn): danh sách trusted trong feedback-channel.json
+        if (!TRUSTED.has(is.assoc) && !TRUSTED_LOGINS.includes(is.login)) e.external = true;
         append(libraryFile(e.product), e);
         known.set(is.number, e.id); known.set(e.id, e.id);
         id = e.id; added++;
       }
       // Ghi trước, đóng sau: đóng lỗi thì lần pull sau thấy số issue đã có, chỉ đóng lại, không ghi trùng
-      try { gh(["issue", "close", String(is.number), "--repo", REPO, "--comment", `Đã nhận vào thư viện: ${id}`]); closed++; }
+      // Đã ghi từ lần trước (danh sách của GitHub có thể còn trễ): chỉ đóng, không cảm ơn lần nữa
+      const thanks = alreadyKnown ? [] : ["--comment", `Đã nhận vào hộp góp ý của thư viện (${id}). Cảm ơn bạn! Chủ thư viện sẽ xem và quyết; góp ý được nhận thành quy tắc đề xuất để duyệt.`];
+      try { gh(["issue", "close", String(is.number), "--repo", REPO, ...thanks]); closed++; }
       catch (err) { console.error(`Chưa đóng được issue #${is.number}: ${why(err)}`); }
     }
     console.log(`Kéo từ ${REPO}: ${added} góp ý mới, đóng ${closed} issue${skipped ? `, ${skipped} issue lỗi để nguyên` : ""}.`);

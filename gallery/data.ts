@@ -93,6 +93,7 @@ export interface Report {
   project: string; quote: string; context: string; suggestion: string;
   from: string;            // "claude" = ghi ở máy chủ thư viện; "gh:<login>" = kéo từ GitHub Issues
   issue?: number; url?: string;
+  external?: boolean;      // người mở issue không phải chủ / thành viên / cộng tác viên của repo
   status: ReportStatus; resolved?: string;
 }
 const reportsState = reportsStateRaw as Record<string, { status?: ReportStatus; resolved?: string }>;

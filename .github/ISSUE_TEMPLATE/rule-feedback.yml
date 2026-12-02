@@ -1,0 +1,50 @@
+name: Góp ý quy tắc / hiệu ứng
+description: Một quy tắc làm sai ý bạn, hai quy tắc chọi nhau, quy tắc mơ hồ, hoặc bạn có một lối làm nên thành quy tắc.
+title: "[dm-report] "
+labels: ["dm-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn góp ý. Mỗi issue một ý. Chủ thư viện kéo góp ý về, xem và quyết; góp ý được nhận sẽ thành quy tắc **đề xuất** (có demo) để duyệt, chưa vào skill ngay.
+        Tra id quy tắc trong `skill/dm-web/references/RULES.md` (id nằm cuối mỗi dòng, dạng `red-means-danger`).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Loại góp ý
+      options:
+        - "change: một quy tắc làm sai ý tôi / cần sửa"
+        - "new: lối làm nên thành quy tắc mới"
+        - "conflict: hai quy tắc (hoặc quy tắc và DESIGN.md) chọi nhau"
+        - "unclear: quy tắc mơ hồ, đọc không biết làm thế nào"
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Id quy tắc hoặc hiệu ứng liên quan
+      description: Bỏ trống nếu là quy tắc mới.
+      placeholder: "VD: red-means-danger"
+  - type: textarea
+    id: quote
+    attributes:
+      label: Bạn muốn gì (nguyên lời)
+      placeholder: "VD: nút Huỷ đừng để đỏ, huỷ thao tác không mất dữ liệu mà"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Bối cảnh
+      description: Đang làm gì, màn hình nào, loại sản phẩm (saas, marketing, ecommerce, fintech).
+      placeholder: "VD: form đặt lịch trong app quản trị; nút Huỷ đóng dialog, không xoá gì"
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Thư viện nên đổi thế nào
+      placeholder: "VD: thêm ngoại lệ: Huỷ thao tác (không mất dữ liệu) là nút phụ màu xám"
+  - type: input
+    id: project
+    attributes:
+      label: Dự án / sản phẩm (tuỳ chọn)
+      placeholder: "VD: app đặt lịch"

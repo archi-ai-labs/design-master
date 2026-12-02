@@ -683,3 +683,4 @@ b { font-weight: 700; }
 .rule-short span { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 2px; }
 /* mobile-input-16px: ở màn hẹp chữ trong ô ≥ 16px để Safari iOS không tự phóng to khi chạm */
 @media (max-width: 720px) { .index input, .rbar-sheet textarea, .fsearch input { font-size: 16px; } }
+.rp-ext { padding: 0 6px; border: 1px dashed var(--ink-2); font-size: 12px; font-weight: 700; color: var(--ink-2); }

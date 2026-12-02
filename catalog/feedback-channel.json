@@ -1,5 +1,9 @@
 {
   "github": "archi-ai-labs/design-master",
   "owner": "archimonde92",
-  "titlePrefix": "[dm-report]"
+  "titlePrefix": "[dm-report]",
+  "trusted": [
+    "archimonde92",
+    "archimonde12"
+  ]
 }

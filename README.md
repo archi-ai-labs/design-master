@@ -52,12 +52,10 @@ npm run check
 ln -s "$PWD/skill/dm-web" ~/.claude/skills/dm-web
 ```
 
-## Cài trên máy khác, góp ý gửi về
-
-Repo private `archi-ai-labs/design-master`. Máy khác (của mình hay người được mời làm collaborator) cần `gh` đã đăng nhập:
+## Cài skill dm-web cho Claude Code
 
 ```bash
-gh repo clone archi-ai-labs/design-master ~/design-master
+git clone https://github.com/archi-ai-labs/design-master ~/design-master
 ln -s ~/design-master/skill/dm-web ~/.claude/skills/dm-web
 ```
 
@@ -66,8 +64,12 @@ Không cần `npm install`: skill đã sinh sẵn trong repo. Cập nhật quy t
 Góp ý chạy thế nào (quy tắc `report-feedback-to-library`):
 - Dùng `/dm-web` ở bất kỳ dự án nào; người dùng sửa lại thứ làm theo quy tắc hoặc nêu sở thích mới thì Claude chạy `scripts/report.mjs add`.
 - **Máy chủ thư viện** (máy có file `.dm-owner` ở gốc repo, không commit): ghi thẳng vào `catalog/web/reports.jsonl`.
-- **Máy khác**: mở một issue tiêu đề `[dm-report] …` ở repo trên, có khối JSON. gh lỗi hay mất mạng thì giữ ở `~/.claude/dm-reports.jsonl`; `node ~/design-master/scripts/report.mjs send` để gửi lại.
+- **Máy khác**: mở một issue tiêu đề `[dm-report] …` ở repo trên, có khối JSON (cần `gh` đã đăng nhập). gh lỗi hay mất mạng thì giữ ở `~/.claude/dm-reports.jsonl`; `node ~/design-master/scripts/report.mjs send` để gửi lại.
 - Máy chủ: mở gallery (`npm run dev`) là tự kéo issue về tab Góp ý rồi đóng issue; hoặc `npm run reports:pull`. Nhận xử lý ở gallery, rồi nói với Claude "Xử lý góp ý từ dự án trong design-master" (catalog/FEEDBACK.md).
 - Sửa quy tắc xong, commit và push để máy khác `git pull` được bản mới.
 
-Mọi collaborator đều đọc được issue góp ý và `reports.jsonl` (có trích lời người dùng, tên dự án).
+Repo public: issue góp ý và `reports.jsonl` (có trích lời người dùng, tên dự án) ai cũng đọc được. Đừng ghi thông tin riêng của khách hàng vào góp ý.
+
+## Đóng góp
+
+Góp ý quy tắc hay hiệu ứng: mở issue, chọn form **Góp ý quy tắc / hiệu ứng**. Cách góp ý, điều gì xảy ra sau khi gửi, và cách mở PR: [CONTRIBUTING.md](CONTRIBUTING.md).

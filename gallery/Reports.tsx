@@ -47,6 +47,7 @@ function Entry({ r, status, onSet, busy }: { r: Report; status: ReportStatus; on
       <p className="rp-meta">
         <b>{KIND[r.kind]}</b> · {r.project} · <time dateTime={r.at}>{day(r.at)}</time>
         {r.from.startsWith("gh:") && <> · {r.url ? <a href={r.url} target="_blank" rel="noreferrer">qua GitHub, {r.from.slice(3)} <span aria-label="(mở tab mới)">↗</span></a> : `qua GitHub, ${r.from.slice(3)}`}</>}
+        {r.external && <> · <span className="rp-ext" title="Người ngoài repo: nhận thì thành quy tắc đề xuất, cần duyệt">người ngoài</span></>}
       </p>
       {r.quote && <blockquote className="rp-quote">{r.quote}</blockquote>}
       {r.context && <p className="rp-ctx">{r.context}</p>}
