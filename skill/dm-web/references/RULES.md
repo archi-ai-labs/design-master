@@ -1,6 +1,6 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
-# Quy tắc UI (110)
+# Quy tắc UI (111)
 
 Đọc HẾT file này mỗi lần làm UI. Mỗi dòng là một quy tắc rút gọn; câu đầy đủ, ngoại lệ, demo Sai/Đúng và code ở `references/rules/<id>.md`. Dòng _[máy kiểm]_: lint-ui bắt được, hook báo ngay khi sửa file.
 DESIGN.md của dự án ghi ngoại lệ thì ngoại lệ đó thắng, **trừ quy tắc [cố định]** (trợ năng: tương phản, bàn phím, focus, vùng bấm…): bắt buộc ở mọi dự án, DESIGN.md hay lời người dùng muốn bỏ thì nói rõ ảnh hưởng và đề xuất cách khác đạt cùng ý.
@@ -121,7 +121,8 @@ DESIGN.md của dự án ghi ngoại lệ thì ngoại lệ đó thắng, **tr�
 - [nên] Mobile: hành động chính ở nửa dưới (tầm ngón cái); nguy hiểm cấp trang tránh chỗ đó, không sát, không giống nút chính. → `thumb-zone-actions`
 
 ## Phong cách, chống na ná
-- [nên] Dùng gradient màu thương hiệu cho hero, banner, thẻ nổi bật, nút chính để có chiều sâu; chữ trên đó vẫn đủ tương phản. → `gradient-for-depth` _(câu chữ chưa duyệt)_
+- [nên] Dùng gradient màu thương hiệu cho hero, banner, thẻ nổi bật, nút chính để có chiều sâu; chữ trên đó vẫn đủ tương phản. → `gradient-for-depth`
+- [nên] Trong app làm việc, không dùng glow để báo thứ bấm được hay quan trọng; dùng hình nút, tương phản. Landing được dùng. _[máy kiểm]_ → `no-glow-affordance`
 - [nên] Mọi thứ bấm được trên một màn hình (nút chính, link, công tắc bật, vòng focus) dùng chung một màu nhấn. → `one-accent-per-view`
 - [nên] Bo góc lấy từ một thang nhỏ, theo cỡ (thẻ > nút > huy hiệu); phần tử lồng bên trong bo ≤ khung ngoài. _[máy kiểm]_ → `radius-scale`
 - [nên] z-index lấy từ thang có tên (nền, dropdown, header dính, lớp phủ, dialog, toast); không viết số tuỳ hứng như 999, 9999. _[máy kiểm]_ → `z-index-scale`

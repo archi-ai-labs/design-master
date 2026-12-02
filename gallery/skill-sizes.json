@@ -8,9 +8,9 @@
  },
  "perTask": {
   "file": "references/RULES.md",
-  "bytes": 21983,
-  "chars": 17790,
-  "lines": 151
+  "bytes": 22153,
+  "chars": 17929,
+  "lines": 152
  },
  "motion": {
   "file": "references/MOTION.md",
@@ -19,9 +19,9 @@
   "lines": 63
  },
  "rules": {
-  "count": 110,
-  "bytes": 843857,
-  "chars": 748977
+  "count": 111,
+  "bytes": 851267,
+  "chars": 755485
  },
  "effects": {
   "count": 53,
@@ -210,9 +210,9 @@
    "detailChars": 8259
   },
   "gradient-for-depth": {
-   "index": 172,
-   "detail": 7841,
-   "detailChars": 6687
+   "index": 149,
+   "detail": 7787,
+   "detailChars": 6647
   },
   "headings-in-order": {
    "index": 168,
@@ -338,6 +338,11 @@
    "index": 157,
    "detail": 6170,
    "detailChars": 5468
+  },
+  "no-glow-affordance": {
+   "index": 161,
+   "detail": 7464,
+   "detailChars": 6548
   },
   "no-spellcheck-codes": {
    "index": 158,

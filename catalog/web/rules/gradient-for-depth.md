@@ -12,7 +12,7 @@ components: [hero, card, button, page]
 interaction: static
 demo: true
 related: [contrast-aa, red-means-danger, attention-is-warm, mostly-neutral-color, one-accent-per-view, one-primary-action, motion-has-purpose-and-respects-reduced, gradient-ambient-bg, no-glow-affordance, page-banner-always]
-status: draft
+status: approved
 review_note: ""
 verified_at: 2026-12-02
 sources:

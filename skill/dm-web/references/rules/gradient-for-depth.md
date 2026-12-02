@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # gradient-for-depth — Dùng gradient cho chiều sâu, không để giao diện nhạt nhoà
-Phong cách, chống na ná · Hướng dẫn sử dụng (usage guideline) · nên · người dùng đặt ra, câu chữ chưa duyệt
+Phong cách, chống na ná · Hướng dẫn sử dụng (usage guideline) · nên
 
 > Dùng gradient (tĩnh hoặc chuyển động chậm) lấy từ màu thương hiệu để hero, banner, thẻ nổi bật, nút chính và nền có chiều sâu, không phẳng nhạt. Chữ trên gradient đủ tương phản ở chỗ nhạt nhất.
 
