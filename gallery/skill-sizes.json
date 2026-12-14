@@ -8,25 +8,25 @@
  },
  "perTask": {
   "file": "references/RULES.md",
-  "bytes": 20195,
-  "chars": 16194,
-  "lines": 142
+  "bytes": 20391,
+  "chars": 16346,
+  "lines": 143
  },
  "motion": {
   "file": "references/MOTION.md",
-  "bytes": 10101,
-  "chars": 9213,
+  "bytes": 10107,
+  "chars": 9219,
   "lines": 63
  },
  "rules": {
-  "count": 101,
-  "bytes": 1155081,
-  "chars": 1011096
+  "count": 102,
+  "bytes": 1161170,
+  "chars": 1016425
  },
  "effects": {
   "count": 53,
-  "bytes": 473394,
-  "chars": 414813
+  "bytes": 476652,
+  "chars": 417576
  },
  "foundations": {
   "count": 5,
@@ -639,6 +639,11 @@
    "detail": 11314,
    "detailChars": 10449
   },
+  "row-opens-on-click": {
+   "index": 151,
+   "detail": 6089,
+   "detailChars": 5329
+  },
   "safe-area-insets": {
    "index": 153,
    "detail": 7089,
@@ -890,9 +895,9 @@
    "detailChars": 7668
   },
   "hover-lift": {
-   "index": 133,
-   "detail": 7564,
-   "detailChars": 6578
+   "index": 139,
+   "detail": 8545,
+   "detailChars": 7338
   },
   "input-focus-ring": {
    "index": 144,
@@ -1051,8 +1056,8 @@
   },
   "toggle-spring": {
    "index": 162,
-   "detail": 6971,
-   "detailChars": 6098
+   "detail": 9248,
+   "detailChars": 8101
   },
   "tooltip-delay": {
    "index": 141,

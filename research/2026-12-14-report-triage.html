@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Góp ý 14/12 (đợt 2): duyệt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+<style>
+  :root { --bad: #b3261e; --good: #1b7a3a; --warn: #8f5300; --line: #d9d9d9; --ink-2: #5c5c5c; --wash: #f3f3f3; --accent: #2f5bea; }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; background: #fff; }
+  body { margin: 0; background: #fff; font: 400 15px/1.5 "Archivo", system-ui, sans-serif; font-variation-settings: "wdth" 92; color: #000; }
+  button { font: inherit; color: inherit; }
+  header { border-bottom: 3px solid #000; padding: 18px 32px; }
+  header h1 { margin: 0; font-size: 26px; line-height: 1.15; font-variation-settings: "wdth" 88; }
+  header p { margin: 6px 0 0; color: var(--ink-2); }
+  .item { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; padding: 28px 32px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 980px) { .item { grid-template-columns: 1fr; gap: 16px; } }
+  .num { font-weight: 800; font-size: 13px; color: var(--ink-2); }
+  h2 { margin: 4px 0 0; font-size: 21px; line-height: 1.2; font-variation-settings: "wdth" 90; }
+  .verdict { display: inline-block; margin-top: 10px; font-weight: 700; font-size: 13px; background: #000; color: #fff; padding: 3px 10px; }
+  .quote { margin: 12px 0 0; padding-left: 12px; border-left: 3px solid var(--line); color: var(--ink-2); font-size: 14px; }
+  .src { margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+  code { font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--wash); padding: 1px 4px; }
+  .try { margin-top: 10px; font-size: 13px; font-weight: 700; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 0; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+  .side { min-width: 0; }
+  .tag { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+  .tag.bad { color: var(--bad); } .tag.good { color: var(--good); }
+  .frame { border: 1.5px solid #000; border-radius: 10px; padding: 14px; background: #fff; min-height: 190px; overflow: hidden; }
+  .frame.bad { border-color: var(--bad); } .frame.good { border-color: var(--good); }
+  .note { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+  .muted { color: var(--ink-2); font-size: 12px; }
+
+  /* danh sách hạn mức */
+  .quota { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .q { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border-radius: 8px; font-size: 13px; transition: transform .15s cubic-bezier(.2,0,0,1), opacity .15s, background-color .15s; }
+  .q b { font-variant-numeric: tabular-nums; }
+  .bar { height: 4px; border-radius: 2px; background: var(--wash); margin-top: 4px; width: 90px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #000; }
+  /* Sai: làm mờ các hàng khác */
+  .dim:hover .q { opacity: .35; }
+  .dim .q:hover { opacity: 1; }
+  /* Đúng: hàng nổi lên */
+  .lift .q::before { content: ""; position: absolute; inset: 0; border-radius: 8px; box-shadow: 0 4px 14px rgb(0 0 0 / .12); opacity: 0; transition: opacity .15s; pointer-events: none; }
+  .lift .q:hover { transform: translateY(-3px); background: #eef2fd; }
+  .lift .q:hover::before { opacity: 1; }
+
+  /* hàng phiên */
+  .sess { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .s { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; font-size: 13px; width: 100%; text-align: left; border: 0; background: none; }
+  .s .t { flex: 1; min-width: 0; }
+  .s .t small { display: block; color: var(--ink-2); font-size: 12px; }
+  .openbtn { border: 1px solid #000; background: #fff; border-radius: 6px; padding: 3px 9px; font-size: 12px; font-weight: 600; }
+  button.s { cursor: pointer; transition: transform .15s cubic-bezier(.2,0,0,1), background-color .15s; }
+  button.s:hover { background: var(--wash); transform: translateY(-2px); }
+  button.s:active { transform: translateY(0) scale(.99); }
+  button.s:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .go { font-size: 12px; font-weight: 700; opacity: 0; transform: translateX(-6px); transition: opacity .15s, transform .15s; }
+  button.s:hover .go, button.s:focus-visible .go { opacity: 1; transform: none; }
+
+  /* công tắc + chuông */
+  .setting { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+  .setting .t { flex: 1; }
+  .sw { width: 40px; height: 24px; border-radius: 12px; border: 0; background: #c9c9c9; position: relative; cursor: pointer; transition: background-color .15s; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s cubic-bezier(.2,0,0,1); }
+  .sw[aria-checked="true"] { background: var(--accent); }
+  .sw[aria-checked="true"]::after { transform: translateX(16px); }
+  .bell { display: inline-grid; place-items: center; color: var(--ink-2); transition: color .15s; transform-origin: 50% 4px; }
+  .bell.on { color: var(--accent); }
+  .bell.ring { animation: ring .7s cubic-bezier(.2,0,0,1); }
+  @keyframes ring { 0% { transform: rotate(0) } 15% { transform: rotate(16deg) } 30% { transform: rotate(-13deg) } 45% { transform: rotate(9deg) } 60% { transform: rotate(-6deg) } 75% { transform: rotate(3deg) } 100% { transform: rotate(0) } }
+  @media (prefers-reduced-motion: reduce) { .bell.ring { animation: none; } .q, button.s, .go { transition: none; } }
+
+  /* vùng tràn */
+  .grp { font-size: 11px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; padding: 12px 10px 4px; position: relative; z-index: 0; }
+  .bleed .q::before { content: ""; position: absolute; inset: -7px; border-radius: 10px; background: #eef2fd; opacity: 0; transition: opacity .15s; z-index: -1; outline: 1.5px dashed rgb(179 38 30 / .8); }
+  .bleed .q { z-index: 1; }
+  .bleed .q:hover::before { opacity: 1; }
+  .bleed.safe .q::before { pointer-events: none; outline-color: rgb(27 122 58 / .8); }
+  .bleed .q::before { opacity: .0; }
+  .show-zone .q::before { opacity: 1; background: rgb(238 242 253 / .35); }
+  .show-zone .q:hover::before { background: #eef2fd; }
+  .hc { font-size: 12px; margin-top: 8px; min-height: 18px; font-weight: 600; }
+
+  .also { padding: 22px 32px 40px; color: var(--ink-2); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Góp ý mới 14/12: 4 góp ý từ Dev Tools</h1>
+  <p>Cả 4 là của bạn, ghi lúc 14:35 hôm nay. Bản Sai là cái Claude đã làm, bản Đúng là cái quy tắc sẽ dạy. Rê chuột hoặc bấm thử ngay trên hình.</p>
+</header>
+
+<!-- 1 -->
+<section class="item">
+  <div>
+    <div class="num">1 · <code>r-mxmykodp</code></div>
+    <h2>Hàng đang rê chuột tự nổi lên, không làm mờ hàng khác</h2>
+    <div class="verdict">Nhận · bổ sung hiệu ứng <span style="font-family:ui-monospace,monospace">hover-lift</span></div>
+    <p class="quote">“Cho nó hơi nổi lên nữa … không cần làm chìm những phần khác đi đâu”</p>
+    <div class="src"><code>hover-lift</code> hiện đang dặn tránh dùng cho dòng danh sách. Sẽ sửa: danh sách ngắn mà mỗi hàng mở thẻ giải thích hay bấm được thì được nâng hàng; bảng dày hàng chục dòng vẫn chỉ đổi nền.</div>
+    <div class="try">Rê chuột vào từng hàng ▸</div>
+  </div>
+  <div class="pair">
+    <div class="side">
+      <div class="tag bad">✕ Sai</div>
+      <div class="frame bad">
+        <ul class="quota dim">
+          <li class="q"><span>Antigravity<div class="bar"><i style="width:72%"></i></div></span><b>72%</b></li>
+          <li class="q"><span>Claude Code<div class="bar"><i style="width:41%"></i></div></span><b>41%</b></li>
+          <li class="q"><span>Codex<div class="bar"><i style="width:18%"></i></div></span><b>18%</b></li>
+        </ul>
+      </div>
+      <div class="note">Các hàng khác mờ đi: cả thẻ chìm xuống.</div>
+    </div>
+    <div class="side">
+      <div class="tag good">✓ Đúng</div>
+      <div class="frame good">
+        <ul class="quota lift">
+          <li class="q"><span>Antigravity<div class="bar"><i style="width:72%"></i></div></span><b>72%</b></li>
+          <li class="q"><span>Claude Code<div class="bar"><i style="width:41%"></i></div></span><b>41%</b></li>
+          <li class="q"><span>Codex<div class="bar"><i style="width:18%"></i></div></span><b>18%</b></li>
+        </ul>
+      </div>
+      <div class="note">Hàng đang trỏ nâng 3px, nền nhuộm nhẹ, có bóng. Hàng khác giữ nguyên.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="item">
+  <div>
+    <div class="num">2 · <code>r-mxmykoes</code></div>
+    <h2>Hàng chỉ có một việc thì bấm cả hàng là làm</h2>
+    <div class="verdict">Nhận · 1 quy tắc nháp mới</div>
+    <p class="quote">“hover có animation + bấm được luôn để mở thay vì phải bấm vào button open”</p>
+    <div class="src">Cùng tinh thần <code>no-extra-control-row</code> (thứ đang hiện tự làm điều khiển), nhưng quy tắc đó nói về hàng thừa, không nói về nút thừa trong hàng. Hàng có nhiều việc (sửa, xoá) thì vẫn giữ nút theo <code>delete-on-item</code>.</div>
+    <div class="try">Rê chuột, bấm, hoặc Tab tới hàng ▸</div>
+  </div>
+  <div class="pair">
+    <div class="side">
+      <div class="tag bad">✕ Sai</div>
+      <div class="frame bad">
+        <ul class="sess">
+          <li class="s"><span class="t">design-master<small>14:02 · 38 lượt</small></span><span class="openbtn">Open</span></li>
+          <li class="s"><span class="t">dev-toolkit-mac<small>11:20 · 12 lượt</small></span><span class="openbtn">Open</span></li>
+          <li class="s"><span class="t">tronsave-new-ui<small>Hôm qua · 5 lượt</small></span><span class="openbtn">Open</span></li>
+        </ul>
+      </div>
+      <div class="note">Phải nhắm đúng nút nhỏ cuối hàng; hàng nào cũng lặp một nút.</div>
+    </div>
+    <div class="side">
+      <div class="tag good">✓ Đúng</div>
+      <div class="frame good">
+        <ul class="sess">
+          <li><button type="button" class="s"><span class="t">design-master<small>14:02 · 38 lượt</small></span><span class="go">Mở ›</span></button></li>
+          <li><button type="button" class="s"><span class="t">dev-toolkit-mac<small>11:20 · 12 lượt</small></span><span class="go">Mở ›</span></button></li>
+          <li><button type="button" class="s"><span class="t">tronsave-new-ui<small>Hôm qua · 5 lượt</small></span><span class="go">Mở ›</span></button></li>
+        </ul>
+      </div>
+      <div class="note">Cả hàng là nút. Rê chuột: hàng nổi, “Mở ›” trượt vào. Bấm: lún nhẹ.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="item">
+  <div>
+    <div class="num">3 · <code>r-mxmykofu</code></div>
+    <h2>Gạt bật thông báo thì chuông lắc một lần</h2>
+    <div class="verdict">Nhận · bổ sung hiệu ứng <span style="font-family:ui-monospace,monospace">toggle-spring</span></div>
+    <p class="quote">“KHi gạt sang thì cho cái chuông bên kia lắc đi”</p>
+    <div class="src">Thêm phần “công tắc có icon minh hoạ”: bật thì icon phản hồi một lần (chuông lắc quanh móc, tắt dần ~0,7 s) và đổi sang màu nhấn; tắt thì không lắc. Giảm chuyển động: chỉ đổi màu. Cách lắc lấy từ <code>nudge-wiggle</code> (xoay quanh móc treo).</div>
+    <div class="try">Bấm công tắc ▸</div>
+  </div>
+  <div class="pair">
+    <div class="side">
+      <div class="tag bad">✕ Sai</div>
+      <div class="frame bad" style="display:grid;align-content:center">
+        <div class="setting">
+          <span class="bell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+          <span class="t">Báo khi phiên xong</span>
+          <button type="button" class="sw" role="switch" aria-checked="false" aria-label="Báo khi phiên xong" data-plain></button>
+        </div>
+      </div>
+      <div class="note">Công tắc gạt, chuông đứng im, không đổi màu.</div>
+    </div>
+    <div class="side">
+      <div class="tag good">✓ Đúng</div>
+      <div class="frame good" style="display:grid;align-content:center">
+        <div class="setting">
+          <span class="bell" data-bell><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+          <span class="t">Báo khi phiên xong</span>
+          <button type="button" class="sw" role="switch" aria-checked="false" aria-label="Báo khi phiên xong" data-ring></button>
+        </div>
+      </div>
+      <div class="note">Bật: chuông lắc một lần rồi xanh. Tắt: về xám, không lắc.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="item">
+  <div>
+    <div class="num">4 · <code>r-mxmykogw</code></div>
+    <h2>Nền nổi tràn ra ngoài hàng không được bắt chuột</h2>
+    <div class="verdict">Nhận · bổ sung hiệu ứng <span style="font-family:ui-monospace,monospace">hover-lift</span></div>
+    <p class="quote">“hover vào antigravity bị đề vào cả fable”</p>
+    <div class="src">Thêm vào “Lỗi thường gặp” của <code>hover-lift</code>: lớp nền hay bóng trang trí tràn ra ngoài hàng phải có <code>pointer-events: none</code>. Khác với lớp vô hình nới vùng bấm của <code>touch-target-size</code>: lớp đó cố ý bắt chuột.</div>
+    <div class="try">Rê chuột vào tiêu đề nhóm “FABLE” ▸</div>
+  </div>
+  <div class="pair">
+    <div class="side">
+      <div class="tag bad">✕ Sai</div>
+      <div class="frame bad">
+        <ul class="quota bleed show-zone" data-hc="bad">
+          <li class="q" data-name="Antigravity"><span>Antigravity</span><b>72%</b></li>
+        </ul>
+        <div class="grp">Fable</div>
+        <ul class="quota bleed show-zone">
+          <li class="q" data-name="Fable 5.2"><span>Fable 5.2</span><b>33%</b></li>
+        </ul>
+        <div class="hc" data-out="bad">&nbsp;</div>
+      </div>
+      <div class="note">Viền nét đứt là vùng nền tràn ra 7px. Rê vào “FABLE” vẫn bật hàng Antigravity.</div>
+    </div>
+    <div class="side">
+      <div class="tag good">✓ Đúng</div>
+      <div class="frame good">
+        <ul class="quota bleed safe show-zone" data-hc="good">
+          <li class="q" data-name="Antigravity"><span>Antigravity</span><b>72%</b></li>
+        </ul>
+        <div class="grp">Fable</div>
+        <ul class="quota bleed safe show-zone">
+          <li class="q" data-name="Fable 5.2"><span>Fable 5.2</span><b>33%</b></li>
+        </ul>
+        <div class="hc" data-out="good">&nbsp;</div>
+      </div>
+      <div class="note">Cùng vùng tràn, nhưng nó không bắt chuột: rê vào “FABLE” không bật gì.</div>
+    </div>
+  </div>
+</section>
+
+<div class="also">
+  Gộp lại: <b>1 quy tắc nháp mới</b> (mục 2) và <b>bổ sung 2 hiệu ứng</b>: <code>hover-lift</code> (mục 1 và 4), <code>toggle-spring</code> (mục 3). Hai hiệu ứng đó sẽ về nháp để bạn duyệt lại.
+</div>
+
+<script>
+  // Mục 3: chuông lắc một lần khi bật
+  document.querySelectorAll(".sw").forEach((sw) => {
+    sw.addEventListener("click", () => {
+      const on = sw.getAttribute("aria-checked") !== "true";
+      sw.setAttribute("aria-checked", String(on));
+      if (!sw.hasAttribute("data-ring")) return;
+      const bell = sw.closest(".setting").querySelector("[data-bell]");
+      bell.classList.toggle("on", on);
+      bell.classList.remove("ring");
+      if (on) { void bell.offsetWidth; bell.classList.add("ring"); }
+    });
+  });
+  // Mục 4: hiện hàng nào đang nhận hover
+  document.querySelectorAll(".bleed .q").forEach((q) => {
+    const frame = q.closest(".frame");
+    const out = frame.querySelector(".hc");
+    q.addEventListener("mouseenter", () => { out.textContent = "Đang hover: " + q.dataset.name; });
+    q.addEventListener("mouseleave", () => { out.innerHTML = "&nbsp;"; });
+  });
+</script>
+</body>
+</html>

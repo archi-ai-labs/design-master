@@ -26,7 +26,7 @@ Chi tiết + code: `references/effects/<id>.md`.
 | `gradient-ambient-bg` | Nền gradient trôi chậm | brand | ○ | ◐ | ○ | ○ | delight | hero, page | web-desktop, web-mobile | subtle | high |
 | `header-shrink` | Header gọn lại khi cuộn | scroll | ● | ● | ● | ● | hierarchy, orientation | navigation, page | web-desktop, web-mobile, ios, android | subtle | low |
 | `horizontal-scroll-section` | Section cuộn dọc thành trượt ngang | scroll | ○ | ◐ | ○ | ○ | delight, hierarchy | hero, card | web-desktop | expressive | high |
-| `hover-lift` | Nâng lên khi rê chuột | feedback | ◐ | ● | ● | ◐ | feedback, hierarchy | card, button | web-desktop | subtle | low |
+| `hover-lift` | Nâng lên khi rê chuột | feedback | ◐ | ● | ● | ◐ | feedback, hierarchy | card, button, list | web-desktop | subtle | low |
 | `input-focus-ring` | Vòng focus cho ô nhập | feedback | ● | ● | ● | ● | feedback, attention | input | web-desktop, web-mobile | subtle | low |
 | `kinetic-text-split` | Chữ tách từ trồi lên | brand | ○ | ◐ | ◐ | ○ | delight, hierarchy | hero | web-desktop, web-mobile | expressive | medium |
 | `like-burst` | Tim nảy + bắn hạt khi thích | feedback | ○ | ◐ | ● | ○ | feedback, delight | button, toggle | web-desktop, web-mobile, ios, android | expressive | low |

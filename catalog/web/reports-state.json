@@ -203,5 +203,21 @@
   "r-mxm3py7k-68sw": {
     "status": "accepted",
     "resolved": "2026-12-14: đã có sẵn trong quy tắc (mọi lựa chọn một-trong-nhiều dùng dropdown tự vẽ, mục có icon theo giá trị); không thêm gì (custom-dropdown)"
+  },
+  "r-mxmykodp-d213": {
+    "status": "accepted",
+    "resolved": "2026-12-14: thêm vào hiệu ứng: hàng danh sách ngắn bấm được hoặc mở thẻ giải thích thì nâng nhẹ khi rê chuột để nổi bật; giữ màu nền hay làm mờ hàng khác là tuỳ trường hợp; đưa về nháp (hover-lift)"
+  },
+  "r-mxmykoes-arwv": {
+    "status": "accepted",
+    "resolved": "2026-12-14: quy tắc nháp mới dạng nên: hàng chỉ có một việc chính thì bấm cả hàng, hover/focus nổi lên và hiện “Mở ›”; hàng nhiều việc giữ nút (row-opens-on-click)"
+  },
+  "r-mxmykofu-z9lz": {
+    "status": "accepted",
+    "resolved": "2026-12-14: thêm vào hiệu ứng: công tắc có icon minh hoạ thì lúc bật chuông lắc một lần rồi đổi màu nhấn, demo có chuông; đưa về nháp (toggle-spring)"
+  },
+  "r-mxmykogw-yp4o": {
+    "status": "accepted",
+    "resolved": "2026-12-14: thêm vào Lỗi thường gặp: lớp nền trang trí tràn ra ngoài phải pointer-events: none; đưa về nháp (hover-lift)"
   }
 }

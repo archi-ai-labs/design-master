@@ -1,6 +1,6 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
-# Quy tắc UI (101)
+# Quy tắc UI (102)
 
 Đọc HẾT file này mỗi lần làm UI. Mỗi dòng là một quy tắc rút gọn; câu đầy đủ, ngoại lệ, demo Sai/Đúng và code ở `references/rules/<id>.md`. Dòng _[máy kiểm]_: lint-ui bắt được, hook báo ngay khi sửa file.
 DESIGN.md của dự án ghi ngoại lệ thì ngoại lệ đó thắng, **trừ quy tắc [cố định]** (trợ năng: tương phản, bàn phím, focus, vùng bấm…): bắt buộc ở mọi dự án, DESIGN.md hay lời người dùng muốn bỏ thì nói rõ ảnh hưởng và đề xuất cách khác đạt cùng ý.
@@ -24,6 +24,7 @@ DESIGN.md của dự án ghi ngoại lệ thì ngoại lệ đó thắng, **tr�
 - **[cố định]** Mọi thao tác kéo, vuốt, chụm đều làm được bằng một lần bấm (nút, menu) và bằng bàn phím. → `gesture-has-alternative`
 - **[cố định]** Mọi chức năng dùng được bằng phím: bấm được là `<button>`/`<a href>`, không `<div onClick>`; không tabindex dương. _[máy kiểm]_ → `keyboard-reachable`
 - [nên] Điều hướng: `<a href>` có URL thật, trông như link; làm việc tại chỗ: `<button>`, trông như nút; không đổi vai. _[máy kiểm]_ → `link-vs-button`
+- [nên] Hàng chỉ một việc chính: bấm cả hàng là làm, bỏ nút riêng; hover/focus thì nổi lên, hiện “Mở ›”. Nhiều việc thì giữ nút. → `row-opens-on-click`
 - **[bắt buộc]** Vùng cuộn bị cắt ở đáy: mũi tên ↓ trong vòng tròn viền, dính đáy, bấm thì cuộn, nhích vài lần rồi đứng, ẩn khi gần cuối. → `scroll-more-hint`
 - **[bắt buộc]** Phím tắt vẽ thành keycap (<kbd>), chỉ ở dòng gợi ý và tooltip, không gắn lên nút. → `shortcut-as-keycap`
 - [nên] Tooltip trong nhóm nút chỉ chờ ở cái đầu, rê sang nút kế hiện ngay; focus phím hiện ngay; cảm ứng có cách khác để xem. → `tooltip-delay-group`
