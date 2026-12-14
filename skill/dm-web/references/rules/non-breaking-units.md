@@ -7,6 +7,9 @@ Ngôn ngữ & chữ · Nội dung & chữ (content design) · nên
 
 - **Liên quan:** `vi-number-date-format`, `readable-line-length`, `reflow-320`, `tooltip-delay-group`, `sentence-case`
 
+
+- **Nằm trong quy tắc gộp:** `local-formats`
+
 ## Quy tắc
 - Giữa số và đơn vị dùng khoảng trắng không ngắt dòng: `500&nbsp;MB`, `10&nbsp;phút`, `1.280&nbsp;px`, `3&nbsp;bài`. Trong chuỗi JS: `" "`.
 - Tổ hợp phím tắt không bị tách: `Ctrl&nbsp;K`, `⌘&nbsp;Enter`. Nếu mỗi phím là một `<kbd>`, bọc cả tổ hợp trong một phần tử `white-space: nowrap`.

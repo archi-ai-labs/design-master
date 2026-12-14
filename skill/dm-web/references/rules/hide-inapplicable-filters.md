@@ -7,6 +7,9 @@ Bộ lọc · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `compact-filter-bar`, `settings-apart-from-filters`, `disabled-explains-why`
 
+
+- **Nằm trong quy tắc gộp:** `list-tools`
+
 ## Quy tắc
 - Thanh lọc chỉ hiện bộ lọc dùng được với phạm vi đang xem. Đổi phạm vi (tab, loại mục) thì bộ lọc không hợp biến mất; quay lại phạm vi cũ thì nó hiện lại với giá trị cũ.
 - Bộ lọc đang có giá trị mà bị ẩn vì đổi phạm vi: giá trị vẫn giữ, chip của nó cũng ẩn theo, và không tính vào số kết quả của phạm vi mới.

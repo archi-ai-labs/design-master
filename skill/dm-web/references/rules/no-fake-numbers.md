@@ -5,7 +5,8 @@ Banner & minh hoạ · Nội dung & chữ (content design) · bắt buộc
 
 > Minh hoạ và demo không hiện số trông như dữ liệu thật (lượt xem, %, tiền). Dùng thanh trừu tượng, skeleton hoặc mũi tên.
 
-- **Liên quan:** `illustration-beside-text`, `page-banner-always`, `hide-empty-sections`, `skeleton-shimmer`
+- **Liên quan:** `illustration-beside-text`, `page-banner-always`, `skeleton-shimmer`
+
 
 ## Quy tắc
 - Minh hoạ, ảnh chụp sản phẩm trong trạng thái rỗng, hình onboarding, demo trong trang **không chứa số trông như thật**: lượt xem, phần trăm tăng giảm, số tiền, số đơn, ngày giờ cụ thể.

@@ -5,7 +5,8 @@ Phản hồi & trạng thái · Hướng dẫn sử dụng (usage guideline) · 
 
 > Trên một màn hình, tại một lúc, chỉ có tối đa một chuyển động gây chú ý (nhịp lan, lắc, nhấp nháy). Hiệu ứng ăn mừng chỉ cho mốc thật và hiếm, không cho thao tác hằng ngày.
 
-- **Liên quan:** `attention-is-warm`, `key-control-prominent`, `motion-has-purpose-and-respects-reduced`, `badge-pulse`, `nudge-wiggle`, `celebration-confetti`, `like-burst`, `validation-shake`, `row-highlight-flash`
+- **Liên quan:** `attention-is-warm`, `key-control-prominent`, `badge-pulse`, `nudge-wiggle`, `celebration-confetti`, `like-burst`, `validation-shake`, `row-highlight-flash`
+
 
 ## Quy tắc
 - Chuyển động gây chú ý gồm: nhịp lan quanh badge, lắc gợi ý, lắc báo lỗi, nhấp nháy dòng, confetti, hạt bắn quanh nút. Trên một màn hình, tại một lúc, chỉ một cái chạy.

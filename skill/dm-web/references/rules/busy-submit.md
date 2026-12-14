@@ -7,6 +7,9 @@ Phản hồi & trạng thái · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `response-time-feedback`, `submit-after-required`, `keep-input-on-error`, `success-fades-error-stays`, `confirm-delete-and-edit`, `disabled-explains-why`, `button-state-morph`, `optimistic-update`
 
+
+- **Nằm trong quy tắc gộp:** `form-submit`
+
 ## Quy tắc
 - Áp cho nút gửi chính của form, sau khi nút đã mở khoá (`submit-after-required`). Form sửa thì trạng thái đang gửi bắt đầu sau khi người dùng xác nhận trong dialog của `confirm-delete-and-edit`.
 - Khoá **ngay lúc gửi**, không đợi qua mốc chờ nào: bỏ qua mọi lần bấm hay Enter tiếp theo cho tới khi có kết quả.

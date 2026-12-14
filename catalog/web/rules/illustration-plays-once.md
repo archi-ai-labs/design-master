@@ -11,7 +11,7 @@ quote: "phát lại nhiều quá gây mệt"
 components: [image, hero]
 interaction: auto
 demo: true
-related: [svg-path-draw, illustration-beside-text, no-fake-numbers, motion-has-purpose-and-respects-reduced]
+related: [svg-path-draw, illustration-beside-text, no-fake-numbers]
 autoplay:
   - [wait, 5000]
 status: approved
@@ -37,7 +37,7 @@ Lần đầu xem, câu chuyện minh hoạ giúp người dùng hiểu trang là
 
 ## Ngoại lệ
 - Chỉ báo đang tải (spinner, skeleton shimmer) lặp được trong lúc chờ: đó là trạng thái hệ thống, không phải minh hoạ. Hết chờ thì dừng.
-- Quy tắc này chỉ áp cho minh hoạ. Chuyển động lặp ngoài minh hoạ theo `motion-has-purpose-and-respects-reduced`.
+- Quy tắc này chỉ áp cho minh hoạ.
 - Người dùng chủ động bấm "Xem lại" (ví dụ minh hoạ hướng dẫn): chạy lại một lần nữa rồi lại dừng.
 
 ## Cách kiểm

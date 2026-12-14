@@ -1,8 +1,8 @@
 ---
 id: success-fades-error-stays
 name_vi: Thành công báo nhẹ rồi tự tắt, lỗi ở lại tới khi xử lý
-rule: "Báo thành công bằng một dòng nhẹ (role=status) tự tắt sau vài giây, không bắt bấm đóng. Báo lỗi bằng khối đỏ (role=alert) ở lại tới khi người dùng xử lý hoặc tự đóng, kèm cách sửa. Không báo lỗi bằng toast tự biến mất."
-short: "Thành công: dòng nhẹ role=status tự tắt; lỗi: khối đỏ role=alert ở lại, kèm cách sửa; không báo lỗi bằng toast tự tắt."
+rule: "Thành công: dòng nhẹ (role=status) tự tắt, không bắt bấm đóng; toast tự tắt có vạch thời gian chạy lùi, rê chuột hoặc focus thì dừng đếm. Lỗi: khối đỏ (role=alert) ở lại tới khi xử lý hoặc đóng, kèm cách sửa; không báo lỗi bằng toast tự tắt."
+short: "Thành công tự tắt (toast có vạch thời gian, rê chuột thì dừng); lỗi: khối đỏ role=alert ở lại, kèm cách sửa."
 group: feedback
 kind: pattern
 strength: should
@@ -12,7 +12,11 @@ interaction: tap
 related: [response-time-feedback, error-state-retry, helpful-error-messages, red-means-danger, toast-stack, copy-confirm, button-state-morph, optimistic-update, undo-instead-of-confirm]
 autoplay:
   - [click, "text=Lưu nháp"]
-  - [wait, 1700]
+  - [wait, 2200]
+  - [hover, "[data-toast]"]
+  - [wait, 1400]
+  - [leave, "[data-toast]"]
+  - [wait, 1200]
   - [click, "text=Đăng ngay"]
   - [wait, 3600]
 status: approved
@@ -30,7 +34,9 @@ sources:
     - dòng ngắn ngay tại chỗ bấm ("✓ Đã lưu", "✓ Đã chép"): khoảng 1,5–2 giây;
     - toast: khoảng 4 giây;
     - toast có nút "Hoàn tác": lâu hơn, khoảng 6–8 giây, để kịp đọc và bấm;
-  - dừng đếm giờ khi con trỏ đang ở trên thông báo hoặc focus đang ở trong nó; rời ra thì đếm tiếp.
+  - toast tự tắt có **vạch thời gian** mảnh ở đáy, chạy lùi từ đầy tới hết, hết vạch thì tắt: nhìn là biết nó còn bao lâu. Dòng ngắn tại chỗ (1,5–2 giây) không cần vạch;
+  - dừng đếm giờ (vạch đứng yên) khi con trỏ đang ở trên thông báo hoặc focus đang ở trong nó; rời ra thì đếm tiếp;
+  - vạch chỉ để nhìn: `aria-hidden="true"`; giảm chuyển động thì vạch vẫn ngắn dần (đó là thông tin), chỉ bỏ hiệu ứng trượt vào của toast.
 - **Lỗi** (không lưu được, không đăng được):
   - khối đỏ có icon (`red-means-danger`), nói lỗi gì và cách sửa (`helpful-error-messages`), có nút hành động ("Kết nối lại", "Thử lại");
   - `role="alert"`;
@@ -43,7 +49,7 @@ Thành công không cần người dùng làm gì, còn lỗi thì cần, nên c
 
 ## Sai và đúng
 **Sai:** Bấm "Lưu nháp": khối xanh "Đã lưu nháp" có nút "OK" nằm lì cho tới khi bấm. Bấm "Đăng ngay" (bị lỗi): toast đỏ "Đăng thất bại" hiện vài giây rồi tự biến mất, không nói vì sao, không cách sửa.
-**Đúng:** Bấm "Lưu nháp": dòng "✓ Đã lưu nháp" hiện rồi tự tắt. Bấm "Đăng ngay": khối đỏ "Chưa đăng được: Facebook đã ngắt kết nối." kèm nút "Kết nối lại" và ✕, ở lại cho tới khi người dùng xử lý.
+**Đúng:** Bấm "Lưu nháp": toast "✓ Đã lưu nháp" kèm nút "Hoàn tác" hiện ở đáy, vạch thời gian ở đáy toast ngắn dần rồi toast tự tắt; rê chuột vào thì vạch đứng lại. Bấm "Đăng ngay": khối đỏ "Chưa đăng được: Facebook đã ngắt kết nối." kèm nút "Kết nối lại" và ✕, ở lại cho tới khi người dùng xử lý.
 **Tại sao khác:** Điều không cần làm gì thì tự đi, điều cần làm thì ở lại chờ. Người dùng không phải đóng những tin vui và không thể bỏ lỡ tin xấu.
 
 ## Ngoại lệ
@@ -52,7 +58,8 @@ Thành công không cần người dùng làm gì, còn lỗi thì cần, nên c
 
 ## Cách kiểm
 - Bấm lưu một mục: thấy dòng thành công, không phải bấm gì, tự tắt sau khoảng 1,5–2 giây (toast khoảng 4 giây, toast có "Hoàn tác" khoảng 6–8 giây); focus vẫn ở nút vừa bấm.
-- Rê chuột vào toast đang hiện, hoặc Tab vào nút trong toast: toast không tắt cho tới khi rời ra.
+- Toast tự tắt có vạch thời gian chạy lùi, hết vạch đúng lúc toast tắt.
+- Rê chuột vào toast đang hiện, hoặc Tab vào nút trong toast: vạch đứng yên, toast không tắt cho tới khi rời ra.
 - Gây lỗi (tắt mạng rồi gửi): khối lỗi hiện và vẫn còn sau một phút; có nút để sửa và nút ✕.
 - Bật trình đọc màn hình: nghe được cả câu thành công lẫn câu lỗi mà không phải di chuyển focus.
 - Tìm toast có màu lỗi trong code: không có cái nào tự tắt bằng hẹn giờ.

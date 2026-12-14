@@ -9,7 +9,7 @@ strength: should
 origin: proposed
 components: [card, list]
 interaction: tap
-related: [truncate-with-full-text, min-width-truncate, reflow-320, equal-height-cards, hide-empty-sections, vi-number-date-format]
+related: [truncate-with-full-text, min-width-truncate, reflow-320, equal-height-cards, vi-number-date-format]
 autoplay:
   - [click, "text=Ngắn"]
   - [wait, 1300]
@@ -32,7 +32,7 @@ sources:
 - Số và tiền không bao giờ bị cắt hay xuống giữa số: `white-space: nowrap` cho riêng số, phần chữ bên cạnh co lại thay.
 - Nhãn trạng thái, nút, icon cạnh chữ dài giữ nguyên kích thước (`flex: none`), không bị đẩy ra ngoài hay chồng lên chữ.
 - Chữ rất ngắn không để lại khoảng trống lệch: thẻ cùng hàng vẫn cao bằng nhau theo `equal-height-cards`.
-- Trống: hiện dấu "—" hoặc gợi ý nhập, hoặc ẩn cả phần theo `hide-empty-sections`; không để nhãn đứng một mình cạnh chỗ trắng.
+- Trống: hiện dấu "—" hoặc gợi ý nhập; không để nhãn đứng một mình cạnh chỗ trắng.
 
 ## Vì sao
 Thiết kế chỉ thử với dữ liệu mẫu vừa vặn sẽ vỡ ngay lần đầu gặp một cái tên dài hay một số tiền lớn của người dùng thật. Vercel Web Interface Guidelines yêu cầu bố cục chịu được nội dung người dùng ngắn, trung bình và rất dài, và không vỡ khi chuỗi hay danh sách trống. Bài của W3C về độ dài chữ khi dịch khuyên cho chữ tự xuống dòng, tránh khung bề rộng cố định quá chật, và cũng kiểm cả trường hợp chữ ngắn hơn nhiều để khỏi để lại khoảng trống khó coi.

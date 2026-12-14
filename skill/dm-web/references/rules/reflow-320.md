@@ -7,6 +7,7 @@ Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guidelin
 
 - **Liên quan:** `aligned-form-grid`, `sticky-table-header`, `readable-line-length`, `illustration-beside-text`, `page-banner-always`
 
+
 ## Quy tắc
 - Thu trang về **320 CSS px** (hoặc phóng 400% ở cửa sổ 1280 px): đọc và dùng được mọi thứ chỉ bằng cuộn dọc.
 - Không mất nội dung hay chức năng khi co: thứ bị ẩn ở màn hẹp phải mở lại được (menu, cột phụ).

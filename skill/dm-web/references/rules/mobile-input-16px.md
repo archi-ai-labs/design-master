@@ -7,6 +7,7 @@ Di động & chạm · Hướng dẫn sử dụng (usage guideline) · nên
 
 - **Liên quan:** `allow-zoom`, `right-input-type`, `limited-type-scale`, `aligned-form-grid`
 
+
 ## Quy tắc
 - Ở bề rộng điện thoại, chữ trong `input` và `textarea` (kể cả ô gõ để lọc trong dropdown tự vẽ) có `font-size` **≥ 16px**.
 - Đặt trong media query cho màn hẹp nếu bản máy tính muốn ô nhỏ hơn, vd. `@media (max-width: 640px) { input, textarea { font-size: 16px } }`.

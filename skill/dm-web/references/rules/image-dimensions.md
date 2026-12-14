@@ -7,6 +7,9 @@ Hiệu năng & tải trang · Hướng dẫn sử dụng (usage guideline) · n�
 
 - **Liên quan:** `lazy-below-fold`, `skeleton-matches-layout`, `alt-text-for-meaning`, `reflow-320`
 
+
+- **Nằm trong quy tắc gộp:** `image-loading`
+
 ## Quy tắc
 - `<img>` và `<video>` luôn có thuộc tính `width` và `height` bằng số pixel gốc của tệp (số nguyên, không đơn vị). CSS vẫn co ảnh theo khung: `width: 100%; height: auto`.
 - Ảnh có nhiều cỡ (`srcset`): `width`/`height` theo tỉ lệ của ảnh lớn nhất.

@@ -7,6 +7,7 @@ Xác nhận xoá & sửa · Mẫu giải pháp UX (pattern) · bắt buộc
 
 - **Liên quan:** `confirm-delete-and-edit`, `red-means-danger`, `keep-input-on-error`, `action-button-labels`, `detail-in-drawer`, `url-keeps-state`, `modal-scale-fade`, `drawer-slide`
 
+
 ## Quy tắc
 - Form "bẩn" là form có ít nhất một ô khác giá trị lúc mở. Sửa rồi sửa lại như cũ thì hết bẩn.
 - Form bẩn mà người dùng định rời đi thì mở dialog `role="alertdialog"` của app trước khi rời. Các lối rời cần chặn:

@@ -2,7 +2,7 @@
 
 Một quy trình cho cả quy tắc UI và hiệu ứng. Người dùng duyệt ở gallery (`npm run dev`, tab **Thư viện**):
 - Bấm **✎ Cần sửa** (phím S), chọn lý do và phần, gõ thêm nếu muốn.
-- Gallery ghi góp ý vào `catalog/web/feedback.json` và đặt `status: changes` cho mục đó.
+- Gallery ghi góp ý vào `catalog/<dir>/feedback.json` của sản phẩm chứa mục đó (`web`, `video`…) và đặt `status: changes` cho mục đó.
 - Mọi góp ý hiện ở tab **Góp ý**.
 
 **`status: changes` ⇒ phải còn ít nhất một góp ý mở** (chưa có `resolved`). `npm run validate` báo lỗi nếu không.
@@ -10,7 +10,7 @@ Một quy trình cho cả quy tắc UI và hiệu ứng. Người dùng duyệt 
 ## Khi người dùng nói "sửa theo góp ý"
 1. `npm run feedback`: góp ý còn mở, gom theo mục, kèm file cần sửa.
 2. Với từng mục:
-   - Sửa đúng phần được chỉ: phần demo là file `.tsx` (`catalog/web/rule-demos/` hoặc `catalog/web/demos/`), phần chữ là file `.md`.
+   - Sửa đúng phần được chỉ: phần demo là file `.tsx` (`catalog/web/rule-demos/` hoặc `catalog/web/demos/`), phần chữ là file `.md` (`catalog/<dir>/rules/` hoặc `catalog/web/effects/`).
    - Lý do "Sai ý tôi" hoặc "Quá chặt" mà chưa rõ phải sửa thế nào: hỏi lại người dùng, hoặc mock 2–3 phương án (`mock-options-on-reject`). Không đoán.
    - Sửa xong: thêm `"resolved": "<YYYY-MM-DD>: <đã đổi gì, một câu>"` vào từng góp ý đã xử lý, rồi đổi `status: changes` về `status: draft` để người dùng duyệt lại. Không tự đặt `approved`.
 3. `npm run check`: validate, tsc, lint, sinh lại skill.

@@ -7,6 +7,9 @@ Ngôn ngữ & chữ · Nội dung & chữ (content design) · bắt buộc
 
 - **Liên quan:** `red-means-danger`, `validate-on-blur`, `keep-input-on-error`, `plain-words`, `submit-after-required`, `example-placeholder`, `validation-shake`
 
+
+- **Nằm trong quy tắc gộp:** `form-errors`
+
 ## Quy tắc
 - **Vị trí:** ngay dưới trường bị lỗi, viền ô chuyển đỏ. Không chỉ báo bằng toast hay một dòng chung ở đầu trang.
 - **Nội dung:** nói cái gì sai và cách sửa: "Tháng 2 không có ngày 31. Nhập ngày có thật, VD: 28/02/2026".

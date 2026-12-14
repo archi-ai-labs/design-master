@@ -1,0 +1,59 @@
+# Từ vựng của thư viện video (catalog/video/rules). scripts/validate.ts kiểm mọi quy tắc video chỉ dùng giá trị ở đây.
+# Chung khung với catalog/web/taxonomy.yaml (status, origin, strength, rule_kinds giữ nguyên nghĩa); nhóm và thành phần là của video.
+# Chưa có hiệu ứng hay demo: products.yaml › video › rule_demos: false.
+
+# Trạng thái duyệt: nghĩa như web (catalog/web/taxonomy.yaml › status).
+status:
+  draft: "Chờ duyệt"
+  approved: "Đã duyệt"
+  rejected: "Đã loại"
+  changes: "Cần sửa"
+
+# Video chưa có demo chạy được: mọi quy tắc xem tĩnh.
+interactions:
+  static: { vi: "Tĩnh", for: [rule] }
+
+# Thành phần mà quy tắc chạm tới: các kiểu cảnh của video-master (engine/types.ts › Scene) + lời đọc và phụ đề.
+components:
+  title: "Cảnh mở (title)"
+  text: "Cảnh chữ (text)"
+  bullets: "Cảnh liệt kê (bullets)"
+  image: "Cảnh ảnh (image)"
+  quote: "Cảnh trích lời (quote)"
+  outro: "Cảnh kết (outro)"
+  chapter: "Cảnh mở phần (chapter)"
+  clip: "Cảnh footage (clip)"
+  screen: "Cảnh quay màn hình (screen)"
+  narration: "Lời đọc / kịch bản"
+  captions: "Phụ đề"
+
+rule_groups:
+  text: { vi: "Chữ trên hình", desc: "Ngắn, là ý chính, không lặp phụ đề" }
+  structure: { vi: "Kiểu cảnh & nhịp", desc: "Chọn kiểu cảnh theo nội dung và loại video; độ dài theo lời đọc thật" }
+  footage: { vi: "Footage & quay màn hình", desc: "Đoạn cắt đủ dài, zoom đúng chỗ, lời khớp hình" }
+  brand: { vi: "Thương hiệu", desc: "Logo và nhận diện đặt đúng chỗ" }
+  script: { vi: "Kịch bản & lời đọc", desc: "Viết để nói, đúng độ dài, chỉ từ sự thật có sẵn" }
+  process: { vi: "Quy trình làm việc", desc: "Series, tự xem bản xuất trước khi báo xong" }
+
+# Chương của Thư viện trong gallery: mỗi nhóm một chương. tab = nhãn ngắn trên cột chương (≤ 10 ký tự).
+chapters:
+  text:      { vi: "Chữ trên hình", tab: "Chữ", rule_groups: [text] }
+  structure: { vi: "Kiểu cảnh & nhịp", tab: "Cảnh", rule_groups: [structure] }
+  footage:   { vi: "Footage & quay màn hình", tab: "Footage", rule_groups: [footage] }
+  brand:     { vi: "Thương hiệu", tab: "Logo", rule_groups: [brand] }
+  script:    { vi: "Kịch bản & lời đọc", tab: "Lời đọc", rule_groups: [script] }
+  process:   { vi: "Quy trình làm việc", tab: "Quy trình", rule_groups: [process] }
+
+rule_kinds:
+  guideline: "Hướng dẫn sử dụng (usage guideline)"
+  pattern: "Mẫu giải pháp (pattern)"
+  content: "Nội dung & chữ (content design)"
+  process: "Quy trình"
+
+strength:
+  must: "Bắt buộc"
+  should: "Nên"
+
+origin:
+  user: "Người dùng đặt ra — vào skill ngay cả khi còn nháp"
+  proposed: "Đề xuất — chỉ vào skill khi đã duyệt"

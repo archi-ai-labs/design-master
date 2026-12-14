@@ -7,6 +7,7 @@ Form · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
 - **Liên quan:** `custom-dropdown`, `required-mark-warm`, `example-placeholder`, `equal-height-cards`
 
+
 ## Quy tắc
 - Form đặt trên **một lưới cột** (thường 2 cột ở màn rộng). Mọi ô cùng hàng rộng bằng nhau; ô dài (ghi chú, mô tả) chiếm trọn hàng.
 - Nhãn nằm **trên** ô, canh trái theo mép ô. Không đặt nhãn bên cạnh với độ dài khác nhau.

@@ -7,6 +7,9 @@ Bảng & số liệu · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `sticky-table-header`, `numbers-right-aligned`, `selected-is-neutral`, `recognizable-icons`, `keyboard-reachable`
 
+
+- **Nằm trong quy tắc gộp:** `readable-tables`
+
 ## Quy tắc
 - Tiêu đề của cột sắp xếp được bọc chữ trong `<button>`, nút phủ cả ô, để bấm và Tab tới được.
 - Cột đang sắp xếp có **mũi tên chỉ chiều** cạnh nhãn: ▲ tăng dần, ▼ giảm dần. Mũi tên `aria-hidden="true"`, không thành một phần tên nút.

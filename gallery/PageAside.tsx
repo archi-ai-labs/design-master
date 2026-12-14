@@ -5,7 +5,7 @@
  *   Liên quan là hai chiều: mục này trỏ tới, và các mục khác (quy tắc hoặc hiệu ứng) trỏ về mục này.
  */
 import { marked } from "marked";
-import { linksFor, prefersReduced } from "./data";
+import { HAS_MOTION, linksFor, prefersReduced } from "./data";
 import { SkillOfItem } from "./SkillSize";
 
 export const Md = ({ src, className }: { src: string; className?: string }) =>
@@ -42,7 +42,8 @@ export function PageAside({ id, toc, related, sources }: { id: string; toc: TocI
           </ul>
         </section>
       )}
-      <SkillOfItem id={id} />
+      {/* Độ dài trong skill chỉ đo cho dm-web (gallery/skill-sizes.json) */}
+      {HAS_MOTION && <SkillOfItem id={id} />}
       {sources?.length ? (
         <section aria-labelledby={`src-${id}`}>
           <h2 id={`src-${id}`}>Nguồn</h2>

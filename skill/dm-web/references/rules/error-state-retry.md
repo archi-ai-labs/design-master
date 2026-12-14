@@ -5,7 +5,8 @@ Phản hồi & trạng thái · Mẫu giải pháp UX (pattern) · nên
 
 > Một phần trang tải lỗi thì chỉ phần đó báo lỗi, ngay tại chỗ: nói bằng lời thường cái gì chưa tải được, kèm nút "Thử lại" tải lại đúng phần đó. Các phần đã tải giữ nguyên, không thay cả trang bằng trang lỗi.
 
-- **Liên quan:** `skeleton-matches-layout`, `hide-empty-sections`, `plain-words`, `helpful-error-messages`, `red-means-danger`, `success-fades-error-stays`, `content-fade-in`
+- **Liên quan:** `skeleton-matches-layout`, `plain-words`, `helpful-error-messages`, `red-means-danger`, `success-fades-error-stays`, `content-fade-in`
+
 
 ## Quy tắc
 - Lỗi khoanh đúng **phần** bị lỗi (thẻ, khối, bảng). Phần khác đã tải xong giữ nguyên và dùng được.
@@ -14,7 +15,7 @@ Phản hồi & trạng thái · Mẫu giải pháp UX (pattern) · nên
 - Phần đã có dữ liệu cũ mà lần cập nhật sau lỗi: giữ dữ liệu cũ, thêm một dòng "Chưa cập nhật được, đang hiện dữ liệu lúc 09:05" kèm "Thử lại".
 - Không hiện mã lỗi, "Error 500", "Request failed" (`plain-words`); mã hỗ trợ nếu cần thì để nhỏ, phụ.
 - Thử lại nhiều lần vẫn lỗi: thêm đường khác (liên hệ hỗ trợ, quay lại sau).
-- Một phần tải lỗi **không phải** phần rỗng: không được ẩn nó đi theo `hide-empty-sections`, vì người dùng sẽ tưởng không có dữ liệu.
+- Một phần tải lỗi **không phải** phần rỗng: không được ẩn nó đi, vì người dùng sẽ tưởng không có dữ liệu.
 
 ## Vì sao
 Người dùng cần biết phần nào hỏng và có một bước để thoát ra, thay vì mất luôn cả trang đang dùng được. Heuristic số 9 của NN/g yêu cầu thông báo lỗi nói rõ vấn đề và gợi ý cách khắc phục; NN/g cũng ghi chỉ nêu vấn đề là chưa đủ, phải đưa cách sửa. Với lỗi tải, cách sửa người dùng tự làm được thường là thử lại, nên nút Thử lại là bước khắc phục đó; GOV.UK cũng bảo nói rõ người dùng làm gì tiếp ("thử lại sau").

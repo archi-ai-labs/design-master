@@ -7,6 +7,7 @@ Thứ bậc & định hướng · Hướng dẫn sử dụng (usage guideline) �
 
 - **Liên quan:** `page-title-matches-nav`, `analytics-order`, `tab-own-content`
 
+
 ## Quy tắc
 - **Bắt buộc:** chữ đóng vai tiêu đề (tên trang, tên phần, tên thẻ) là `<h1>`–`<h6>`, không phải `<div>` hay `<b>` chữ to.
 - **Bắt buộc:** tiêu đề nói rõ nội dung bên dưới ("Bài sắp đăng", không phải "Phần 2").

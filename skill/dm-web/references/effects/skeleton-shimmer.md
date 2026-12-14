@@ -12,7 +12,7 @@ Trạng thái & chờ tải · subtle · cost medium · a11y high
 
 - **Thông số:** Chu kỳ shimmer dur.xl × 2 (1400ms) lặp vô hạn; easing ease.linear (chỉ hợp lệ vì lặp đều); Một dải gradient cho cả vùng, x -100% → 100%; độ sáng dải ≤65% trắng trên khối xám nhạt; khung cùng kích thước nội dung thật
 - **Reduced motion:** Tắt dải sáng, giữ khung xương tĩnh (useReducedMotion). Khung tĩnh + aria-busy vẫn đủ báo đang tải.
-- **Liên quan:** `content-fade-in`, `progress-indicator`, `optimistic-update`, `skeleton-matches-layout`, `response-time-feedback`, `no-fake-numbers`, `motion-has-purpose-and-respects-reduced`
+- **Liên quan:** `content-fade-in`, `progress-indicator`, `optimistic-update`, `skeleton-matches-layout`, `response-time-feedback`, `no-fake-numbers`
 
 ## Là gì
 Trong lúc tải, vùng nội dung hiện các khối xám có đúng hình dạng của nội dung sắp tới (dòng chữ, ảnh, số). Một dải sáng mờ quét chéo qua các khối theo chu kỳ ~1.4s. Nội dung về thì thay khung xương.

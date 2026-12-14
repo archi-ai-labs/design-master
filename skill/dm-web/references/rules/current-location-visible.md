@@ -7,6 +7,9 @@ Thứ bậc & định hướng · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `selected-is-neutral`, `home-link-distinct`, `clear-breadcrumb`, `page-title-matches-nav`, `tab-indicator-shared`
 
+
+- **Nằm trong quy tắc gộp:** `current-item`
+
 ## Quy tắc
 - Mọi trang có đúng **một** mục menu được đánh dấu "đang ở đây", ở mỗi cấp menu.
 - Trang khớp đúng một mục menu: mục đó có `aria-current="page"`.

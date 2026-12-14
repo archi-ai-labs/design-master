@@ -7,6 +7,7 @@
 
 - **Liên quan:** `not-color-alone`, `mostly-neutral-color`, `example-placeholder`, `visible-focus`
 
+
 ## Quy tắc
 - Chữ thường (dưới 24px, hoặc dưới 18.5px nếu đậm): tương phản **≥ 4.5:1** với nền ngay sau nó.
 - Chữ lớn (từ 24px, hoặc từ 18.5px đậm): **≥ 3:1**.

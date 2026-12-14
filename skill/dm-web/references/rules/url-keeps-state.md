@@ -7,6 +7,7 @@ Thứ bậc & định hướng · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `link-vs-button`, `compact-filter-bar`, `entry-form-in-dialog`, `no-dead-ends`, `page-crossfade`
 
+
 ## Quy tắc
 - Ghi vào URL (query hoặc đường dẫn): bộ lọc, sắp xếp, tab đang mở, số trang, từ khoá tìm.
 - Đổi bộ lọc, tab, trang: thêm mục lịch sử (`router.push`). Back trả về trạng thái ngay trước.

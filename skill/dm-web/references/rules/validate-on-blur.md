@@ -7,6 +7,9 @@ Form · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `submit-after-required`, `helpful-error-messages`, `keep-input-on-error`, `right-input-type`, `validation-shake`
 
+
+- **Nằm trong quy tắc gộp:** `form-errors`
+
 ## Quy tắc
 - **Khi nào kiểm:** lúc người dùng rời ô (`blur`), với ô đã có giá trị. Trong lúc gõ không hiện lỗi định dạng.
 - **Khi đã có lỗi:** kiểm lại mỗi lần gõ, tắt lỗi **ngay** khi giá trị đúng, không chờ rời ô lần nữa.

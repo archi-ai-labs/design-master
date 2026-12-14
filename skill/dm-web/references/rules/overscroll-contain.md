@@ -7,6 +7,7 @@ Di động & chạm · Hướng dẫn sử dụng (usage guideline) · nên
 
 - **Liên quan:** `detail-in-drawer`, `entry-form-in-dialog`, `custom-dropdown`, `long-list-keeps-place`, `bottom-sheet-drag`, `drawer-slide`, `pull-to-refresh`
 
+
 ## Quy tắc
 - Phần tử cuộn bên trong lớp phủ (dialog, drawer, bottom sheet, menu dropdown dài, danh sách gợi ý) đặt `overscroll-behavior: contain`.
 - Đặt trên chính phần tử có `overflow: auto` của lớp phủ, không đặt trên `html` hay `body` của trang.

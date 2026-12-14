@@ -7,6 +7,7 @@
 
 - **Liên quan:** `compact-filter-bar`, `aligned-form-grid`, `popover-origin-scale`
 
+
 ## Quy tắc
 Mọi lựa chọn một-trong-nhiều dùng dropdown tự vẽ:
 - **Vai trò:** nút có `role="combobox"`, `aria-haspopup="listbox"`, `aria-expanded`; danh sách `role="listbox"`, mỗi mục `role="option"` + `aria-selected`; mục đang trỏ báo qua `aria-activedescendant`.

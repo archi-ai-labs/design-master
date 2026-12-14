@@ -7,6 +7,7 @@ Trang & tab · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `entry-form-in-dialog`, `url-keeps-state`, `selected-is-neutral`, `unsaved-changes-guard`, `confirm-delete-and-edit`, `current-location-visible`, `drawer-slide`
 
+
 ## Quy tắc
 - Bấm một mục trong danh sách để xem chi tiết: mở **drawer bên phải**, không chuyển trang, không mở dialog giữa màn hình.
 - Drawer không có lớp nền tối che danh sách; danh sách vẫn thấy và bấm được (drawer không modal).

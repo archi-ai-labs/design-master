@@ -57,3 +57,46 @@ export function splitRule(body: string): RuleParts {
   const extra = Object.entries(s).filter(([h]) => !known.has(h)).map(([h, t]) => `## ${h}\n${t}`).join("\n\n");
   return { detail: s["Quy tắc"] ?? "", why, whyLead, whyRest, ...v, exceptions: s["Ngoại lệ"] ?? "", check: s["Cách kiểm"] ?? "", extra };
 }
+
+/* ---------- Quy tắc gộp (frontmatter `parts`): một quy tắc đứng trong thư viện, các quy tắc cũ là phần bên trong ---------- */
+type Mergeable = {
+  id: string; name_vi: string; body: string; parts?: string[]; part_of?: string;
+  strength: "must" | "should"; scope?: "fixed" | "project"; origin: "user" | "proposed";
+  components: string[]; interaction: string; demo?: boolean; related?: string[];
+  sources?: { title: string; url: string }[];
+};
+/** Mức của một phần, chữ thường: dùng trong thân quy tắc gộp, trang quy tắc và skill. */
+export const levelOf = (r: Pick<Mergeable, "strength" | "scope">) => (r.scope === "fixed" ? "cố định" : r.strength === "must" ? "bắt buộc" : "nên");
+const union = <T>(lists: (T[] | undefined)[], key: (x: T) => string) => [...new Map(lists.flatMap((l) => l ?? []).map((x) => [key(x), x])).values()];
+
+/**
+ * Điền phần suy ra được cho quy tắc gộp: file của nó chỉ viết tên, câu quy tắc, "Vì sao", "Sai và đúng"; Quy tắc, Ngoại lệ, Cách kiểm
+ * và mức, nguồn, liên quan lấy từ các phần. Quy tắc là phần của quy tắc khác được đánh dấu `part_of`.
+ */
+export function composeRules<T extends Mergeable>(all: T[]): T[] {
+  const by = new Map(all.map((r) => [r.id, r]));
+  const owner = new Map(all.flatMap((r) => (r.parts ?? []).map((p) => [p, r.id] as const)));
+  return all.map((r) => {
+    if (!r.parts) return owner.has(r.id) ? { ...r, part_of: owner.get(r.id) } : r;
+    const ps = r.parts.map((p) => by.get(p)).filter((p): p is T => !!p);
+    const own = sections(r.body);
+    const fromParts = (h: string) => ps.map((p, i) => { const t = sections(p.body)[h]; return t && `**${i + 1}. ${p.name_vi}** (${levelOf(p)})\n\n${t}`; }).filter(Boolean).join("\n\n");
+    const text: Record<string, string> = { "Vì sao": own["Vì sao"] ?? "", "Sai và đúng": own["Sai và đúng"] ?? "" };
+    return {
+      ...r,
+      strength: ps.some((p) => p.strength === "must") ? "must" : "should",
+      scope: ps.length && ps.every((p) => p.scope === "fixed") ? "fixed" : undefined,
+      origin: ps.some((p) => p.origin === "user") ? "user" : "proposed",
+      components: union(ps.map((p) => p.components), (x) => x),
+      related: union(ps.map((p) => p.related), (x) => x).filter((x) => !r.parts!.includes(x) && x !== r.id && owner.get(x) !== r.id),
+      sources: union(ps.map((p) => p.sources), (x) => x.url),
+      interaction: "static", demo: false,
+      body: RULE_SECTIONS.map((h) => `## ${h}\n${text[h] ?? fromParts(h)}`).join("\n\n"),
+    };
+  });
+}
+/** Hình Sai / Đúng của quy tắc gộp (catalog/<dir>/pictures/<id>.html): hai đoạn HTML sau dòng `<!-- wrong -->` và `<!-- right -->`. */
+export function splitPicture(raw: string): { wrong: string; right: string; try?: string } | null {
+  const m = /^<!-- wrong -->\n([\s\S]*?)\n<!-- right(?: try=(".*?"))? -->\n([\s\S]*)$/.exec(raw.trim());
+  return m && { wrong: m[1], right: m[3], try: m[2] ? (JSON.parse(m[2]) as string) : undefined };
+}

@@ -7,6 +7,9 @@
 
 - **Liên quan:** `red-means-danger`, `mostly-neutral-color`, `home-link-distinct`, `tab-indicator-shared`
 
+
+- **Nằm trong quy tắc gộp:** `current-item`
+
 ## Quy tắc
 Mục đang chọn trong sidebar, tab hay segmented control được nhấn bằng **màu trung tính**:
 - nền đậm hơn các mục khác một bậc (xám nhạt trên nền trắng, hoặc ngược lại trên nền tối);

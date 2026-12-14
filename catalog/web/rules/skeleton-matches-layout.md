@@ -9,7 +9,7 @@ strength: should
 origin: proposed
 components: [list, card, page]
 interaction: tap
-related: [response-time-feedback, error-state-retry, no-fake-numbers, hide-empty-sections, skeleton-shimmer, content-fade-in]
+related: [response-time-feedback, error-state-retry, no-fake-numbers, skeleton-shimmer, content-fade-in]
 autoplay:
   - [click, "text=Tải lại"]
   - [wait, 2600]
@@ -37,10 +37,10 @@ Skeleton đúng hình cho người dùng biết trước cái gì sắp hiện v
 **Tại sao khác:** Người dùng vẫn thấy mình đang ở đâu và sắp thấy gì. Khi nội dung tới, mắt không phải tìm lại vì mọi thứ nằm đúng chỗ skeleton đã giữ.
 
 ## Ngoại lệ
-- Tải dưới khoảng 1 giây: không hiện gì cả (NN/g), skeleton nháy lên rồi tắt chỉ gây rối.
+- Tải xong trước 300 ms: không hiện skeleton, vì nháy lên rồi tắt chỉ gây rối (`min-loading-duration`).
 - Một khối nhỏ đơn lẻ (một thẻ, một video): spinner nhỏ trong khối đó được dùng.
 - Việc không phải tải trang (tải tệp lên, xuất tệp) và việc từ 10 giây: dùng thanh tiến độ theo `response-time-feedback`.
-- Tải xong mà không có dữ liệu: theo `hide-empty-sections`. Tải lỗi: theo `error-state-retry`.
+- Tải xong mà không có dữ liệu: hiện một dòng nói rõ chưa có gì. Tải lỗi: theo `error-state-retry`.
 
 ## Cách kiểm
 - Bật giả lập mạng chậm, mở trang: skeleton hiện đúng chỗ, đúng hình (đặt ảnh chụp skeleton cạnh ảnh chụp trang thật để so).

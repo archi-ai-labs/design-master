@@ -5,7 +5,8 @@
 
 > Mọi thao tác kéo, vuốt, chụm đều làm được bằng một lần bấm (nút, menu) và bằng bàn phím. Cử chỉ chỉ là lối tắt, không phải đường duy nhất.
 
-- **Liên quan:** `keyboard-reachable`, `control-beside-target`, `delete-on-item`, `touch-target-size`, `motion-has-purpose-and-respects-reduced`, `swipe-actions`, `drag-reorder`, `carousel-snap-drag`, `bottom-sheet-drag`, `pull-to-refresh`
+- **Liên quan:** `keyboard-reachable`, `control-beside-target`, `delete-on-item`, `touch-target-size`, `swipe-actions`, `drag-reorder`, `carousel-snap-drag`, `bottom-sheet-drag`, `pull-to-refresh`
+
 
 ## Quy tắc
 - Việc làm bằng kéo (sắp xếp lại, vuốt dòng để xoá, kéo carousel, kéo sheet, kéo thanh trượt) phải làm được bằng **một con trỏ, không kéo**: bấm nút, chọn trong menu (WCAG 2.5.7, mức AA).

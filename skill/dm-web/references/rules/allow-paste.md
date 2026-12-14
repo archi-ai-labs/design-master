@@ -7,6 +7,9 @@ Form · Hướng dẫn sử dụng (usage guideline) · cố định (DESIGN.md 
 
 - **Liên quan:** `password-manager-friendly`, `right-input-type`, `char-limit-counter`, `keep-input-on-error`, `example-placeholder`
 
+
+- **Nằm trong quy tắc gộp:** `paste-and-autofill`
+
 ## Quy tắc
 - Không chặn sự kiện dán: không `onPaste={e => e.preventDefault()}`, không xoá giá trị vừa dán, không hiện "Vui lòng tự gõ".
 - Áp cho mọi ô, nhất là ô mật khẩu, ô mã xác nhận (OTP, mã 2 lớp) và ô "Nhập lại email".

@@ -9,7 +9,7 @@ strength: should
 origin: proposed
 components: [button, card, badge]
 interaction: static
-related: [one-primary-action, attention-is-warm, attention-budget, visible-focus, gradient-for-depth, key-control-prominent, motion-has-purpose-and-respects-reduced]
+related: [one-primary-action, attention-is-warm, attention-budget, visible-focus, gradient-for-depth, key-control-prominent]
 status: approved
 review_note: ""
 verified_at: 2026-12-02
@@ -36,7 +36,7 @@ Trong app dùng cả ngày, quầng sáng làm mọi thứ trông như đang "g�
 
 ## Ngoại lệ
 - Landing, trang marketing (DESIGN.md ghi hệ thống `marketing`, hoặc trang có nhiệm vụ thuyết phục): được dùng glow ở hero và nút CTA, miễn là tắt glow đi CTA vẫn nhận ra được là nút nhờ hình nút, tương phản và vị trí.
-- Glow có chuyển động trên landing (nhấp nháy, toả ra) phải đứng yên khi bật giảm chuyển động (`motion-has-purpose-and-respects-reduced`).
+- Glow có chuyển động trên landing (nhấp nháy, toả ra) phải đứng yên khi bật giảm chuyển động.
 - Vòng focus bàn phím (`visible-focus`) không phải glow trang trí: giữ vòng liền, rõ nét.
 - Bóng đổ xám trung tính báo độ cao của popover, dialog, thẻ kéo được.
 - Thương hiệu hoặc sản phẩm có phong cách neon có chủ đích (game, sự kiện): ghi trong DESIGN.md; vẫn không dùng glow thay cho hình nút.

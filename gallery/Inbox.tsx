@@ -4,7 +4,7 @@
  * ghi `resolved` cho từng góp ý và đưa mục về "Chờ duyệt" để người dùng xem lại.
  */
 import { useState } from "react";
-import { effects, feedback, rules, type FeedbackEntry } from "./data";
+import { effects, feedback, findRule, type FeedbackEntry } from "./data";
 import { Reports } from "./Reports";
 
 const ASK = "Sửa theo góp ý trong design-master";
@@ -21,7 +21,7 @@ function group(entries: FeedbackEntry[]) {
   const by = new Map<string, FeedbackEntry[]>();
   for (const f of entries) by.set(f.id, [...(by.get(f.id) ?? []), f]);
   return [...by.entries()].map(([id, list]) => {
-    const r = rules.find((x) => x.id === id);
+    const r = findRule(id);
     const e = effects.find((x) => x.id === id);
     return { id, list, name: r?.name_vi ?? e?.name_vi ?? id, kind: r ? "Quy tắc" : "Hiệu ứng", status: r?.status ?? e?.status };
   });

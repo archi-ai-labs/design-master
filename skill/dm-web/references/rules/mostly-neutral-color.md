@@ -7,6 +7,9 @@
 
 - **Liên quan:** `red-means-danger`, `attention-is-warm`, `selected-is-neutral`, `like-burst`, `row-highlight-flash`
 
+
+- **Nằm trong quy tắc gộp:** `color-budget`
+
 ## Quy tắc
 - Khoảng **90% bề mặt** (nền, card, chữ, viền, icon) là màu trung tính: trắng, xám, màu mực.
 - Muốn phân biệt các phần thì dùng **cấu trúc**: cỡ và độ đậm chữ, khoảng cách, nhóm, đường kẻ, vị trí.
@@ -22,6 +25,7 @@ Khi mọi thứ đều có màu, màu không còn mang nghĩa gì: mắt không 
 **Tại sao khác:** Màu còn lại đều là trạng thái, nên nhìn là hiểu dự án nào cần mình. Các card phân biệt bằng tên và cấu trúc, không bằng màu nền.
 
 ## Ngoại lệ
+- Hero, banner và thẻ nổi bật được có gradient màu thương hiệu (`gradient-for-depth`).
 - Banner đầu trang và minh hoạ được có màu, vì đó là phần hình ảnh của sản phẩm, không phải dữ liệu.
 - Biểu đồ nhiều chuỗi cần màu phân loại. Dùng bảng màu dịu, nhất quán, không lấy đỏ, cam làm màu chuỗi.
 - Logo nền tảng, logo workspace giữ màu thương hiệu thật.

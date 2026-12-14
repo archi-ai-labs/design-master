@@ -7,6 +7,7 @@ Xác nhận xoá & sửa · Mẫu giải pháp UX (pattern) · bắt buộc
 
 - **Liên quan:** `confirm-delete-and-edit`, `red-means-danger`, `icon-near-object`, `recognizable-icons`, `swipe-actions`, `gesture-has-alternative`, `undo-instead-of-confirm`
 
+
 ## Quy tắc
 - Mỗi mục trong danh sách, bảng hay lưới thẻ có **nút xoá riêng, hiện ngay trên mục**, đặt cạnh nút sửa, ở cuối dòng.
 - Nút xoá là icon thùng rác màu đỏ, có `aria-label` + `title` nêu tên mục ("Xoá Hoá đơn #1042").

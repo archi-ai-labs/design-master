@@ -12,7 +12,7 @@ Theo cuộn (scroll-driven) · expressive · cost medium · a11y high
 
 - **Thông số:** Không có duration: gắn trực tiếp vào scrollY (scroll-linked), 0 độ trễ; easing Tuyến tính theo vị trí cuộn (useTransform); không spring để không trễ sau tay cuộn; Lớp xa +45% quãng cuộn, lớp giữa +20%, lớp chữ -10%. Chỉ transform y
 - **Reduced motion:** BẮT BUỘC: mọi lớp về [0,0], hero cuộn như một ảnh phẳng.
-- **Liên quan:** `scroll-reveal`, `sticky-scrollytelling`, `header-shrink`, `motion-has-purpose-and-respects-reduced`
+- **Liên quan:** `scroll-reveal`, `sticky-scrollytelling`, `header-shrink`
 
 ## Là gì
 Hero gồm nhiều lớp (nền, hình giữa, chữ). Khi cuộn, các lớp dịch với tốc độ khác nhau: lớp xa trôi chậm, lớp gần trôi nhanh, tạo ảo giác chiều sâu.

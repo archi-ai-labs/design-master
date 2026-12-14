@@ -5,7 +5,8 @@ Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guidelin
 
 > Card hoặc tag cùng hàng, cùng lưới phải cao bằng nhau, số liệu canh đáy, bất kể nội dung dài hay ngắn.
 
-- **Liên quan:** `aligned-form-grid`, `hide-empty-sections`
+- **Liên quan:** `aligned-form-grid`
+
 
 ## Quy tắc
 - Card (và tag, chip) nằm cùng một hàng hoặc cùng một lưới **cao bằng nhau**, theo phần tử cao nhất.

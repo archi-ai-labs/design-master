@@ -7,6 +7,7 @@ Icon · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
 - **Liên quan:** `icon-first`, `custom-dropdown`, `mostly-neutral-color`
 
+
 ## Quy tắc
 Ở mọi chỗ nhắc tới một nền tảng (danh sách kênh, lịch đăng, bộ lọc, dropdown, bảng số liệu), nền tảng hiện bằng **logo thật** của nó:
 - dùng SVG logo chính thức hoặc bộ logo chuẩn (ví dụ Simple Icons), đúng màu thương hiệu;

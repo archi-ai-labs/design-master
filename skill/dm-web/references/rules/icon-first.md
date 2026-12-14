@@ -3,13 +3,19 @@
 # icon-first — Icon trước chữ, khi icon nhận ra ngay
 Icon · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
-> Mọi nút và tiêu đề section/card có icon, nếu icon nhận ra ngay; không có icon rõ nghĩa thì để chữ. Icon tự nói rõ thì bỏ chữ, giữ aria-label + title. CTA chính và chú giải giữ chữ.
+> Mọi nút, mục menu, tab và tiêu đề section/card có icon, nếu icon nhận ra ngay; không có icon rõ nghĩa thì để chữ. Icon tự nói rõ thì bỏ chữ, giữ aria-label + title. CTA chính, mục menu, tab và chú giải giữ chữ.
 
-- **Liên quan:** `recognizable-icons`, `icon-near-object`, `real-brand-logos`
+Người dùng: “lại quên mỗi cái này phải có icon rồi”
+
+- **Liên quan:** `recognizable-icons`, `icon-near-object`, `real-brand-logos`, `sidebar-app-nav`
+
+
+- **Nằm trong quy tắc gộp:** `icon-use`
 
 ## Quy tắc
 Người dùng thích nhìn icon hơn đọc chữ. Vì vậy:
 - **Mọi nút và mọi tiêu đề section/card có icon**, với điều kiện icon **nhận ra ngay**. **Không có icon rõ nghĩa thì để chữ**, đừng ép một icon mơ hồ vào.
+- **Mục menu và tab cũng có icon**, đứng trước chữ. Giữ cả chữ; chỉ ẩn chữ khi menu thu gọn, lúc đó mỗi mục có `aria-label` và `title`.
 - **Icon tự nói rõ** (logo nền tảng, trạng thái, sửa, xoá) → có thể **bỏ chữ**, nhưng giữ tên truy cập: `aria-label` nói rõ hành động và đối tượng ("Xoá Video hậu trường"), `title` để hiện tooltip khi rê chuột.
 - **Giữ chữ cho CTA chính** (icon + chữ, ví dụ "+ Tạo bài") và cho **chú giải** (legend biểu đồ, ghi chú).
 
@@ -17,8 +23,8 @@ Người dùng thích nhìn icon hơn đọc chữ. Vì vậy:
 Icon quen thuộc được nhận ra nhanh hơn đọc chữ, nhất là khi lặp lại trên từng dòng: một cột icon bút chì và thùng rác đọc lướt nhanh hơn nhiều so với cột chữ "Sửa Xoá Sửa Xoá". Nhưng icon chỉ nhanh khi người dùng không phải đoán. CTA chính là hành động quan trọng nhất trang, nên phải không thể hiểu nhầm, và một dấu "+" đứng một mình thì không nói được "+ cái gì". Bỏ chữ mà không có `aria-label` thì trình đọc màn hình chỉ đọc được "nút".
 
 ## Sai và đúng
-**Sai:** Danh sách "Bài sắp đăng" có nút chữ "Sửa", "Xoá" trên từng dòng, tiêu đề section không có icon, còn nút tạo chính lại chỉ còn dấu "+".
-**Đúng:** Tiêu đề có icon lịch. Mỗi dòng có icon bút chì và thùng rác, mỗi nút có `aria-label` ("Sửa Ra mắt khoá học") và `title`. Nút chính là "+ Tạo bài" có cả icon lẫn chữ. "Xem tất cả" không có icon rõ nghĩa nên vẫn là chữ.
+**Sai:** Danh sách "Bài sắp đăng" có nút chữ "Sửa", "Xoá" trên từng dòng, tiêu đề section và ba tab "Sắp đăng", "Đã đăng", "Nháp" không có icon, còn nút tạo chính lại chỉ còn dấu "+".
+**Đúng:** Tiêu đề có icon lịch, mỗi tab có icon đứng trước chữ. Mỗi dòng có icon bút chì và thùng rác, mỗi nút có `aria-label` ("Sửa Ra mắt khoá học") và `title`. Nút chính là "+ Tạo bài" có cả icon lẫn chữ. "Xem tất cả" không có icon rõ nghĩa nên vẫn là chữ.
 **Tại sao khác:** Hành động lặp lại trên mỗi dòng gọn thành icon nên quét nhanh, còn hành động chính của trang vẫn đọc được rõ. Chỗ nào không có icon rõ nghĩa thì vẫn để chữ.
 
 ## Ngoại lệ
@@ -27,7 +33,7 @@ Icon quen thuộc được nhận ra nhanh hơn đọc chữ, nhất là khi l�
 - Nút xoá chỉ icon vẫn màu đỏ và vẫn phải qua dialog xác nhận.
 
 ## Cách kiểm
-- Đi qua mọi nút và tiêu đề section/card: có icon chưa? Nếu không, có phải vì không có icon rõ nghĩa không?
+- Đi qua mọi nút, mục menu, tab và tiêu đề section/card: có icon chưa? Nếu không, có phải vì không có icon rõ nghĩa không?
 - Mọi nút chỉ có icon có `aria-label` (nói rõ hành động + đối tượng) và `title`.
 - CTA chính của mỗi trang có chữ. Chú giải biểu đồ có chữ.
 
@@ -50,7 +56,15 @@ const ICON = {
   edit: "M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4",
   trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
   plus: "M12 5v14M5 12h14",
+  clock: "M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
+  check: "M5 12l5 5 9-10",
+  file: "M7 3h7l4 4v14H7zM14 3v4h4",
 };
+const TABS = [
+  { id: "scheduled", label: "Sắp đăng", icon: ICON.clock },
+  { id: "published", label: "Đã đăng", icon: ICON.check },
+  { id: "drafts", label: "Nháp", icon: ICON.file },
+];
 
 function Icon({ d, size = 16 }: { d: string; size?: number }) {
   return (
@@ -68,12 +82,22 @@ const ghost = { border: 0, background: "none", cursor: "pointer", font: "inherit
 
 function Screen({ iconFirst }: { iconFirst: boolean }) {
   return (
-    <div style={{ padding: 16, display: "grid", gap: 8, alignContent: "start" }}>
+    <div style={{ padding: 12, display: "grid", gap: 6, alignContent: "start" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         {iconFirst && <Icon d={ICON.calendar} />}
         <strong style={{ fontSize: 15 }}>Bài sắp đăng</strong>
         {/* Không có icon rõ nghĩa cho "Xem tất cả" → cả hai bản đều để chữ */}
         <a href="#" onClick={(e) => e.preventDefault()} style={{ marginLeft: "auto", fontSize: 13, color: "var(--k-fg)" }}>Xem tất cả</a>
+      </div>
+      {/* Tab: icon đứng trước chữ, giữ cả chữ */}
+      <div role="tablist" aria-label="Trạng thái bài" style={{ display: "flex", gap: 4, borderBottom: "1px solid var(--k-line)" }}>
+        {TABS.map((t, i) => (
+          <button key={t.id} type="button" role="tab" aria-selected={i === 0}
+            style={{ ...ghost, gap: 5, padding: "4px 8px", borderRadius: 0, fontSize: 13, color: "var(--k-fg)", fontWeight: i === 0 ? 700 : 400, borderBottom: `2px solid ${i === 0 ? "var(--k-fg)" : "transparent"}`, marginBottom: -1 }}>
+            {iconFirst && <Icon d={t.icon} size={14} />}
+            {t.label}
+          </button>
+        ))}
       </div>
       <ul className={k.list}>
         {POSTS.map((p) => (

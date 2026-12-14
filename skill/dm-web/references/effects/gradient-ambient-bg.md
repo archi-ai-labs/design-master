@@ -12,7 +12,7 @@ Thương hiệu & biểu cảm · subtle · cost high · a11y high
 
 - **Thông số:** Chu kỳ mỗi đốm 9-15s, khác nhau giữa các đốm. Đây là tốc độ vòng lặp nền, không phải transition UI; easing ease.standard với repeatType mirror (đi rồi về, không nhảy đầu vòng); 2-3 đốm radial-gradient, chỉ animate x/y/scale; KHÔNG animate filter blur; opacity 0.3-0.4; nút tạm dừng
 - **Reduced motion:** Nền tĩnh (giữ màu, bỏ chuyển động). Bắt buộc useReducedMotion.
-- **Liên quan:** `marquee-loop`, `parallax-layers`, `scroll-reveal`, `motion-has-purpose-and-respects-reduced`
+- **Liên quan:** `marquee-loop`, `parallax-layers`, `scroll-reveal`
 
 ## Là gì
 Vài đốm màu lớn, mềm mép trôi và phình rất chậm phía sau nội dung hero, tạo nền gradient "thở" liên tục.

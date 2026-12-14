@@ -1,13 +1,14 @@
 import { execFile } from "node:child_process";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 /**
  * API duyệt (chỉ chạy ở dev server). Quyết định nằm trong file nguồn, commit/diff được.
- *   POST /__review   {id, status, note?}  → ghi status (+ review_note nếu có) vào frontmatter catalog/{effects,rules}/<id>.md
- *   POST /__feedback {op:"add", entry} | {op:"remove", at}  → thêm / gỡ góp ý trong catalog/web/feedback.json
+ *   POST /__review   {id, status, note?}  → ghi status (+ review_note nếu có) vào frontmatter catalog/<dir>/{effects,rules}/<id>.md
+ *   POST /__feedback {op:"add", entry} | {op:"remove", at}  → thêm / gỡ góp ý trong catalog/<dir>/feedback.json
+ *   (<dir> = thư mục sản phẩm chứa mục đó; id không trùng giữa các sản phẩm, validate kiểm)
  *   POST /__reports  {id, status}         → nhận xử lý / bỏ qua / trả về mới một góp ý từ dự án (catalog/web/reports-state.json)
  *   POST /__reports-pull                  → kéo góp ý từ GitHub Issues (scripts/report.mjs pull); cũng tự chạy khi mở dev server ở máy chủ thư viện
  * Sau mỗi lần ghi, sinh lại skill (quy tắc đề xuất chỉ vào skill khi đã duyệt).
@@ -24,6 +25,12 @@ function rebuildSkill(root: string) {
 }
 
 const STATUSES = ["draft", "approved", "rejected", "changes"];
+/** Thư mục sản phẩm trong catalog/ (có rules/ hoặc effects/) */
+const productDirs = (root: string) => readdirSync(join(root, "catalog"), { withFileTypes: true })
+  .filter((d) => d.isDirectory() && (existsSync(join(root, "catalog", d.name, "rules")) || existsSync(join(root, "catalog", d.name, "effects"))))
+  .map((d) => d.name);
+/** Sản phẩm chứa mục <kind>/<id>.md */
+const dirOf = (root: string, kind: string, id: string) => productDirs(root).find((d) => existsSync(join(root, "catalog", d, kind, `${id}.md`)));
 const ID = /^[a-z0-9-]+$/;
 
 type Handler = (body: Record<string, unknown>, root: string) => void;
@@ -44,30 +51,44 @@ function post(path: string, handle: Handler) {
 
 const review: Handler = ({ id, status, note }, root) => {
   if (typeof id !== "string" || !ID.test(id) || !STATUSES.includes(String(status))) throw new Error("bad input");
-  const file = ["catalog/web/effects", "catalog/web/rules"].map((d) => join(root, d, `${id}.md`)).find(existsSync);
+  const file = productDirs(root).flatMap((d) => ["effects", "rules"].map((k) => join(root, "catalog", d, k, `${id}.md`))).find(existsSync);
   if (!file) throw new Error("not found");
   let next = readFileSync(file, "utf8").replace(/^status:.*$/m, `status: ${status}`);
   if (typeof note === "string") next = next.replace(/^review_note:.*$/m, `review_note: ${JSON.stringify(note.slice(0, 500))}`);
   writeFileSync(file, next);
+  // Duyệt một quy tắc gộp là duyệt luôn phần bên trong còn nháp (chúng không có trang riêng để duyệt)
+  if (status === "approved") for (const p of next.match(/^parts: \[(.*)\]$/m)?.[1].split(", ") ?? []) {
+    const f = join(file, "..", `${p}.md`);
+    if (ID.test(p) && existsSync(f)) writeFileSync(f, readFileSync(f, "utf8").replace(/^status: draft$/m, "status: approved"));
+  }
   rebuildSkill(root);
 };
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
+const fbFile = (root: string, dir: string) => join(root, "catalog", dir, "feedback.json");
+const fbRead = (file: string) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { items: [] }) as { items: Record<string, unknown>[] };
 const feedback: Handler = ({ op, entry, at }, root) => {
-  const file = join(root, "catalog/web/feedback.json");
-  const data = JSON.parse(readFileSync(file, "utf8")) as { items: Record<string, unknown>[] };
   if (op === "add") {
     const e = entry as Record<string, unknown>;
     if (typeof e?.id !== "string" || !ID.test(e.id) || !["effects", "rules"].includes(String(e.kind))) throw new Error("bad entry");
-    if (!existsSync(join(root, "catalog/web", String(e.kind), `${e.id}.md`))) throw new Error("not found");
+    const dir = dirOf(root, String(e.kind), e.id);
+    if (!dir) throw new Error("not found");
+    const file = fbFile(root, dir);
+    const data = fbRead(file);
     const reasons = Array.isArray(e.reasons) ? e.reasons.filter((r): r is string => typeof r === "string").slice(0, 10).map((r) => r.slice(0, 80)) : [];
     const clean = { id: e.id, kind: e.kind, part: str(e.part, 80), reasons, note: str(e.note, 1000), at: str(e.at, 40) || new Date().toISOString() };
     if (!clean.reasons.length && !clean.note.trim()) throw new Error("góp ý trống");
     data.items.push(clean);
+    writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
   } else if (op === "remove") {
-    data.items = data.items.filter((x) => x.at !== at);
+    for (const dir of productDirs(root)) {
+      const file = fbFile(root, dir);
+      if (!existsSync(file)) continue;
+      const data = fbRead(file);
+      const kept = data.items.filter((x) => x.at !== at);
+      if (kept.length !== data.items.length) writeFileSync(file, JSON.stringify({ ...data, items: kept }, null, 2) + "\n");
+    }
   } else throw new Error("bad op");
-  writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
 };
 
 const REPORT_ID = /^r-[a-z0-9]+-[a-z0-9]+$/;

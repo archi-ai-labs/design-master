@@ -10,7 +10,7 @@ origin: user
 components: [card, badge]
 interaction: static
 demo: true
-related: [aligned-form-grid, hide-empty-sections]
+related: [aligned-form-grid]
 status: approved
 review_note: ""
 sources:

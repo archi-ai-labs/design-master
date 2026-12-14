@@ -9,6 +9,7 @@ Người dùng: “tôi cần thêm chế độ khảo sát tư vấn thay vì a
 
 - **Liên quan:** `mock-options-on-reject`
 
+
 ## Quy tắc
 - Mặc định là **làm luôn**: sửa thẳng theo quy tắc, xong liệt kê những gì đã đổi kèm id quy tắc.
 - **Chế độ tư vấn** khi: người dùng gọi `/dm-web review <việc>`; hoặc nói "tư vấn", "khảo sát", "review"; hoặc `DESIGN.md` của dự án có dòng `Chế độ mặc định: tư vấn`. Trong chế độ này chưa đụng vào code. Người dùng nói "làm luôn", "sửa luôn" thì quay về làm luôn dù DESIGN.md đặt tư vấn.

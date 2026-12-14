@@ -8,8 +8,14 @@ hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR:-$HOME/.claude/skills/dm-web}/scripts/nudge.mjs"'
           timeout: 5
+  PreToolUse:
+    - matcher: "Bash"
+      hooks:
+        - type: command
+          command: 'node "${CLAUDE_SKILL_DIR:-$HOME/.claude/skills/dm-web}/scripts/gate.mjs" mark'
+          timeout: 5
   PostToolUse:
-    - matcher: "Edit|Write|MultiEdit"
+    - matcher: "Edit|Write|MultiEdit|Bash"
       hooks:
         - type: command
           command: 'node "${CLAUDE_SKILL_DIR:-$HOME/.claude/skills/dm-web}/scripts/gate.mjs" post'
@@ -50,13 +56,13 @@ Không có tham số thì xét theo thứ tự, cái đầu tiên có thì thắ
 
 **Kiểm nhanh.** Chạy `lint-ui` (bước 3) trên phạm vi, rồi đọc code theo các quy tắc liên quan. Dự án có DESIGN.md thì đối chiếu từng dòng "Component dùng chung" với quy tắc liên quan (cột "Theo quy tắc", hoặc tự tìm nếu thiếu): component được ghi như chuẩn mà trái quy tắc là lỗi, ghi `DESIGN.md › <component>: <id quy tắc>: …`. In gọn, gom theo file: `src/Filter.tsx:12 custom-dropdown: dùng <select> gốc`; file sạch ghi `✓`. Không sửa, không làm trang HTML; cuối cùng hỏi có muốn làm luôn hay tư vấn không.
 
-**Lập DESIGN.md.** Quét CSS, Tailwind config, biến CSS, component dùng chung có sẵn; điền `references/templates/DESIGN.md` bằng giá trị thật đo được (không bịa token chưa có, chỗ chưa rõ ghi vào "Chưa rõ"). Mỗi component dùng chung: ghi id quy tắc nó phải theo và **chạy `lint-ui` + đọc "Cách kiểm" của các quy tắc đó trước khi ghi nó là chuẩn**; component trái quy tắc thì không ghi như chuẩn mà nêu trong "Chưa rõ" kèm id quy tắc, để người dùng quyết sửa hay ghi ngoại lệ. Hỏi người dùng loại hệ thống, nền tảng và chế độ mặc định nếu code không cho biết. Gửi bản nháp, người dùng duyệt rồi mới lưu ở gốc repo.
+**Lập DESIGN.md.** Quét CSS, Tailwind config, biến CSS, component dùng chung có sẵn; điền `references/templates/DESIGN.md` bằng giá trị thật đo được (không bịa token chưa có, chỗ chưa rõ ghi vào "Chưa rõ"). Mỗi component dùng chung: ghi id quy tắc nó phải theo và **chạy `lint-ui` + đọc "Cách kiểm" của các quy tắc đó trước khi ghi nó là chuẩn**; component trái quy tắc thì không ghi như chuẩn mà nêu trong "Chưa rõ" kèm id quy tắc, để người dùng quyết sửa hay ghi ngoại lệ. Hỏi người dùng loại hệ thống, nền tảng và chế độ mặc định nếu code không cho biết. Dự án chưa có logo và bảng màu: việc đầu tiên là đưa 2–3 hướng nhận diện để chọn (`brand-before-build`). Gửi bản nháp, người dùng duyệt rồi mới lưu ở gốc repo.
 
 **Làm luôn.** Sửa thẳng theo bước 1–3; xong liệt kê những gì đã đổi kèm id quy tắc.
 
 ### 1. Quy tắc UI (luôn làm, với mọi việc UI)
 1. **Đọc hết `references/RULES.md`** mỗi lần dựng, sửa hoặc review UI. `[cố định]` và `[bắt buộc]` không được bỏ qua (`[bắt buộc]` lệch được khi DESIGN.md ghi ngoại lệ); `[nên]` lệch được khi có lý do, và phải nói lý do.
-2. **Mở `references/rules/<id>.md`** cho các quy tắc chạm tới thứ đang làm: quy tắc đầy đủ, vì sao, Sai/Đúng, ngoại lệ, cách kiểm, code demo `Wrong`/`Right`. Code demo dùng `references/demo-kit.tsx` và `references/tokens.ts`; trong dự án thật thay bằng token của DESIGN.md.
+2. **Mở `references/rules/<id>.md`** cho các quy tắc chạm tới thứ đang làm (quy tắc gộp có đủ các phần, mỗi phần ghi rõ bắt buộc hay nên; code từng phần ở file được dẫn trong đó; DESIGN.md ghi ngoại lệ theo id phần thì chỉ phần đó được lệch). Dòng ghi _[kèm hiệu ứng …]_ thì làm luôn hiệu ứng đó, kể cả khi người dùng không nhắc tới chuyển động. File có: quy tắc đầy đủ, vì sao, Sai/Đúng, ngoại lệ, cách kiểm, code demo `Wrong`/`Right`. Code demo dùng `references/demo-kit.tsx` và `references/tokens.ts`; trong dự án thật thay bằng token của DESIGN.md.
 3. Dòng ghi _(câu chữ chưa duyệt)_ vẫn là quy tắc người dùng đặt ra, vẫn phải theo. Dòng có **⚠ Người dùng đang yêu cầu sửa…**: góp ý trích kèm thắng câu cũ.
 4. **Màn hình mới** (không phải sửa màn có sẵn): viết UI brief 5 dòng trước khi code, lặp lại trong câu trả lời cuối:
    ```ui-brief

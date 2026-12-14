@@ -7,6 +7,9 @@ Ngôn ngữ & chữ · Nội dung & chữ (content design) · nên
 
 - **Liên quan:** `vi-number-date-format`, `truncate-with-full-text`, `plain-words`, `keyboard-reachable`, `tooltip-delay`
 
+
+- **Nằm trong quy tắc gộp:** `local-formats`
+
 ## Quy tắc
 - **Việc đã xảy ra trong 7 ngày** (đăng lúc, sửa lúc, bình luận): ghi tương đối, "25 phút trước", "2 giờ trước", "Hôm qua", "3 ngày trước". Mốc 7 ngày là **tự chọn**, các nguồn không nêu số.
 - **Cũ hơn 7 ngày:** ghi ngày tuyệt đối `05/11/2026` theo `vi-number-date-format`.

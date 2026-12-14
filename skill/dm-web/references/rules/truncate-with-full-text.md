@@ -7,6 +7,9 @@ Ngôn ngữ & chữ · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `readable-line-length`, `reflow-320`, `keyboard-reachable`, `visible-focus`, `link-vs-button`, `tooltip-delay`
 
+
+- **Nằm trong quy tắc gộp:** `text-fits`
+
 ## Quy tắc
 - Tên dài trong danh sách, bảng, thẻ: cho xuống dòng, tối đa **2 dòng** (`display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden`, vì `line-clamp` chuẩn chưa chạy ở mọi trình duyệt). Chỉ cắt một dòng khi chỗ thật sự không đủ (ô bảng dày đặc, chip).
 - Cắt thì đặt dấu **…** đúng chỗ bị cắt, không để chữ bị xén ngang.

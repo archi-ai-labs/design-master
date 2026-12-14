@@ -7,6 +7,7 @@ Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guidelin
 
 - **Liên quan:** `reflow-320`, `limited-type-scale`, `spacing-scale`, `illustration-beside-text`
 
+
 ## Quy tắc
 - Áp dụng cho **đoạn văn để đọc**: mô tả, hướng dẫn, nội dung bài, thông báo nhiều câu.
 - Mỗi dòng khoảng **50–75 ký tự**, tính cả khoảng trắng (Baymard). Không quá **80 ký tự** (WCAG 1.4.8, mức AAA).

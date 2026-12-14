@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chọn góp ý từ các dự án</title>
+<!-- Claude: xử lý góp ý theo câu `rule` và `why` ở đây, không theo `suggestion` gốc trong reports.jsonl (nhiều mục đã thu hẹp hoặc gộp). -->
+<!-- Mở qua gallery (npm run dev): nút chọn ghi vào catalog/web/reports-state.json bằng POST /__reports -->
+<link rel="stylesheet" href="/gallery/kit.css" />
+<style>
+  :root { --ink: #111; --ink-2: #5c5c5c; --line: #d9d9d9; --wash: #f4f4f4; --warn: #8f5300; --warn-soft: #fdeccd; --good: #1b7a3a; --bad: #b3261e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 400 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 24px 140px; }
+  h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+  h2 { margin: 40px 0 4px; font-size: 20px; }
+  h3 { margin: 0; font-size: 17px; line-height: 1.35; }
+  .lead { margin: 4px 0 16px; color: var(--ink-2); max-width: 72ch; }
+  .item { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 16px; padding: 16px; }
+  .item.done { border-color: var(--ink); }
+  .rule { margin: 4px 0 0; max-width: 76ch; }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0 0; }
+  figure { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+  figcaption { display: flex; align-items: center; gap: 6px; min-height: 34px; font-weight: 700; font-size: 14px; }
+  .no { color: var(--bad); } .yes { color: var(--good); }
+  .play { margin-left: auto; border: 1px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); padding: 4px 10px; font-weight: 600; }
+  blockquote { margin: 10px 0 0; padding-left: 12px; border-left: 3px solid var(--line); color: var(--ink-2); max-width: 76ch; }
+  .why { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); max-width: 76ch; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 14px; }
+  .touch { font-size: 14px; color: var(--ink-2); margin-right: auto; }
+  .pick { display: flex; gap: 8px; }
+  .pick button, .bar button { min-height: 40px; border: 1px solid var(--ink); border-radius: 8px; background: #fff; padding: 6px 14px; font-weight: 600; }
+  .pick button[aria-pressed="true"], .bar .main { background: var(--ink); color: #fff; }
+  .bar { position: fixed; inset: auto 0 0; background: #fff; border-top: 1px solid var(--ink); padding-bottom: env(safe-area-inset-bottom); }
+  .bar > div { max-width: 1040px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  #count { margin-right: auto; }
+  #count b { color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 2px 10px; }
+  #err { color: var(--bad); flex-basis: 100%; margin: 0; } #err:empty { display: none; }
+  @media (max-width: 720px) { .cmp { grid-template-columns: minmax(0, 1fr); } .wrap { padding-inline: 16px; } .bar > div { padding-inline: 16px; } }
+
+  /* Hình minh hoạ: lớp .mk dùng chung nằm ở gallery/kit.css */
+  .mk { min-height: 96px; }
+  .mk .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+  .mk .dim { color: #5c5c5c; }
+  .mk .hex { width: 26px; height: 26px; display: inline-grid; place-items: center; background: #f5c518; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); flex: none; }
+  .mk .vs { display: flex; gap: 10px; justify-content: center; }
+  .mk .vf { position: relative; width: 112px; height: 190px; border-radius: 8px; background: #2b2f38; color: #fff; padding: 12px 10px; font-weight: 700; text-align: center; display: grid; place-items: center; overflow: hidden; flex: none; }
+  .mk .vf.sm { flex: 0 1 84px; min-width: 0; height: 148px; padding: 6px; font-size: 12px; }
+  .mk .lg { position: absolute; top: 8px; left: 0; right: 0; font-size: 11px; color: #f5c518; }
+  .mk .ui { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: #e9e9ec; color: #111; font-size: 11px; font-weight: 400; display: grid; place-items: end center; padding-bottom: 4px; }
+  .mk .sub { position: absolute; left: 6px; right: 6px; background: #000; font-size: 11px; padding: 2px; }
+  .mk .ph { width: 170px; height: 190px; margin: 0 auto; border: 2px solid #111; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .mk .toast { position: relative; overflow: hidden; padding: 10px 12px; font-size: 13px; margin: auto; }
+  .mk .tm { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #fff; transform-origin: left; }
+  .mk.on .tm { animation: drain 4s linear; }
+  .mk.on .cut { animation: gone 2.4s steps(1); }
+  .mk.on .soft { animation: fade 2.4s ease-out; }
+  .mk.on .rise { animation: rise .45s cubic-bezier(.2, 0, 0, 1) both; }
+  .mk.on .rise:nth-child(2) { animation-delay: .08s; } .mk.on .rise:nth-child(3) { animation-delay: .16s; }
+  .mk .spin { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #111; border-right-color: transparent; flex: none; }
+  .mk.on .spin { animation: spin 1s linear 3; }
+  .mk.on .wig { animation: wig .45s ease-in-out 6 alternate; }
+  .mk.on .wig:nth-child(even) { animation-delay: .15s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes wig { to { transform: translateY(-8px) rotate(8deg); } }
+  @keyframes drain { to { transform: scaleX(0); } }
+  @keyframes gone { 0%, 70% { opacity: 1; } 20% { opacity: 0; } }
+  @keyframes fade { 0%, 100% { opacity: 1; transform: none; } 12%, 60% { opacity: 0; transform: translateY(10px); } 76% { opacity: 1; transform: none; } }
+  @keyframes fade-only { 0%, 76%, 100% { opacity: 1; } 12%, 60% { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @media (prefers-reduced-motion: reduce) { .mk.on .soft { animation-name: fade-only; } .mk.on .rise, .mk.on .wig, .mk.on .spin { animation: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Chọn góp ý từ các dự án</h1>
+  <p class="lead"><span id="n"></span> góp ý gom còn <span id="total"></span> mục. Chọn xong, nói với Claude “xử lý góp ý theo trang report-triage”. Quy tắc bị sửa sẽ về Chờ duyệt để bạn xem lại.</p>
+  <div id="items"></div>
+</main>
+<div class="bar" role="region" aria-label="Kết quả chọn">
+  <div>
+    <span id="count" role="status"></span>
+    <button type="button" id="undo" hidden>Hoàn tác</button>
+    <button type="button" id="rest" class="main">Chọn theo đề xuất</button>
+    <p id="err" role="alert"></p>
+  </div>
+</div>
+
+<script>
+const GROUPS = {
+  rule: { title: "Nên thành quy tắc chung", lead: "Đề xuất: nhận. Áp được cho mọi dự án.", rec: "accepted", yes: "Nhận", no: "Bỏ qua", caps: ["Sai", "Đúng"] },
+  local: { title: "Nên để riêng Bee Center", lead: "Đề xuất: chỉ Bee Center. Mới có một dự án cần, và 6 mục đầu đã ghi trong DESIGN.md của dự án đó.", rec: "dismissed", yes: "Mọi dự án", no: "Chỉ Bee Center" },
+  tool: { title: "Sửa công cụ, không phải quy tắc", lead: "Đề xuất: sửa.", rec: "accepted", yes: "Sửa", no: "Bỏ qua" },
+};
+const frame = (text) => `<div class="vs"><div class="vf">${text}</div></div>`;
+const ITEMS = [
+  { g: "rule", ids: ["r-mx8z5e1a-b5dr", "r-mx8z5e3p-o42b"], name: "Chỗ trên màn hình dành cho thứ cần biết", touch: "Quy tắc mới",
+    rule: "Khối cao theo lượng nội dung. Trạng thái bình thường thì không cần báo.",
+    why: "Khác quy tắc “ẩn section trống” bạn đã loại: cái này nói về thứ có nội dung nhưng không ai cần đọc.",
+    w: `<div class="cd" style="min-height:112px;display:grid;align-content:center"><div class="hd">Khu học của Minh</div><div class="mu">Gói vẫn còn hạn</div></div><div class="ln">Bài hôm nay</div>`,
+    r: `<div class="rw"><b class="hd sp">Khu học của Minh</b><span class="bt">Học tiếp</span></div><div><div class="ln">Bài hôm nay</div><div class="ln">Bài đã học</div><div class="ln">Phiếu in</div></div>` },
+  { g: "rule", ids: ["r-mx8z5e2i-m2po"], name: "Nhãn ngắn nằm gọn một dòng", touch: "Sửa: Chữ vừa khung",
+    rule: "Tên, nhãn do mình viết không rớt một hai từ xuống dòng dưới. Không vừa thì viết ngắn lại.",
+    why: "Bạn đã loại cách tự cân dòng bằng CSS. Cách này sửa câu chữ. Tiêu đề dài vẫn được xuống dòng.",
+    w: `<div class="cd" style="width:190px"><div class="hd">Gói đồng hành sáu<br>tháng</div><div class="mu">Có người kèm riêng</div></div>`,
+    r: `<div class="cd" style="width:190px"><div class="hd">Gói 6 tháng</div><div class="mu">Có người kèm riêng</div></div>` },
+  { g: "rule", ids: ["r-mx8z5e8j-dihx"], name: "Xong việc thì màu xanh lá", touch: "Quy tắc mới, cạnh “Đỏ chỉ cho lỗi”",
+    rule: "Việc đã xong dùng xanh lá kèm dấu tích, không dùng màu thương hiệu.",
+    w: `<div><div class="ln"><span class="sp">Bài 1</span><span class="tg" style="background:#f5c518">Đã học</span></div><div class="ln"><span class="sp">Bài 2</span><span class="tg" style="background:#f5c518">Đang học</span></div></div>`,
+    r: `<div><div class="ln"><span class="sp">Bài 1</span><b class="ok">✓ Đã học</b></div><div class="ln"><span class="sp">Bài 2</span><span class="tg">Đang học</span></div></div>` },
+  { g: "rule", ids: ["r-mx8z5eb5-tumm"], name: "Mục bị khoá nằm dưới, nhạt hơn", touch: "Sửa: Nút khoá nói vì sao",
+    rule: "Trong danh sách, mục mở được luôn đứng trên mục bị khoá.",
+    why: "Danh sách học theo thứ tự thì giữ nguyên thứ tự.",
+    w: `<div><div class="ln"><b>Phiếu tập đọc</b></div><div class="ln"><b class="sp">Video mẫu</b>Khoá</div><div class="ln"><b>Thẻ chữ</b></div><div class="ln"><b class="sp">Truyện tranh</b>Khoá</div></div>`,
+    r: `<div><div class="ln"><b>Phiếu tập đọc</b></div><div class="ln"><b>Thẻ chữ</b></div><div class="ln dim"><span class="sp">Video mẫu</span>Khoá</div><div class="ln dim"><span class="sp">Truyện tranh</span>Khoá</div></div>` },
+  { g: "rule", ids: ["r-mx8z5ej7-tgwp"], name: "Logo trong app về trang đầu của app", touch: "Sửa: Link home khác mục menu",
+    rule: "Đã đăng nhập thì bấm logo về trang đầu khu đang ở, không văng ra trang giới thiệu.",
+    w: `<div class="rw"><span class="b2">Bee Center</span><span class="mu">bấm vào</span></div><div class="cd"><div class="hd">Học đọc cùng Bee Center</div><div class="mu">Trang giới thiệu cho khách</div></div><div class="mu">Tưởng mình bị đăng xuất.</div>`,
+    r: `<div class="rw"><span class="b2">Bee Center · Khu thành viên</span><span class="mu">bấm vào</span></div><div class="cd"><div class="hd">Bài hôm nay</div><div class="mu">Trang đầu khu thành viên</div></div>` },
+  { g: "rule", ids: ["r-mx7gtn5w-xdgn"], name: "Thông báo tự tắt có vạch thời gian", touch: "Sửa: Thành công tự tắt, lỗi ở lại", play: true,
+    rule: "Nhìn là biết thông báo còn bao lâu. Rê chuột vào thì dừng đếm.",
+    w: `<div class="bb toast">✓ Đã duyệt bài &nbsp; <u>Hoàn tác</u></div>`,
+    r: `<div class="bb toast">✓ Đã duyệt bài &nbsp; <u>Hoàn tác</u><i class="tm"></i></div>` },
+  { g: "rule", ids: ["r-mx8z5e63-lp6w"], name: "Tự hiện, tự mất đều phải mượt", touch: "Sửa: Chuyển động có mục đích (cố định)", play: true,
+    rule: "Thẻ gợi ý, thanh nổi, thông báo có chuyển động cả lúc vào lẫn lúc ra.",
+    why: "Chỉ thêm yêu cầu, không nới quy tắc trợ năng. Máy bật giảm chuyển động thì chỉ đổi độ mờ.",
+    w: `<span class="sk" style="height:12px"></span><span class="sk" style="height:12px;width:80%"></span><div class="cd cut" style="margin-top:auto"><b>Đọc tiếp</b><div class="mu">Dạy con ghép vần</div></div>`,
+    r: `<span class="sk" style="height:12px"></span><span class="sk" style="height:12px;width:80%"></span><div class="cd soft" style="margin-top:auto"><b>Đọc tiếp</b><div class="mu">Dạy con ghép vần</div></div>` },
+  { g: "rule", ids: ["r-mx6yvqdd-8eid"], name: "Trang giới thiệu đừng đứng im", touch: "Sửa: hướng dẫn chuyển động cho trang marketing", play: true,
+    rule: "Minh hoạ và thẻ ở đầu trang giới thiệu hiện lần lượt một lần. Chữ chính hiện ngay.",
+    why: "Góp ý xin đặt mức tối thiểu. Tôi chỉ nhận phần này, vì mỗi chuyển động vẫn cần có lý do.",
+    w: `<div class="hd">Con tự đọc mỗi ngày</div><div class="g3"><div class="cd">Nghe</div><div class="cd">Ghép</div><div class="cd">Đọc</div></div>`,
+    r: `<div class="hd">Con tự đọc mỗi ngày</div><div class="g3"><div class="cd rise">Nghe</div><div class="cd rise">Ghép</div><div class="cd rise">Đọc</div></div>` },
+  { g: "rule", ids: ["r-mx8z5ery-eldf"], name: "Đường dẫn trang không lặp tên trang", touch: "Sửa: Breadcrumb một hàng rõ ràng",
+    rule: "Tiêu đề nằm ngay dưới thì đường dẫn chỉ ghi các trang cha.",
+    why: "Vẫn gạch chân link cha để biết bấm được; góp ý muốn bỏ gạch chân.",
+    w: `<div>‹ <u>Lớp học</u> &gt; <u>Tập đọc</u> &gt; <b>Ghép vần</b></div><div class="hd" style="font-size:20px">Ghép vần</div>`,
+    r: `<div>‹ <u>Lớp học</u> &gt; <u>Tập đọc</u></div><div class="hd" style="font-size:20px">Ghép vần</div>` },
+  { g: "rule", ids: ["r-mx8z5epo-zj0n"], name: "Blog, thư viện cũng cần phân loại", touch: "Sửa: Danh sách có tìm, lọc, sắp xếp",
+    rule: "Danh sách cho người đọc có phân loại nhìn là thấy, có ô tìm, cuối bài có bài liên quan.",
+    w: `<div class="g3"><div class="cd">Bài viết</div><div class="cd">Bài viết</div><div class="cd">Bài viết</div><div class="cd">Bài viết</div><div class="cd">Bài viết</div><div class="cd">Bài viết</div></div>`,
+    r: `<div class="rw"><span class="in sp mu">⌕ VD: ghép vần</span></div><div class="rw"><span class="tg" style="background:#111;color:#fff">Tất cả</span><span class="tg">Tập đọc</span><span class="tg">Mẹo ở nhà</span></div><div><div class="ln"><span class="sp">Dạy con ghép vần</span><span class="mu">Tập đọc</span></div><div class="ln"><span class="sp">Góc học gọn gàng</span><span class="mu">Mẹo ở nhà</span></div></div>` },
+  { g: "rule", ids: ["r-mx8z5eva-s3gl"], name: "Trang đầu của app nói giờ làm gì", touch: "Quy tắc mới",
+    rule: "Việc nên làm kèm lý do đứng trước, rồi tới số liệu, rồi danh sách.",
+    why: "Tôi bỏ phần “đổ sẵn dữ liệu mẫu”: đó là cách trình bản thử, không phải quy tắc giao diện.",
+    w: `<div class="hd">Chào Lan</div><div class="g3"><span class="sk" style="height:54px"></span><span class="sk" style="height:54px"></span><span class="sk" style="height:54px"></span></div><div class="mu">Giờ làm gì?</div>`,
+    r: `<div class="cd"><div class="rw"><div class="sp"><b>Duyệt bài đang chờ</b><div class="mu">Chiều nay tới giờ đăng</div></div><span class="bt">Duyệt</span></div></div><div class="g3"><span class="sk" style="height:34px"></span><span class="sk" style="height:34px"></span><span class="sk" style="height:34px"></span></div><div class="ln">Bài mới nhất</div>` },
+  { g: "rule", ids: ["r-mx8z5end-8wwi", "r-mx8z5ewe-pqfr"], name: "Trang giới thiệu: nói bằng hình, có nút ngay đó", touch: "Quy tắc mới",
+    rule: "Mỗi ý một hình và vài chữ (1). Thuyết phục xong thì có nút hành động tại chỗ (2).",
+    w: `<div class="hd">Mỗi ngày diễn ra thế nào</div><span class="sk" style="height:10px"></span><span class="sk" style="height:10px"></span><span class="sk" style="height:10px;width:90%"></span><span class="sk" style="height:10px"></span><span class="sk" style="height:10px;width:60%"></span>`,
+    r: `<div class="rw"><span class="hd sp">Mỗi ngày diễn ra thế nào</span><i class="nn">1</i></div><div class="g3"><div class="cd"><div style="font-size:24px">🎧</div>Nghe</div><div class="cd"><div style="font-size:24px">🧩</div>Ghép</div><div class="cd"><div style="font-size:24px">📖</div>Đọc</div></div><div class="rw"><span class="bt">Học thử</span><i class="nn">2</i></div>` },
+  { g: "rule", ids: ["r-mx8z5et3-2mdt"], name: "Trang giới thiệu: bớt icon ở tiêu đề", touch: "Sửa: Dùng icon",
+    rule: "Tiêu đề phần chỉ có icon khi icon đó trùng một mục trên menu. App làm việc giữ như cũ.",
+    w: `<div class="rw"><span class="hex">★</span><b class="hd">Vì sao chọn chúng tôi</b></div><div class="rw"><span class="hex">♥</span><b class="hd">Phụ huynh nói gì</b></div><div class="rw"><span class="hex">?</span><b class="hd">Hỏi đáp</b></div>`,
+    r: `<b class="hd">Vì sao chọn chúng tôi</b><b class="hd">Phụ huynh nói gì</b><b class="hd">Hỏi đáp</b>` },
+  { g: "rule", ids: ["r-mx8z5em8-iohd"], name: "Màn ít nội dung có nền thương hiệu mờ", touch: "Quy tắc mới",
+    rule: "Trang đăng nhập, đầu trang lớn có hoạ tiết mờ phía sau. Thẻ và nút vẫn nền đặc.",
+    why: "Hình lục giác là của Bee Center. Dự án khác dùng hoạ tiết của mình. Không áp cho màn làm việc.",
+    w: `<div class="cd" style="margin:auto;width:190px;background:#fff"><b>Đăng nhập</b><div class="in mu" style="margin:8px 0">VD: lan@email.com</div><span class="bt">Đăng nhập</span></div>`,
+    r: `<div style="margin:-12px;flex:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,transparent 9px,#f3e3a6 9px 10px,transparent 10px) 0 0/28px 28px,#fffaf0"><div class="cd" style="width:190px;background:#fff"><b>Đăng nhập</b><div class="in mu" style="margin:8px 0">VD: lan@email.com</div><span class="bt">Đăng nhập</span></div></div>` },
+  { g: "rule", ids: ["r-mx8z5eu7-rxfs", "r-mx8z5fck-fkmw", "r-mxbplo03-9d3y"], name: "Vẽ tay là tuỳ chọn, đã chọn thì đổi hết", touch: "Sửa: Cùng nội dung, cùng cách thể hiện. Thêm quy tắc cho video",
+    rule: "Vẽ tay hợp phần công khai của sản phẩm cho trẻ em, marketing. Đã chọn thì tranh, icon, nút, ảnh bài viết và video cùng một kiểu.",
+    why: "Góp ý mới thu hẹp lại: khu đăng nhập, quản trị vẫn nét sạch; chữ thân bài giữ font dễ đọc.",
+    w: `<div class="g3"><div><div style="height:84px;display:grid;place-items:center;font-size:38px;border-radius:8px;background:#f5c518">☻</div>Tranh</div><div><div style="height:84px;display:grid;place-items:center;font-size:38px;border-radius:8px;background:linear-gradient(135deg,#7b5cff,#37c8ff)">😀</div>Bài viết</div><div><div style="height:84px;display:grid;place-items:center;font-size:38px;border-radius:8px;border:2px dashed #111">☺</div>Video</div></div>`,
+    r: `<div class="g3"><div><div style="height:84px;display:grid;place-items:center;font-size:38px;border-radius:8px;border:2px dashed #111">☺</div>Tranh</div><div><div style="height:84px;display:grid;place-items:center;font-size:38px;border-radius:8px;border:2px dashed #111">☺</div>Bài viết</div><div><div style="height:84px;display:grid;place-items:center;font-size:38px;border-radius:8px;border:2px dashed #111">☺</div>Video</div></div>` },
+  { g: "rule", ids: ["r-mx9vju0m-r2k3"], name: "Chữ trên hình hợp với tranh", touch: "Quy tắc mới",
+    rule: "Chữ trên ảnh bìa, banner, video cùng phong cách với tranh. Nét viết tay phải trơn, không run.",
+    why: "Tự vẽ font chỉ khi font có sẵn không hợp hoặc thiếu dấu tiếng Việt. Chữ thân bài vẫn giữ font dễ đọc.",
+    w: `<div style="height:110px;display:grid;place-items:end center;padding-bottom:8px;border:2px dashed #111;border-radius:8px;font-size:20px;line-height:1.2;text-align:center;font-weight:800">☺<br>Học đọc mỗi ngày</div>`,
+    r: `<div style="height:110px;display:grid;place-items:end center;padding-bottom:8px;border:2px dashed #111;border-radius:8px;font-size:20px;line-height:1.2;text-align:center;font-family:&quot;Bradley Hand&quot;,&quot;Segoe Print&quot;,cursive;font-weight:700">☺<br>Học đọc mỗi ngày</div>` },
+  { g: "rule", ids: ["r-mxbpjfz9-99ef"], name: "Chờ tải: một icon nhỏ, một chuyển động", touch: "Sửa: Phản hồi khi tải. Thư viện chưa có hiệu ứng “logo tự vẽ”", play: true,
+    rule: "Chỉ báo đang tải mang hình thương hiệu là một icon nhỏ (ưu tiên logo) với một chuyển động lặp. Không dùng tranh hay linh vật.",
+    w: `<div class="vs" style="margin:auto;font-size:30px"><span class="wig">🐝</span><span class="wig">🍯</span><span class="wig">⬡</span><span class="wig">⬡</span></div><div class="mu" style="text-align:center">Đang tải…</div>`,
+    r: `<div class="rw" style="margin:auto"><span class="spin"></span><span class="mu">Đang tải…</span></div>` },
+  { g: "rule", ids: ["r-mx67pdb5-rmho"], name: "Chốt logo và tông màu trước khi dựng", touch: "Quy tắc mới. Trùng issue GitHub số 2",
+    rule: "Dự án chưa có logo, bảng màu thì đưa 2–3 hướng để chọn trước, rồi mới làm giao diện.", quote: "thống nhất logo + tone màu trước khi làm việc" },
+  { g: "rule", ids: ["r-mx8z5eyk-rgjy", "r-mx8z5ezp-dte8", "r-mxbpjg0c-rdqi"], name: "Làm đúng lời sửa, ngay lần đầu", touch: "Sửa: Bị từ chối thì đưa phương án. Thêm quy tắc mới",
+    rule: "Bị chê về nội dung hay cách thể hiện cũng phải đưa 2–3 phương án khác hướng, luôn có một bản đơn giản nhất. Được bảo bỏ một thứ thì gỡ hết đúng thứ đó, giữ phần bên cạnh.", quote: "Tôi bảo bỏ học cùng con chứ có bảo bỏ phần học ở trên avatar đâu" },
+  { g: "rule", ids: ["r-mx8z5f3g-498w", "r-mx8z5fbe-ne69"], name: "Video: câu mở phải gây tò mò", touch: "Sửa: Mở bằng câu gây chú ý",
+    rule: "Nói điều ngược với thói quen người xem, nhưng không ngược với thứ mình đang bán.",
+    w: frame("Con chơi thẻ chữ mỗi tối"), r: frame("Đừng bắt con ngồi học thật lâu") },
+  { g: "rule", ids: ["r-mx8z5f4u-nknd"], name: "Video: có logo ngay từ câu mở", touch: "Sửa: Logo ở cảnh mở và kết",
+    rule: "Video mở bằng câu gây chú ý thì logo hiện từ khung đầu tới hết cảnh tên bài.",
+    w: `<div class="vs"><div class="vf sm">Câu mở</div><div class="vf sm"><span class="lg">BEE CENTER</span>Tên bài</div><div class="vf sm">Nội dung</div></div>`,
+    r: `<div class="vs"><div class="vf sm"><span class="lg">BEE CENTER</span>Câu mở</div><div class="vf sm"><span class="lg">BEE CENTER</span>Tên bài</div><div class="vf sm">Nội dung</div></div>` },
+  { g: "rule", ids: ["r-mx8z5f67-ribg"], name: "Video dọc: phụ đề không bị nút che", touch: "Quy tắc mới",
+    rule: "Chữ nằm ngoài vùng nút của Reels, Shorts, TikTok, nhưng không đẩy cao quá mức cần.",
+    why: "Số đo trong góp ý lấy từ một video. Tôi sẽ đối chiếu với từng nền tảng khi viết quy tắc.",
+    w: `<div class="vs"><div class="vf"><span class="sub" style="bottom:17%">Con đọc được rồi</span><span class="ui">nút của ứng dụng</span></div></div>`,
+    r: `<div class="vs"><div class="vf"><span class="sub" style="bottom:26%">Con đọc được rồi</span><span class="ui">nút của ứng dụng</span></div></div>` },
+  { g: "rule", ids: ["r-mx8z5f7l-98qf", "r-mx8z5f8r-4lyq"], name: "Video: ngắn nhưng phải trọn ý", touch: "Sửa: Giới hạn chữ trên hình, Lời đọc câu ngắn",
+    rule: "Chữ trên hình là cụm từ người ta vẫn nói. Lời đọc đủ làm gì và vì sao.",
+    w: frame("Bớt đồ trên bàn"), r: frame("Dọn bớt đồ trên bàn") },
+
+  { g: "local", ids: ["r-mx8z5e4w-54ro"], name: "Điện thoại dùng thanh menu dưới đáy", touch: "Trái với: Menu chính dọc bên trái",
+    rule: "Màn vừa thì phần mở thêm là dropdown nhỏ. Máy tính vẫn giữ menu dọc.", caps: ["Quy tắc chung", "Bee Center"],
+    why: "Bạn vừa duyệt quy tắc chung hôm nay. Muốn mọi dự án dùng thanh dưới đáy thì chọn Mọi dự án.",
+    w: `<div class="ph"><div class="rw"><b class="sp">Hôm nay</b><span class="b2" style="padding:3px 8px">☰ Menu</span></div><span class="sk" style="height:60px"></span></div>`,
+    r: `<div class="ph"><b>Hôm nay</b><span class="sk" style="height:60px"></span><div class="g3" style="margin-top:auto;border-top:1px solid #cfcfcf;padding-top:6px;font-size:12px"><span>⌂<br>Học</span><span>☆<br>Tài liệu</span><span>⋯<br>Thêm</span></div></div>` },
+  { g: "local", ids: ["r-mx8z5e7d-s60c"], name: "Thang cỡ chữ nhỏ hơn", touch: "Chưa có thang chung",
+    rule: "Chữ thường 15 px ở trang công khai, 13 px trong app.", caps: ["Bản đầu", "Bee Center"],
+    why: "13 px là nhỏ với nhiều người đọc, nên chưa vội làm mặc định.",
+    w: `<div style="font-size:26px;font-weight:700;line-height:1.2">Bài hôm nay</div><div style="font-size:17px">Con nghe rồi ghép vần cùng ba mẹ.</div>`,
+    r: `<div style="font-size:20px;font-weight:700;line-height:1.2">Bài hôm nay</div><div style="font-size:13px">Con nghe rồi ghép vần cùng ba mẹ.</div>` },
+  { g: "local", ids: ["r-mx8z5eoj-6xsp"], name: "Bảng so sánh gói vẽ bằng nét chì", touch: "Chưa có quy tắc cho trang giá",
+    rule: "Gói cao nhìn là thấy cao hơn. Ô không có thì để trống.", caps: ["Bản đầu", "Bee Center"],
+    w: `<table><tr><th></th><th>Cơ bản</th><th>Đồng hành</th></tr><tr><td>Phiếu in</td><td>✓</td><td>✓</td></tr><tr><td>Kèm riêng</td><td>–</td><td>✓</td></tr></table>`,
+    r: `<table><tr><th></th><th>Cơ bản</th><th style="background:#fdeccd">Đồng hành</th></tr><tr><td>Phiếu in</td><td class="ok">☑</td><td class="ok" style="background:#fff8ea">☑</td></tr><tr><td>Kèm riêng</td><td></td><td class="ok" style="background:#fff8ea">☑</td></tr></table>` },
+  { g: "local", ids: ["r-mx8z5eqt-bb07"], name: "Ô tìm tự gõ ví dụ, không có chữ “VD:”", touch: "Trái với: Placeholder bắt đầu bằng VD:",
+    rule: "Chỉ áp cho ô tìm lớn ở đầu trang.", caps: ["Quy tắc chung", "Bee Center"],
+    w: `<span class="in mu" style="margin:auto 0">⌕ VD: dạy con ghép vần</span>`, r: `<span class="in mu" style="margin:auto 0">⌕ dạy con ghép v|</span>` },
+  { g: "local", ids: ["r-mx8z5el2-l9ig"], name: "Nhân sự và khách đăng nhập hai cổng riêng", touch: "Chưa có quy tắc",
+    rule: "Đây là quyết định về sản phẩm hơn là về giao diện.", quote: "Admin và User đi cùng 1 cổng tôi thấy k hợp lý" },
+  { g: "local", ids: ["r-mx8z5exf-fi4z"], name: "Hướng dẫn người mới bằng video và từng bước", touch: "Chưa có quy tắc",
+    rule: "Hợp với app cho người không rành công nghệ, không phải app nào cũng cần.", quote: "Có cả video và hướng dẫn trực tiếp với người mới / admin thì k cần bật hướng dẫn luôn" },
+  { g: "local", ids: ["r-mx8z5fa6-d8ac"], name: "Video mẹo theo cặp “Đừng… Hãy thử…”", touch: "Chưa có quy tắc",
+    rule: "Nên ghi vào series.md của loạt video đó. Tôi chưa thấy ghi trong DESIGN.md.", quote: "Người ta thích xem kiểu so sánh không nên làm và nên làm thế nào hơn" },
+
+  { g: "tool", ids: ["r-mx8z5f24-xs66"], name: "Góp ý về video bị lạc", touch: "scripts/report.mjs, scripts/validate.ts",
+    rule: "Góp ý video được ghi vào một file mà gallery không đọc. Cùng gốc với 4 cảnh báo sai khi chạy kiểm tra." },
+  { g: "tool", ids: ["r-mx8yj6tb-hgu4", "r-mx8z5f0x-rvbr"], name: "Kiểm cả file sửa bằng lệnh, nhắc gửi góp ý", touch: "scripts/gate.mjs",
+    rule: "File giao diện sửa bằng lệnh đang không được kiểm. Cuối việc cũng chưa có gì nhắc gửi lời sửa của bạn về thư viện." },
+];
+
+const $ = (id) => document.getElementById(id);
+const status = {}; // id góp ý → "accepted" | "dismissed"
+const UNDO = "report-triage-undo";
+const of = (it) => (it.ids.every((id) => status[id] === status[it.ids[0]]) ? status[it.ids[0]] : undefined);
+const open = () => ITEMS.filter((it) => !of(it));
+
+$("total").textContent = ITEMS.length;
+$("n").textContent = ITEMS.flatMap((it) => it.ids).length;
+$("items").innerHTML = Object.entries(GROUPS).map(([g, G]) => `<section aria-labelledby="g-${g}"><h2 id="g-${g}">${G.title}</h2><p class="lead">${G.lead}</p>` +
+  ITEMS.map((it, i) => {
+    if (it.g !== g) return "";
+    const caps = it.caps ?? G.caps;
+    const cap = (k) => (it.caps ? caps[k] : k ? `<span aria-hidden="true">✓</span> ${caps[1]}` : `<span aria-hidden="true">✕</span> ${caps[0]}`);
+    return `<article class="item" data-i="${i}" aria-labelledby="t-${i}">
+      <h3 id="t-${i}">${i + 1}. ${it.name}</h3>
+      <p class="rule">${it.rule}</p>
+      ${it.quote ? `<blockquote>“${it.quote}”</blockquote>` : ""}
+      ${it.w ? `<div class="cmp">
+        <figure><figcaption class="${it.caps ? "" : "no"}">${cap(0)}</figcaption><div class="mk">${it.w}</div></figure>
+        <figure><figcaption class="${it.caps ? "" : "yes"}">${cap(1)}${it.play ? `<button type="button" class="play">Chạy thử</button>` : ""}</figcaption><div class="mk">${it.r}</div></figure>
+      </div>` : ""}
+      ${it.why ? `<p class="why">${it.why}</p>` : ""}
+      <div class="foot"><span class="touch">${it.touch}</span>
+        <div class="pick" role="group" aria-label="Chọn cho mục ${i + 1}">
+          <button type="button" data-s="accepted" aria-pressed="false">${G.yes}</button>
+          <button type="button" data-s="dismissed" aria-pressed="false">${G.no}</button>
+        </div></div>
+    </article>`;
+  }).join("") + `</section>`).join("");
+
+function paint() {
+  document.querySelectorAll(".item").forEach((el) => {
+    const s = of(ITEMS[el.dataset.i]);
+    el.classList.toggle("done", Boolean(s));
+    el.querySelectorAll("[data-s]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === s)));
+  });
+  const n = open().length;
+  $("count").innerHTML = n ? `<b>◷ ${n} mục chưa chọn</b>` : "✓ Đã chọn hết. Nói với Claude “xử lý góp ý theo trang report-triage”.";
+  $("rest").hidden = !n;
+  $("undo").hidden = !sessionStorage.getItem(UNDO);
+}
+
+// keepalive: gallery ghi file xong có thể tải lại trang, yêu cầu đang gửi vẫn phải tới nơi
+async function send(changes) {
+  $("err").textContent = "";
+  const res = await Promise.allSettled(changes.map(async ([id, s]) => {
+    const r = await fetch("/__reports", { method: "POST", keepalive: true, headers: { "content-type": "application/json" }, body: JSON.stringify({ id, status: s }) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    if (s === "new") delete status[id]; else status[id] = s;
+  }));
+  if (res.some((r) => r.status === "rejected")) $("err").textContent = "Có mục chưa lưu được. Kiểm tra gallery còn chạy không (npm run dev) rồi chọn lại.";
+  paint();
+}
+
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-s]");
+  if (b) {
+    const it = ITEMS[b.closest(".item").dataset.i];
+    const s = of(it) === b.dataset.s ? "new" : b.dataset.s; // bấm lại để bỏ chọn
+    return send(it.ids.map((id) => [id, s]));
+  }
+  const p = ev.target.closest(".play");
+  if (p) p.closest(".cmp").querySelectorAll(".mk").forEach((m) => { m.classList.remove("on"); void m.offsetWidth; m.classList.add("on"); });
+});
+$("rest").addEventListener("click", () => {
+  const changes = open().flatMap((it) => it.ids.map((id) => [id, GROUPS[it.g].rec]));
+  sessionStorage.setItem(UNDO, JSON.stringify(changes.map(([id]) => id)));
+  send(changes);
+});
+$("undo").addEventListener("click", () => {
+  const ids = JSON.parse(sessionStorage.getItem(UNDO) ?? "[]");
+  sessionStorage.removeItem(UNDO);
+  send(ids.map((id) => [id, "new"]));
+});
+
+paint();
+fetch("/catalog/web/reports-state.json", { cache: "no-store" }).then((r) => r.json()).then((saved) => {
+  for (const [id, v] of Object.entries(saved)) if (v.status) status[id] = v.status;
+  paint();
+}).catch(() => { $("err").textContent = "Chưa đọc được các mục đã chọn. Mở trang này qua gallery (npm run dev)."; });
+</script>
+</body>
+</html>

@@ -7,6 +7,9 @@
 
 - **Liên quan:** `no-extra-control-row`, `icon-near-object`, `key-control-prominent`, `gesture-has-alternative`
 
+
+- **Nằm trong quy tắc gộp:** `control-placement`
+
 ## Quy tắc
 - Mỗi điều khiển nằm **sát thứ nó tác động**: nút chuyển tuần ‹ Hôm nay › nằm ở header của lịch, cạnh nhãn "Tuần 49"; nút sắp xếp nằm trên đầu bảng; nút làm mới nằm trên card số liệu.
 - **Hero (đầu trang) chỉ chứa hành động tạo chính** của trang (ví dụ "+ Tạo bài"). Không đặt ở hero các điều khiển của một phần cụ thể bên dưới.

@@ -7,6 +7,9 @@ Bảng & số liệu · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `numbers-right-aligned`, `sort-state-visible`, `reflow-320`
 
+
+- **Nằm trong quy tắc gộp:** `readable-tables`
+
 ## Quy tắc
 - Bảng có thể dài hơn màn hình thì dòng tiêu đề cột **dính ở mép trên** vùng cuộn khi cuộn xuống.
 - Dùng `position: sticky; top: 0` trên `th` (hoặc `thead`), kèm **nền đặc** và đường kẻ dưới để hàng dữ liệu không lộ qua.

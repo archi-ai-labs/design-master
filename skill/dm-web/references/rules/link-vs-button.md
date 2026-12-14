@@ -7,6 +7,7 @@
 
 - **Liên quan:** `keyboard-reachable`, `url-keeps-state`, `one-primary-action`, `clear-breadcrumb`
 
+
 ## Quy tắc
 - **Điều hướng** (mở trang chi tiết, sang tab là trang riêng, về danh sách): `<a href="/đường-dẫn-thật">`. Trong React dùng component Link của router, vẫn ra `<a href>`.
 - **Hành động** (lưu, duyệt, gửi, mở dialog, xoá, bật tắt): `<button type="button">` (hoặc `type="submit"` trong form).

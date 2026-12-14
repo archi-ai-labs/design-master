@@ -284,6 +284,7 @@ b { font-weight: 700; }
 .rule-main li, .rule-main p { overflow-wrap: break-word; }
 .exc li { position: relative; padding-left: 34px; }
 .exc li::before { content: "trừ"; position: absolute; left: 0; top: 2px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.secs .check { display: block; color: inherit; }
 .check li { position: relative; padding-left: 34px; }
 .check li::before { content: ""; position: absolute; left: 2px; top: 3px; width: 16px; height: 16px; border: 2px solid #000; }
 .rel li { display: inline; }
@@ -333,9 +334,10 @@ b { font-weight: 700; }
   .rbar { padding: 10px 16px; }
   .rbar-progress { display: none; }
   .rbar-state small { display: none; }
-  .secs { grid-template-columns: 1fr; }
+  .secs { grid-template-columns: minmax(0, 1fr); }
+  .secs :not(pre) > code { overflow-wrap: anywhere; }
   .secs dd { border-top: 0; padding-top: 0; }
-  .diff { grid-template-columns: 1fr; gap: 4px; }
+  .diff { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 
 /* ---------- Cần sửa (phương án B) ---------- */
@@ -547,7 +549,8 @@ b { font-weight: 700; }
 .home-lead { margin: 6px 0 0; color: var(--ink-2); max-width: 70ch; }
 .pcards { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 .pcards > li { display: flex; }
-.pcard { flex: 1; border: 1px solid var(--rule); border-radius: 10px; padding: 20px; display: grid; gap: 12px; align-content: start; }
+/* Cột dọc: nút luôn bám đáy thẻ, các thẻ cùng hàng có nút thẳng hàng dù số dòng khác nhau (equal-height-cards) */
+.pcard { flex: 1; border: 1px solid var(--rule); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .pcard.planned { border: 1px dashed #a6a6a6; }
 .pcard h2 { margin: 0; font-size: 21px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pcard h2 code { font-size: 12px; font-weight: 400; color: var(--ink-2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
@@ -557,7 +560,7 @@ b { font-weight: 700; }
 .pcard dd { margin: 0; }
 .pcard .muted { color: var(--ink-2); }
 .pcard-pend { color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 1px 8px; }
-.pcard-go { justify-self: start; margin-top: 4px; border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 9px 16px; font-weight: 700; }
+.pcard-go { align-self: flex-start; margin-top: auto; border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 9px 16px; font-weight: 700; }
 .pcard-go:hover { background: #2a2a2a; }
 .pcard-start { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
 
@@ -684,3 +687,21 @@ b { font-weight: 700; }
 /* mobile-input-16px: ở màn hẹp chữ trong ô ≥ 16px để Safari iOS không tự phóng to khi chạm */
 @media (max-width: 720px) { .index input, .rbar-sheet textarea, .fsearch input { font-size: 16px; } }
 .rp-ext { padding: 0 6px; border: 1px dashed var(--ink-2); font-size: 12px; font-weight: 700; color: var(--ink-2); }
+
+/* Quy tắc gộp: hình lớn và danh sách phần (MergedRule.tsx) */
+.verdicts.pics .verdict-head { display: flex; align-items: center; gap: 6px; min-height: 36px; }
+.verdicts.pics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.verdicts.pics > div { display: flex; flex-direction: column; min-width: 0; }
+@media (max-width: 720px) { .verdicts.pics { grid-template-columns: minmax(0, 1fr); } .verdicts.pics .mk { min-height: 0; } }
+.verdicts.pics .mk { flex: 0 0 auto; height: auto; min-height: 236px; overflow-x: auto; }
+.parts { margin-top: 28px; }
+.parts h2 { margin: 0 0 8px; font-size: 18px; }
+.parts > ol { list-style: none; counter-reset: p; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.parts > ol > li { counter-increment: p; border-bottom: 1px solid var(--line); }
+.parts > ol > li > details > summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 0; min-height: 44px; cursor: pointer; list-style: none; }
+.parts > ol > li > details > summary::-webkit-details-marker { display: none; }
+.parts > ol > li > details > summary::before { content: counter(p); flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #000; color: #fff; font-size: 12px; font-weight: 700; }
+.part-level { font-size: 13px; color: var(--ink-2); }
+.part-more { margin-left: auto; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.parts details[open] .part-more { font-size: 0; } .parts details[open] .part-more::after { content: "Thu gọn"; font-size: 14px; }
+.parts > ol > li > details > :not(summary) { margin-bottom: 18px; }

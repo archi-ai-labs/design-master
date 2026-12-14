@@ -10,7 +10,7 @@ origin: user
 components: [image, chart, card]
 interaction: static
 demo: true
-related: [illustration-beside-text, page-banner-always, hide-empty-sections, skeleton-shimmer]
+related: [illustration-beside-text, page-banner-always, skeleton-shimmer]
 status: approved
 review_note: ""
 sources: []

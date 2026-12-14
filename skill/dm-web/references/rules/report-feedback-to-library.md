@@ -9,6 +9,7 @@ Người dùng: “Bổ sung thêm cơ chế góp ý tự phát triển cho tôi
 
 - **Liên quan:** `consult-before-changing`, `mock-options-on-reject`
 
+
 ## Quy tắc
 - Trước hết phân loại: lời sửa **chỉ đúng cho dự án này** (thương hiệu, khách hàng, "dự án này") thì ghi vào `DESIGN.md` của dự án, mục "Ngoại lệ so với thư viện" hoặc "Quyết định", không gửi về thư viện. Lời sửa cho **mọi dự án** mới gửi góp ý. Không rõ thì hỏi một câu.
 - Ghi **một góp ý** về thư viện khi gặp một trong bốn tín hiệu, ở bất kỳ dự án nào đang dùng skill:

@@ -29,6 +29,7 @@ Khi mọi thứ đều có màu, màu không còn mang nghĩa gì: mắt không 
 **Tại sao khác:** Màu còn lại đều là trạng thái, nên nhìn là hiểu dự án nào cần mình. Các card phân biệt bằng tên và cấu trúc, không bằng màu nền.
 
 ## Ngoại lệ
+- Hero, banner và thẻ nổi bật được có gradient màu thương hiệu (`gradient-for-depth`).
 - Banner đầu trang và minh hoạ được có màu, vì đó là phần hình ảnh của sản phẩm, không phải dữ liệu.
 - Biểu đồ nhiều chuỗi cần màu phân loại. Dùng bảng màu dịu, nhất quán, không lấy đỏ, cam làm màu chuỗi.
 - Logo nền tảng, logo workspace giữ màu thương hiệu thật.

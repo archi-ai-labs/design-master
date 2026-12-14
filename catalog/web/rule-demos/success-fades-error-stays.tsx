@@ -3,6 +3,8 @@ import { k } from "../demos/_kit";
 
 const RED = "var(--k-danger)";
 const FADE_MS = 2000; // dòng báo tại chỗ ~1,5–2s (quy tắc này)
+const TOAST_MS = 6000; // toast có "Hoàn tác": 6–8s
+const TICK = 100;
 
 /** Một thông báo tự tắt sau FADE_MS; dọn timer khi demo dựng lại. */
 function useFlash() {
@@ -13,6 +15,18 @@ function useFlash() {
     return () => clearTimeout(t);
   }, [on]);
   return { on: !!on, show: () => setOn((n) => n + 1) };
+}
+
+/** Toast tự tắt sau TOAST_MS; đếm lùi dừng khi đang rê chuột hoặc focus ở trong. */
+function useToast() {
+  const [left, setLeft] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (left <= 0 || paused) return;
+    const t = setTimeout(() => setLeft((ms) => Math.max(0, ms - TICK)), TICK);
+    return () => clearTimeout(t);
+  }, [left, paused]);
+  return { left, show: () => setLeft(TOAST_MS), hide: () => setLeft(0), setPaused };
 }
 
 function Post({ onSave, onPublish, children }: { onSave: () => void; onPublish: () => void; children: ReactNode }) {
@@ -52,13 +66,24 @@ export function Wrong() {
   );
 }
 
-/** Đúng: thành công = dòng role=status tự tắt; lỗi = khối đỏ role=alert ở lại, có cách sửa và nút đóng. */
+/** Đúng: thành công = toast role=status có vạch thời gian chạy lùi, rê chuột/focus thì dừng; lỗi = khối đỏ role=alert ở lại, có cách sửa và nút đóng. */
 export function Right() {
-  const ok = useFlash();
+  const ok = useToast();
   const [error, setError] = useState(false);
+  const on = ok.left > 0;
   return (
     <Post onSave={ok.show} onPublish={() => setError(true)}>
-      <p role="status" style={{ margin: 0, minHeight: 18, color: "var(--k-ok)", fontSize: 13, fontWeight: 600 }}>{ok.on ? "✓ Đã lưu nháp" : ""}</p>
+      <div role="status" style={{ position: "absolute", left: 14, right: 14, bottom: 6, pointerEvents: on ? "auto" : "none" }}>
+        {on && (
+          <div data-toast onMouseEnter={() => ok.setPaused(true)} onMouseLeave={() => ok.setPaused(false)}
+            onFocus={() => ok.setPaused(true)} onBlur={() => ok.setPaused(false)}
+            style={{ position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "5px 8px 7px 12px", borderRadius: 8, background: "var(--k-fg)", color: "#fff", fontSize: 13, boxShadow: "0 4px 12px rgb(16 24 40 / .18)" }}>
+            <span>✓ Đã lưu nháp</span>
+            <button type="button" onClick={ok.hide} style={{ border: 0, background: "none", color: "#fff", fontSize: 13, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 2, cursor: "pointer", padding: "2px 4px" }}>Hoàn tác</button>
+            <span aria-hidden="true" style={{ position: "absolute", left: 0, bottom: 0, height: 3, width: `${(ok.left / TOAST_MS) * 100}%`, background: "rgb(255 255 255 / .7)", transition: `width ${TICK}ms linear` }} />
+          </div>
+        )}
+      </div>
       {error && (
         <div role="alert" style={{ display: "grid", gap: 8, padding: "8px 10px", borderRadius: 8, border: `1px solid ${RED}`, background: "#fdecec", fontSize: 13 }}>
           <div style={{ display: "flex", gap: 6, alignItems: "flex-start" }}>

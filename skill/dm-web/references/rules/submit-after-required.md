@@ -9,6 +9,9 @@ Người dùng: “Tôi muốn button disable không phải ẩn cả đi như v
 
 - **Liên quan:** `disabled-explains-why`, `required-mark-warm`, `confirm-delete-and-edit`, `entry-form-in-dialog`, `busy-submit`, `validation-shake`, `tooltip-delay`
 
+
+- **Nằm trong quy tắc gộp:** `form-submit`
+
 ## Quy tắc
 - Nút gửi chính của form (Tạo, Lưu, Gửi) **luôn hiện**, không ẩn. Khi còn trường bắt buộc trống, nút **bị khoá**.
 - Cách khoá, cách trông khi khoá và cơ chế bong bóng (`aria-disabled`, `role="tooltip"`, Esc, WCAG 1.4.13, màn cảm ứng) theo `disabled-explains-why`. Quy tắc này chỉ nói phần riêng của form:

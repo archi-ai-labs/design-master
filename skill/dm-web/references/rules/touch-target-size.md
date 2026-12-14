@@ -7,6 +7,7 @@
 
 - **Liên quan:** `icon-first`, `delete-on-item`, `recognizable-icons`, `visible-focus`, `gesture-has-alternative`
 
+
 ## Quy tắc
 - **Không phóng to nút, chỉ nới vùng bấm.** Nút giữ cỡ nhìn nhỏ gọn; phần nhận cú bấm là một lớp vô hình phủ rộng hơn nút.
 - Cách làm: nút `position: relative`, thêm `::before` (hoặc `::after`) `content: ""; position: absolute; inset: -12px`. Bấm vào lớp đó là bấm vào nút. Không thêm nền, viền hay padding nhìn thấy được.

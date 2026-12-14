@@ -10,7 +10,7 @@ origin: user
 components: [page, chart, list]
 interaction: static
 demo: true
-related: [hide-empty-sections, tab-own-content, entry-form-in-dialog]
+related: [tab-own-content, entry-form-in-dialog]
 status: approved
 review_note: ""
 sources:
@@ -24,7 +24,7 @@ Mọi trang phân tích (báo cáo, tổng quan, tăng trưởng, kênh) xếp k
 4. **Phân rã:** chia số chính theo kênh, loại bài, chiến dịch.
 5. **Chi tiết / bảng:** dữ liệu từng dòng, ở cuối trang.
 
-Khối không có dữ liệu thì bỏ, thứ tự các khối còn lại giữ nguyên (xem `hide-empty-sections`).
+Khối chưa có dữ liệu vẫn giữ chỗ trong thứ tự này, ghi một dòng nói rõ chưa có gì.
 
 ## Vì sao
 Người mở trang phân tích muốn biết "chuyện gì đang xảy ra" trước, rồi mới tới "bao nhiêu", "theo thời gian ra sao", "do đâu", và cuối cùng là từng dòng để kiểm. Thứ tự này đi từ kết luận xuống bằng chứng, nên người chỉ đọc vài giây vẫn có được ý chính, người cần đào sâu thì cuộn tiếp. Bảng chi tiết để trên đầu bắt mọi người tự rút kết luận từ dữ liệu thô, còn insight nằm cuối thì gần như không ai đọc tới.

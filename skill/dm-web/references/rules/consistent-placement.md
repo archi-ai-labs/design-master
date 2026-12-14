@@ -7,6 +7,7 @@ Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guidelin
 
 - **Liên quan:** `control-beside-target`, `delete-on-item`, `icon-first`, `current-location-visible`, `one-primary-action`
 
+
 ## Quy tắc
 - **Menu điều hướng** lặp lại trên nhiều trang giữ cùng thứ tự các mục (WCAG 3.2.3, mức AA). Thêm hay bớt mục ở một trang được, miễn các mục còn lại giữ thứ tự.
 - **Hành động tạo chính** của trang (Tạo bài, Thêm kênh) nằm cùng một chỗ trên mọi trang, vd. luôn ở góc phải hàng tiêu đề.

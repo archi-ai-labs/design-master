@@ -5,7 +5,10 @@ Phản hồi & trạng thái · Mẫu giải pháp UX (pattern) · nên
 
 > Trang hoặc một phần trang đang tải hiện skeleton đúng hình nội dung sắp tới (cùng số dòng, cùng chỗ ảnh, chữ), ngay tại chỗ đó. Không dùng spinner che cả trang. Skeleton không chứa chữ hay số giả.
 
-- **Liên quan:** `response-time-feedback`, `error-state-retry`, `no-fake-numbers`, `hide-empty-sections`, `skeleton-shimmer`, `content-fade-in`
+- **Liên quan:** `response-time-feedback`, `error-state-retry`, `no-fake-numbers`, `skeleton-shimmer`, `content-fade-in`
+
+
+- **Nằm trong quy tắc gộp:** `loading-feedback`
 
 ## Quy tắc
 - Phần đang tải hiện skeleton **cùng hình bố cục** với nội dung thật: cùng số dòng dự kiến, ô vuông ở chỗ logo/ảnh, thanh dài ngắn ở chỗ tiêu đề và dòng phụ.
@@ -25,10 +28,10 @@ Skeleton đúng hình cho người dùng biết trước cái gì sắp hiện v
 **Tại sao khác:** Người dùng vẫn thấy mình đang ở đâu và sắp thấy gì. Khi nội dung tới, mắt không phải tìm lại vì mọi thứ nằm đúng chỗ skeleton đã giữ.
 
 ## Ngoại lệ
-- Tải dưới khoảng 1 giây: không hiện gì cả (NN/g), skeleton nháy lên rồi tắt chỉ gây rối.
+- Tải xong trước 300 ms: không hiện skeleton, vì nháy lên rồi tắt chỉ gây rối (`min-loading-duration`).
 - Một khối nhỏ đơn lẻ (một thẻ, một video): spinner nhỏ trong khối đó được dùng.
 - Việc không phải tải trang (tải tệp lên, xuất tệp) và việc từ 10 giây: dùng thanh tiến độ theo `response-time-feedback`.
-- Tải xong mà không có dữ liệu: theo `hide-empty-sections`. Tải lỗi: theo `error-state-retry`.
+- Tải xong mà không có dữ liệu: hiện một dòng nói rõ chưa có gì. Tải lỗi: theo `error-state-retry`.
 
 ## Cách kiểm
 - Bật giả lập mạng chậm, mở trang: skeleton hiện đúng chỗ, đúng hình (đặt ảnh chụp skeleton cạnh ảnh chụp trang thật để so).

@@ -7,6 +7,7 @@ Di động & chạm · Hướng dẫn sử dụng (usage guideline) · cố đ�
 
 - **Liên quan:** `reflow-320`, `mobile-input-16px`, `gesture-has-alternative`, `contrast-aa`, `readable-line-length`
 
+
 ## Quy tắc
 - Thẻ viewport chuẩn: `<meta name="viewport" content="width=device-width, initial-scale=1">`.
 - Không dùng `user-scalable=no` (hay `user-scalable=0`).

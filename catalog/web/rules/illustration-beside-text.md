@@ -10,7 +10,7 @@ origin: user
 components: [image, card, page]
 interaction: static
 demo: true
-related: [page-banner-always, no-fake-numbers, illustration-plays-once, hide-empty-sections]
+related: [page-banner-always, no-fake-numbers, illustration-plays-once]
 status: approved
 review_note: ""
 sources: []

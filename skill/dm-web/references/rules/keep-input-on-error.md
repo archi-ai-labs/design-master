@@ -7,6 +7,9 @@ Form · Mẫu giải pháp UX (pattern) · bắt buộc
 
 - **Liên quan:** `helpful-error-messages`, `validate-on-blur`, `submit-after-required`, `error-state-retry`
 
+
+- **Nằm trong quy tắc gộp:** `form-errors`
+
 ## Quy tắc
 - Gửi lỗi thì form hiện lại **đúng như lúc bấm gửi**: mọi ô giữ giá trị, kể cả ô bị lỗi (để người dùng thấy mình đã gõ gì).
 - Lỗi nằm cạnh ô sai (`helpful-error-messages`); focus chuyển tới ô sai đầu tiên.

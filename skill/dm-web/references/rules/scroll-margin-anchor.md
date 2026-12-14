@@ -5,7 +5,8 @@ Thứ bậc & định hướng · Hướng dẫn sử dụng (usage guideline) �
 
 > Trang có header dính thì mục được nhảy tới bằng link #neo (mục lục, link chia sẻ tới một phần) dừng ngay dưới header: đặt scroll-margin-top trên tiêu đề đích, hoặc scroll-padding-top trên khung cuộn, bằng chiều cao header cộng một khoảng nhỏ.
 
-- **Liên quan:** `visible-focus`, `skip-to-content`, `headings-in-order`, `url-keeps-state`, `sticky-table-header`
+- **Liên quan:** `visible-focus`, `headings-in-order`, `url-keeps-state`, `sticky-table-header`
+
 
 ## Quy tắc
 - Mục có thể là đích của link neo (`<h2 id="schedule">` trong mục lục, link "Sao chép liên kết tới phần này") phải hiện **trọn vẹn ngay dưới header dính** khi nhảy tới, không khuất sau header.

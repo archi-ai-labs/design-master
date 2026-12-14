@@ -7,6 +7,9 @@ Bảng & số liệu · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `url-keeps-state`, `no-dead-ends`, `response-time-feedback`, `skeleton-matches-layout`
 
+
+- **Nằm trong quy tắc gộp:** `long-lists`
+
 ## Quy tắc
 - Danh sách việc cần tìm, so sánh hay mở từng mục (bài đăng, hoá đơn, học viên): dùng nút **"Xem thêm"** cuối danh sách hoặc phân trang. Không tự tải thêm khi cuộn tới đáy.
 - Trang có footer (liên hệ, điều khoản, chính sách): không dùng cuộn vô hạn, vì footer bị đẩy đi mãi.

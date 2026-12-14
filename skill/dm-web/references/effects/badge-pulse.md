@@ -12,7 +12,7 @@ Thu hút chú ý & nhấn mạnh · moderate · cost low · a11y medium
 
 - **Thông số:** Mỗi nhịp dur.xl (700ms), nghỉ dur.lg (400ms). Tối đa 3 nhịp (~3s). Đổi số: spring.snappy; easing ease.enter cho vòng lan (nhanh rồi chậm như gợn sóng); spring.snappy cho số; Vòng: scale 1 → 2.2, opacity 0.5 → 0. Chỉ transform/opacity, không animate boxShadow
 - **Reduced motion:** Bỏ hẳn vòng lan và pop số. Badge vẫn hiện số tĩnh, có thể đổi màu đậm hơn để báo mức khẩn.
-- **Liên quan:** `nudge-wiggle`, `row-highlight-flash`, `toast-stack`, `attention-is-warm`, `red-means-danger`, `motion-has-purpose-and-respects-reduced`, `attention-budget`
+- **Liên quan:** `nudge-wiggle`, `row-highlight-flash`, `toast-stack`, `attention-is-warm`, `red-means-danger`, `attention-budget`
 
 ## Là gì
 Một vòng cùng màu badge phình ra rồi mờ dần phía sau badge, lặp vài nhịp. Báo "có thứ mới, nhìn vào đây" mà không che nội dung.

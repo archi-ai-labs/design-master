@@ -2,15 +2,15 @@
  "skill": "dm-web",
  "always": {
   "file": "SKILL.md",
-  "bytes": 17991,
-  "chars": 14988,
-  "lines": 142
+  "bytes": 18695,
+  "chars": 15570,
+  "lines": 148
  },
  "perTask": {
   "file": "references/RULES.md",
-  "bytes": 22153,
-  "chars": 17929,
-  "lines": 152
+  "bytes": 19101,
+  "chars": 15335,
+  "lines": 136
  },
  "motion": {
   "file": "references/MOTION.md",
@@ -19,14 +19,14 @@
   "lines": 63
  },
  "rules": {
-  "count": 111,
-  "bytes": 851267,
-  "chars": 755485
+  "count": 95,
+  "bytes": 1120958,
+  "chars": 981256
  },
  "effects": {
   "count": 53,
-  "bytes": 473609,
-  "chars": 415028
+  "bytes": 473394,
+  "chars": 414813
  },
  "foundations": {
   "count": 5,
@@ -36,558 +36,738 @@
  "items": {
   "action-button-labels": {
    "index": 152,
-   "detail": 5594,
-   "detailChars": 4854
+   "detail": 5595,
+   "detailChars": 4855
   },
   "aligned-form-grid": {
    "index": 148,
-   "detail": 5117,
-   "detailChars": 4415
+   "detail": 5118,
+   "detailChars": 4416
   },
   "allow-paste": {
-   "index": 157,
-   "detail": 6876,
-   "detailChars": 6011
+   "index": 0,
+   "detail": 6934,
+   "detailChars": 6063
   },
   "allow-zoom": {
    "index": 160,
-   "detail": 6421,
-   "detailChars": 5830
+   "detail": 6422,
+   "detailChars": 5831
   },
   "alt-text-for-meaning": {
    "index": 167,
-   "detail": 7169,
-   "detailChars": 6358
+   "detail": 7170,
+   "detailChars": 6359
   },
   "analytics-order": {
    "index": 133,
-   "detail": 7690,
-   "detailChars": 6872
+   "detail": 7660,
+   "detailChars": 6839
   },
   "attention-budget": {
    "index": 137,
-   "detail": 8113,
-   "detailChars": 7115
+   "detail": 8071,
+   "detailChars": 7073
   },
   "attention-is-warm": {
    "index": 157,
-   "detail": 4537,
-   "detailChars": 3857
+   "detail": 4538,
+   "detailChars": 3858
   },
   "bar-axis-from-zero": {
-   "index": 147,
-   "detail": 5683,
-   "detailChars": 4889
+   "index": 0,
+   "detail": 5736,
+   "detailChars": 4936
+  },
+  "brand-before-build": {
+   "index": 139,
+   "detail": 3326,
+   "detailChars": 2645
+  },
+  "brand-loader-simple": {
+   "index": 0,
+   "detail": 8352,
+   "detailChars": 7200
   },
   "bulk-actions-bar": {
    "index": 147,
-   "detail": 13190,
-   "detailChars": 12012
+   "detail": 13191,
+   "detailChars": 12013
   },
   "busy-submit": {
-   "index": 144,
-   "detail": 9479,
-   "detailChars": 8389
+   "index": 0,
+   "detail": 9530,
+   "detailChars": 8434
   },
   "char-limit-counter": {
    "index": 152,
-   "detail": 7691,
-   "detailChars": 6522
+   "detail": 7692,
+   "detailChars": 6523
   },
   "chart-direct-labels": {
-   "index": 151,
-   "detail": 6763,
-   "detailChars": 5901
+   "index": 0,
+   "detail": 6816,
+   "detailChars": 5948
   },
   "choice-label-hit-area": {
    "index": 147,
-   "detail": 6396,
-   "detailChars": 5519
+   "detail": 6397,
+   "detailChars": 5520
   },
   "clear-breadcrumb": {
-   "index": 144,
-   "detail": 6230,
-   "detailChars": 5530
+   "index": 130,
+   "detail": 7049,
+   "detailChars": 6187
+  },
+  "clear-page-regions": {
+   "index": 188,
+   "detail": 10685,
+   "detailChars": 9622
+  },
+  "color-budget": {
+   "index": 124,
+   "detail": 8127,
+   "detailChars": 6607
   },
   "compact-filter-bar": {
-   "index": 159,
-   "detail": 13585,
-   "detailChars": 12568
+   "index": 0,
+   "detail": 13635,
+   "detailChars": 12612
+  },
+  "confirm-changes": {
+   "index": 171,
+   "detail": 5631,
+   "detailChars": 4599
   },
   "confirm-delete-and-edit": {
-   "index": 177,
-   "detail": 6920,
-   "detailChars": 6176
+   "index": 0,
+   "detail": 6975,
+   "detailChars": 6225
   },
   "consistent-placement": {
    "index": 150,
-   "detail": 6079,
-   "detailChars": 5286
+   "detail": 6080,
+   "detailChars": 5287
   },
   "consult-before-changing": {
    "index": 165,
-   "detail": 4409,
-   "detailChars": 3383
+   "detail": 4410,
+   "detailChars": 3384
+  },
+  "content-earns-space": {
+   "index": 158,
+   "detail": 6361,
+   "detailChars": 5277
   },
   "contrast-aa": {
    "index": 150,
-   "detail": 6104,
-   "detailChars": 5256
+   "detail": 6105,
+   "detailChars": 5257
   },
   "control-beside-target": {
-   "index": 162,
-   "detail": 7533,
-   "detailChars": 6744
+   "index": 0,
+   "detail": 7590,
+   "detailChars": 6795
+  },
+  "control-placement": {
+   "index": 152,
+   "detail": 4533,
+   "detailChars": 3537
+  },
+  "current-item": {
+   "index": 150,
+   "detail": 4413,
+   "detailChars": 3656
   },
   "current-location-visible": {
-   "index": 154,
-   "detail": 6543,
-   "detailChars": 5891
+   "index": 0,
+   "detail": 6595,
+   "detailChars": 5937
   },
   "custom-dropdown": {
    "index": 168,
-   "detail": 8484,
-   "detailChars": 7758
+   "detail": 8485,
+   "detailChars": 7759
   },
   "decorative-icons-hidden": {
    "index": 167,
-   "detail": 7953,
-   "detailChars": 7029
+   "detail": 7954,
+   "detailChars": 7030
+  },
+  "default-type-scale": {
+   "index": 0,
+   "detail": 5744,
+   "detailChars": 4831
   },
   "delete-on-item": {
    "index": 151,
-   "detail": 9458,
-   "detailChars": 8749
+   "detail": 9459,
+   "detailChars": 8750
+  },
+  "design-scales": {
+   "index": 156,
+   "detail": 11283,
+   "detailChars": 9438
   },
   "detail-in-drawer": {
    "index": 146,
-   "detail": 10185,
-   "detailChars": 9212
+   "detail": 10186,
+   "detailChars": 9213
   },
   "disabled-explains-why": {
-   "index": 150,
-   "detail": 10550,
-   "detailChars": 9287
+   "index": 141,
+   "detail": 11440,
+   "detailChars": 9968
   },
   "ellipsis-char": {
    "index": 156,
-   "detail": 6540,
-   "detailChars": 5591
+   "detail": 6541,
+   "detailChars": 5592
   },
   "enter-submits": {
-   "index": 136,
-   "detail": 7917,
-   "detailChars": 7140
+   "index": 0,
+   "detail": 7968,
+   "detailChars": 7185
   },
   "entry-form-in-dialog": {
    "index": 165,
-   "detail": 11377,
-   "detailChars": 10254
+   "detail": 11378,
+   "detailChars": 10255
   },
   "equal-height-cards": {
    "index": 142,
-   "detail": 4691,
-   "detailChars": 4146
+   "detail": 4669,
+   "detailChars": 4124
   },
   "error-state-retry": {
    "index": 148,
-   "detail": 7918,
-   "detailChars": 6828
+   "detail": 7869,
+   "detailChars": 6779
   },
   "example-placeholder": {
    "index": 166,
-   "detail": 4061,
-   "detailChars": 3515
+   "detail": 4689,
+   "detailChars": 3982
   },
   "focus-return": {
    "index": 153,
-   "detail": 10866,
-   "detailChars": 9780
+   "detail": 10867,
+   "detailChars": 9781
+  },
+  "form-errors": {
+   "index": 147,
+   "detail": 7807,
+   "detailChars": 6296
+  },
+  "form-submit": {
+   "index": 171,
+   "detail": 9454,
+   "detailChars": 7778
   },
   "gesture-has-alternative": {
    "index": 132,
-   "detail": 9316,
-   "detailChars": 8259
+   "detail": 9274,
+   "detailChars": 8217
   },
   "gradient-for-depth": {
-   "index": 149,
-   "detail": 7787,
-   "detailChars": 6647
+   "index": 0,
+   "detail": 9889,
+   "detailChars": 8641
+  },
+  "green-means-done": {
+   "index": 145,
+   "detail": 4721,
+   "detailChars": 4010
   },
   "headings-in-order": {
    "index": 168,
-   "detail": 6050,
-   "detailChars": 5305
+   "detail": 6051,
+   "detailChars": 5306
   },
   "helpful-error-messages": {
-   "index": 159,
-   "detail": 6780,
-   "detailChars": 5946
+   "index": 0,
+   "detail": 6831,
+   "detailChars": 5991
   },
   "hide-inapplicable-filters": {
-   "index": 155,
-   "detail": 13967,
-   "detailChars": 12970
+   "index": 0,
+   "detail": 14017,
+   "detailChars": 13014
   },
   "home-link-distinct": {
-   "index": 153,
-   "detail": 6149,
-   "detailChars": 5630
+   "index": 143,
+   "detail": 6930,
+   "detailChars": 6253
+  },
+  "home-says-what-next": {
+   "index": 156,
+   "detail": 6972,
+   "detailChars": 5980
+  },
+  "honest-charts": {
+   "index": 119,
+   "detail": 4881,
+   "detailChars": 3884
   },
   "icon-first": {
-   "index": 151,
-   "detail": 7590,
-   "detailChars": 6801
+   "index": 0,
+   "detail": 9037,
+   "detailChars": 8132
   },
   "icon-near-object": {
-   "index": 151,
-   "detail": 5621,
-   "detailChars": 4839
+   "index": 0,
+   "detail": 5669,
+   "detailChars": 4881
+  },
+  "icon-use": {
+   "index": 143,
+   "detail": 6314,
+   "detailChars": 5045
   },
   "illustration-beside-text": {
    "index": 166,
-   "detail": 5837,
-   "detailChars": 5103
+   "detail": 5815,
+   "detailChars": 5081
   },
   "illustration-plays-once": {
    "index": 163,
-   "detail": 8681,
-   "detailChars": 7621
+   "detail": 8550,
+   "detailChars": 7500
   },
   "image-dimensions": {
-   "index": 162,
-   "detail": 6985,
-   "detailChars": 6101
+   "index": 0,
+   "detail": 7038,
+   "detailChars": 6148
+  },
+  "image-loading": {
+   "index": 125,
+   "detail": 5857,
+   "detailChars": 4873
+  },
+  "input-types": {
+   "index": 142,
+   "detail": 6287,
+   "detailChars": 5320
   },
   "keep-input-on-error": {
-   "index": 161,
-   "detail": 10443,
-   "detailChars": 9426
+   "index": 0,
+   "detail": 10494,
+   "detailChars": 9471
   },
   "key-control-prominent": {
    "index": 162,
-   "detail": 8523,
-   "detailChars": 7550
+   "detail": 8524,
+   "detailChars": 7551
   },
   "keyboard-reachable": {
    "index": 166,
-   "detail": 6653,
-   "detailChars": 5870
+   "detail": 6654,
+   "detailChars": 5871
+  },
+  "labels-fit-one-line": {
+   "index": 0,
+   "detail": 5618,
+   "detailChars": 4698
+  },
+  "landing-entrance-once": {
+   "index": 149,
+   "detail": 7728,
+   "detailChars": 6635
+  },
+  "landing-shows-and-asks": {
+   "index": 155,
+   "detail": 7208,
+   "detailChars": 6260
   },
   "lazy-below-fold": {
-   "index": 139,
-   "detail": 10453,
-   "detailChars": 9434
+   "index": 0,
+   "detail": 10506,
+   "detailChars": 9481
   },
   "limited-type-scale": {
-   "index": 148,
-   "detail": 5533,
-   "detailChars": 4808
+   "index": 0,
+   "detail": 5586,
+   "detailChars": 4855
   },
   "link-vs-button": {
    "index": 151,
-   "detail": 6107,
-   "detailChars": 5425
+   "detail": 6108,
+   "detailChars": 5426
+  },
+  "list-tools": {
+   "index": 197,
+   "detail": 12192,
+   "detailChars": 9708
+  },
+  "loading-feedback": {
+   "index": 146,
+   "detail": 11638,
+   "detailChars": 9496
+  },
+  "local-formats": {
+   "index": 156,
+   "detail": 8468,
+   "detailChars": 7073
   },
   "long-list-keeps-place": {
-   "index": 154,
-   "detail": 10937,
-   "detailChars": 9829
+   "index": 0,
+   "detail": 10987,
+   "detailChars": 9873
+  },
+  "long-lists": {
+   "index": 141,
+   "detail": 7120,
+   "detailChars": 5892
+  },
+  "managed-list-tools": {
+   "index": 0,
+   "detail": 6428,
+   "detailChars": 5672
   },
   "min-loading-duration": {
-   "index": 151,
-   "detail": 11049,
-   "detailChars": 9890
+   "index": 0,
+   "detail": 10996,
+   "detailChars": 9859
   },
   "min-width-truncate": {
-   "index": 148,
-   "detail": 6082,
-   "detailChars": 5298
+   "index": 0,
+   "detail": 6131,
+   "detailChars": 5341
   },
   "mobile-input-16px": {
    "index": 162,
-   "detail": 6042,
-   "detailChars": 5414
+   "detail": 6043,
+   "detailChars": 5415
   },
   "mock-options-on-reject": {
-   "index": 152,
-   "detail": 3059,
-   "detailChars": 2381
+   "index": 151,
+   "detail": 4124,
+   "detailChars": 3228
   },
   "mostly-neutral-color": {
-   "index": 147,
-   "detail": 5573,
-   "detailChars": 4868
+   "index": 0,
+   "detail": 5729,
+   "detailChars": 5001
   },
-  "motion-has-purpose-and-respects-reduced": {
-   "index": 178,
-   "detail": 11617,
-   "detailChars": 10252
+  "newcomer-guide": {
+   "index": 142,
+   "detail": 9269,
+   "detailChars": 8042
   },
   "no-dead-ends": {
    "index": 135,
-   "detail": 6412,
-   "detailChars": 5529
+   "detail": 6374,
+   "detailChars": 5489
   },
   "no-extra-control-row": {
-   "index": 121,
-   "detail": 8511,
-   "detailChars": 7686
+   "index": 0,
+   "detail": 8568,
+   "detailChars": 7737
   },
   "no-fake-numbers": {
    "index": 157,
-   "detail": 6170,
-   "detailChars": 5468
+   "detail": 6148,
+   "detailChars": 5446
   },
   "no-glow-affordance": {
    "index": 161,
-   "detail": 7464,
-   "detailChars": 6548
+   "detail": 7378,
+   "detailChars": 6462
   },
   "no-spellcheck-codes": {
-   "index": 158,
-   "detail": 6655,
-   "detailChars": 5832
+   "index": 0,
+   "detail": 6706,
+   "detailChars": 5877
   },
   "no-vertical-text-labels": {
    "index": 153,
-   "detail": 8108,
-   "detailChars": 7397
+   "detail": 8109,
+   "detailChars": 7398
   },
   "non-breaking-units": {
-   "index": 142,
-   "detail": 6037,
-   "detailChars": 5266
+   "index": 0,
+   "detail": 6090,
+   "detailChars": 5313
   },
   "not-color-alone": {
    "index": 152,
-   "detail": 8041,
-   "detailChars": 7049
+   "detail": 8042,
+   "detailChars": 7050
   },
   "numbers-right-aligned": {
-   "index": 131,
-   "detail": 5673,
-   "detailChars": 4929
+   "index": 0,
+   "detail": 5728,
+   "detailChars": 4978
   },
   "one-accent-per-view": {
-   "index": 135,
-   "detail": 6766,
-   "detailChars": 6051
+   "index": 0,
+   "detail": 6893,
+   "detailChars": 6162
   },
   "one-primary-action": {
    "index": 147,
-   "detail": 4648,
-   "detailChars": 3991
+   "detail": 4649,
+   "detailChars": 3992
   },
   "one-ui-language": {
    "index": 166,
-   "detail": 4855,
-   "detailChars": 4212
+   "detail": 4856,
+   "detailChars": 4213
   },
   "overscroll-contain": {
    "index": 127,
-   "detail": 7392,
-   "detailChars": 6670
+   "detail": 7393,
+   "detailChars": 6671
   },
   "page-banner-always": {
    "index": 158,
-   "detail": 7588,
-   "detailChars": 6697
+   "detail": 7589,
+   "detailChars": 6698
   },
   "page-title-matches-nav": {
    "index": 152,
-   "detail": 5841,
-   "detailChars": 5173
+   "detail": 5842,
+   "detailChars": 5174
   },
   "password-manager-friendly": {
-   "index": 179,
-   "detail": 11378,
-   "detailChars": 10418
+   "index": 0,
+   "detail": 11436,
+   "detailChars": 10470
+  },
+  "paste-and-autofill": {
+   "index": 125,
+   "detail": 5637,
+   "detailChars": 4581
   },
   "plain-words": {
    "index": 131,
-   "detail": 6199,
-   "detailChars": 5412
+   "detail": 6200,
+   "detailChars": 5413
+  },
+  "quiet-brand-backdrop": {
+   "index": 140,
+   "detail": 6672,
+   "detailChars": 5544
   },
   "radius-scale": {
-   "index": 139,
-   "detail": 6708,
-   "detailChars": 5949
+   "index": 0,
+   "detail": 6761,
+   "detailChars": 5996
   },
   "readable-line-length": {
    "index": 152,
-   "detail": 8713,
-   "detailChars": 7383
+   "detail": 8714,
+   "detailChars": 7384
+  },
+  "readable-tables": {
+   "index": 134,
+   "detail": 6164,
+   "detailChars": 4929
+  },
+  "reader-lists-browsable": {
+   "index": 0,
+   "detail": 10531,
+   "detailChars": 9335
   },
   "real-brand-logos": {
    "index": 142,
-   "detail": 5428,
-   "detailChars": 4780
+   "detail": 5429,
+   "detailChars": 4781
   },
   "recognizable-icons": {
-   "index": 158,
-   "detail": 7531,
-   "detailChars": 6845
+   "index": 0,
+   "detail": 7579,
+   "detailChars": 6887
   },
   "red-means-danger": {
    "index": 123,
-   "detail": 5774,
-   "detailChars": 5106
+   "detail": 5775,
+   "detailChars": 5107
   },
   "reflow-320": {
    "index": 151,
-   "detail": 6978,
-   "detailChars": 6117
+   "detail": 6979,
+   "detailChars": 6118
   },
   "relative-time-with-exact": {
-   "index": 155,
-   "detail": 10595,
-   "detailChars": 9477
+   "index": 0,
+   "detail": 10648,
+   "detailChars": 9524
+  },
+  "remove-exactly-what-asked": {
+   "index": 154,
+   "detail": 2975,
+   "detailChars": 2297
   },
   "report-feedback-to-library": {
    "index": 164,
-   "detail": 5057,
-   "detailChars": 3994
+   "detail": 5058,
+   "detailChars": 3995
   },
   "required-mark-warm": {
    "index": 155,
-   "detail": 5069,
-   "detailChars": 4321
+   "detail": 5070,
+   "detailChars": 4322
   },
   "resilient-content-length": {
-   "index": 152,
-   "detail": 8828,
-   "detailChars": 7721
+   "index": 0,
+   "detail": 8802,
+   "detailChars": 7697
   },
   "response-time-feedback": {
-   "index": 147,
-   "detail": 8582,
-   "detailChars": 7728
+   "index": 0,
+   "detail": 8638,
+   "detailChars": 7778
   },
   "right-input-type": {
-   "index": 163,
-   "detail": 11263,
-   "detailChars": 10404
+   "index": 0,
+   "detail": 11314,
+   "detailChars": 10449
   },
   "safe-area-insets": {
    "index": 153,
-   "detail": 7088,
-   "detailChars": 6349
+   "detail": 7089,
+   "detailChars": 6350
+  },
+  "same-content-same-look": {
+   "index": 157,
+   "detail": 7287,
+   "detailChars": 6279
   },
   "scroll-margin-anchor": {
    "index": 151,
-   "detail": 7550,
-   "detailChars": 6655
+   "detail": 7532,
+   "detailChars": 6637
   },
   "selected-is-neutral": {
-   "index": 160,
-   "detail": 5869,
-   "detailChars": 5236
+   "index": 0,
+   "detail": 5921,
+   "detailChars": 5282
   },
   "sentence-case": {
    "index": 139,
-   "detail": 5391,
-   "detailChars": 4728
+   "detail": 5392,
+   "detailChars": 4729
+  },
+  "separate-staff-login": {
+   "index": 156,
+   "detail": 9073,
+   "detailChars": 8125
   },
   "settings-apart-from-filters": {
-   "index": 159,
-   "detail": 16299,
-   "detailChars": 15291
+   "index": 0,
+   "detail": 16349,
+   "detailChars": 15335
+  },
+  "sidebar-app-nav": {
+   "index": 141,
+   "detail": 7069,
+   "detailChars": 6231
   },
   "skeleton-matches-layout": {
-   "index": 154,
-   "detail": 7947,
-   "detailChars": 7059
+   "index": 0,
+   "detail": 8004,
+   "detailChars": 7105
   },
   "sort-state-visible": {
-   "index": 143,
-   "detail": 7139,
-   "detailChars": 6318
+   "index": 0,
+   "detail": 7194,
+   "detailChars": 6367
   },
   "spacing-scale": {
-   "index": 144,
-   "detail": 5239,
-   "detailChars": 4544
+   "index": 0,
+   "detail": 5292,
+   "detailChars": 4591
   },
   "sticky-table-header": {
-   "index": 123,
-   "detail": 5561,
-   "detailChars": 4790
+   "index": 0,
+   "detail": 5616,
+   "detailChars": 4839
   },
   "submit-after-required": {
-   "index": 171,
-   "detail": 10612,
-   "detailChars": 9459
+   "index": 0,
+   "detail": 10663,
+   "detailChars": 9504
   },
   "success-fades-error-stays": {
-   "index": 156,
-   "detail": 8465,
-   "detailChars": 7424
+   "index": 146,
+   "detail": 10847,
+   "detailChars": 9605
   },
   "tab-own-content": {
    "index": 142,
-   "detail": 7415,
-   "detailChars": 6735
+   "detail": 7393,
+   "detailChars": 6713
+  },
+  "text-fits": {
+   "index": 137,
+   "detail": 11113,
+   "detailChars": 8886
   },
   "thumb-zone-actions": {
    "index": 149,
-   "detail": 8816,
-   "detailChars": 7740
+   "detail": 8817,
+   "detailChars": 7741
   },
   "tooltip-delay-group": {
    "index": 150,
-   "detail": 8461,
-   "detailChars": 7511
+   "detail": 8462,
+   "detailChars": 7512
   },
   "touch-target-size": {
    "index": 157,
-   "detail": 6997,
-   "detailChars": 5999
+   "detail": 6998,
+   "detailChars": 6000
   },
   "truncate-with-full-text": {
-   "index": 153,
-   "detail": 9522,
-   "detailChars": 8317
+   "index": 0,
+   "detail": 9571,
+   "detailChars": 8360
+  },
+  "type-fits-artwork": {
+   "index": 146,
+   "detail": 6374,
+   "detailChars": 5340
   },
   "undo-instead-of-confirm": {
-   "index": 150,
-   "detail": 12092,
-   "detailChars": 10978
+   "index": 0,
+   "detail": 12147,
+   "detailChars": 11027
   },
   "unsaved-changes-guard": {
    "index": 163,
-   "detail": 10926,
-   "detailChars": 9878
+   "detail": 10927,
+   "detailChars": 9879
   },
   "url-keeps-state": {
    "index": 143,
-   "detail": 7949,
-   "detailChars": 7162
+   "detail": 7950,
+   "detailChars": 7163
   },
   "validate-on-blur": {
-   "index": 149,
-   "detail": 9629,
-   "detailChars": 8675
+   "index": 0,
+   "detail": 9680,
+   "detailChars": 8720
   },
   "vi-number-date-format": {
-   "index": 166,
-   "detail": 6398,
-   "detailChars": 5790
+   "index": 0,
+   "detail": 6451,
+   "detailChars": 5837
   },
   "virtualize-long-lists": {
-   "index": 145,
-   "detail": 9430,
-   "detailChars": 8453
+   "index": 0,
+   "detail": 9480,
+   "detailChars": 8497
   },
   "visible-focus": {
    "index": 163,
-   "detail": 6559,
-   "detailChars": 5884
+   "detail": 6560,
+   "detailChars": 5885
   },
   "z-index-scale": {
-   "index": 158,
-   "detail": 6693,
-   "detailChars": 6023
+   "index": 0,
+   "detail": 6746,
+   "detailChars": 6070
   },
   "accordion-expand": {
    "index": 161,
@@ -596,8 +776,8 @@
   },
   "badge-pulse": {
    "index": 168,
-   "detail": 8606,
-   "detailChars": 7458
+   "detail": 8563,
+   "detailChars": 7415
   },
   "bar-morph-update": {
    "index": 166,
@@ -666,8 +846,8 @@
   },
   "gradient-ambient-bg": {
    "index": 139,
-   "detail": 8997,
-   "detailChars": 7889
+   "detail": 8954,
+   "detailChars": 7846
   },
   "header-shrink": {
    "index": 169,
@@ -716,8 +896,8 @@
   },
   "marquee-loop": {
    "index": 140,
-   "detail": 9298,
-   "detailChars": 8038
+   "detail": 9255,
+   "detailChars": 7995
   },
   "modal-scale-fade": {
    "index": 176,
@@ -746,8 +926,8 @@
   },
   "parallax-layers": {
    "index": 163,
-   "detail": 8686,
-   "detailChars": 7499
+   "detail": 8643,
+   "detailChars": 7456
   },
   "popover-origin-scale": {
    "index": 170,
@@ -791,8 +971,8 @@
   },
   "skeleton-shimmer": {
    "index": 162,
-   "detail": 9573,
-   "detailChars": 8301
+   "detail": 9530,
+   "detailChars": 8258
   },
   "stack-push-slide": {
    "index": 173,
@@ -856,6 +1036,7 @@
   }
  },
  "installed": [
+  "dm-video",
   "dm-web"
  ]
 }

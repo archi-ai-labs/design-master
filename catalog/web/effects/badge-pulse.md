@@ -20,7 +20,7 @@ params:
   other: "Vòng: scale 1 → 2.2, opacity 0.5 → 0. Chỉ transform/opacity, không animate boxShadow"
 reduced_motion: "Bỏ hẳn vòng lan và pop số. Badge vẫn hiện số tĩnh, có thể đổi màu đậm hơn để báo mức khẩn."
 interaction: auto
-related: [nudge-wiggle, row-highlight-flash, toast-stack, attention-is-warm, red-means-danger, motion-has-purpose-and-respects-reduced, attention-budget]
+related: [nudge-wiggle, row-highlight-flash, toast-stack, attention-is-warm, red-means-danger, attention-budget]
 status: approved
 review_note: ""
 sources:

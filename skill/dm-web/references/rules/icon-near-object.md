@@ -7,6 +7,9 @@ Icon · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
 - **Liên quan:** `icon-first`, `control-beside-target`, `copy-confirm`
 
+
+- **Nằm trong quy tắc gộp:** `icon-use`
+
 ## Quy tắc
 Nút chỉ có icon (sao chép, sửa, xoá, tải xuống) chỉ được dùng khi **nhìn vị trí là biết nó tác động vào đối tượng nào**:
 - đặt **trong** đối tượng (góc trên phải của ô nội dung, cuối ô đường dẫn) hoặc **sát cạnh** nó trên cùng một hàng;

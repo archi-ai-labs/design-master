@@ -20,7 +20,7 @@ params:
   other: "2-3 đốm radial-gradient, chỉ animate x/y/scale; KHÔNG animate filter blur; opacity 0.3-0.4; nút tạm dừng"
 reduced_motion: "Nền tĩnh (giữ màu, bỏ chuyển động). Bắt buộc useReducedMotion."
 interaction: auto
-related: [marquee-loop, parallax-layers, scroll-reveal, motion-has-purpose-and-respects-reduced]
+related: [marquee-loop, parallax-layers, scroll-reveal]
 status: approved
 review_note: ""
 sources:

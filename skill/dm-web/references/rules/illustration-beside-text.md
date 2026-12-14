@@ -5,7 +5,8 @@ Banner & minh hoạ · Hướng dẫn sử dụng (usage guideline) · bắt bu�
 
 > Minh hoạ trang trí (ngoài banner đầu trang) đặt cạnh chữ, không chiếm cả hàng. Màn hẹp giữ nhỏ, khoảng 20–30% bề ngang. Minh hoạ luôn phụ so với dữ liệu.
 
-- **Liên quan:** `page-banner-always`, `no-fake-numbers`, `illustration-plays-once`, `hide-empty-sections`
+- **Liên quan:** `page-banner-always`, `no-fake-numbers`, `illustration-plays-once`
+
 
 ## Quy tắc
 - Minh hoạ trang trí trong trang (đầu section, card, trạng thái rỗng) **đặt cạnh chữ**: cùng hàng với tiêu đề hoặc mô tả, không nằm riêng một hàng chiếm hết bề ngang.

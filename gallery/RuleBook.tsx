@@ -2,12 +2,13 @@
  * Trang của một quy tắc trong Thư viện (khung chung ở Library.tsx).
  * Bố cục để duyệt nhanh: câu quy tắc → demo Sai/Đúng với lời giải thích ngay dưới từng khung
  * → "Khác ở đâu" in đảo màu → các mục còn lại theo cột nhãn | nội dung; màn rộng có cột phụ.
- * Nguồn: catalog/web/rules + catalog/web/rule-demos. Thân bài tách bằng gallery/ruleSections.ts.
+ * Nguồn: catalog/<dir>/rules + catalog/web/rule-demos (sản phẩm rule_demos: false thì Sai/Đúng chỉ bằng chữ). Thân bài tách bằng gallery/ruleSections.ts.
  */
 import { useMemo, useState } from "react";
 import { Inline, Md, PageAside } from "./PageAside";
-import { label, ruleDemoFor, ruleSourceFor, type Rule } from "./data";
+import { label, ruleDemoFor, ruleSourceFor, TASK, type Rule } from "./data";
 import { Pair } from "./Book";
+import { PartList, PicturePair } from "./MergedRule";
 import { OpenFeedback } from "./ReviewBar";
 import { splitRule } from "./ruleSections";
 
@@ -31,11 +32,14 @@ export function RulePage({ r, autoplay, forceReduce, runhead }: { r: Rule; autop
           </p>
           <h1>{r.name_vi}</h1>
           <p className="rule-line">{r.rule}</p>
-          {r.short && <p className="rule-short"><span>Dòng skill đọc mỗi lần làm UI</span>{r.short.split(/`([^`]+)`/).map((t, i) => (i % 2 ? <code key={i}>{t}</code> : t))}</p>}
-          {r.quote && <blockquote className="quote">“{r.quote}”</blockquote>}
+          {r.short && <p className="rule-short"><span>Dòng skill đọc mỗi lần {TASK}</span>{r.short.split(/`([^`]+)`/).map((t, i) => (i % 2 ? <code key={i}>{t}</code> : t))}</p>}
+          {/* Lời gốc giữ nguyên văn, kể cả markdown (vd. câu chép từ CLAUDE.md của dự án video) */}
+          {r.quote && <blockquote className="quote">“<Inline src={r.quote} />”</blockquote>}
           <OpenFeedback id={r.id} />
 
-          {hasDemo ? (
+          {r.parts ? (
+            <PicturePair key={r.id} r={r} wrong={<Md className="verdict-note" src={parts.wrong} />} right={<Md className="verdict-note" src={parts.right} />} />
+          ) : hasDemo ? (
             <Pair key={r.id} e={r} autoplay={autoplay} forceReduce={forceReduce} stageClass="rule-stage"
               sides={[
                 { label: "Sai", tone: "wrong", C: demo?.Wrong, motionConfig: true, note: <Md src={parts.wrong} /> },
@@ -48,6 +52,7 @@ export function RulePage({ r, autoplay, forceReduce, runhead }: { r: Rule; autop
             </div>
           )}
           {parts.diff && <div className="diff"><span className="lab">Khác ở đâu</span><Md src={parts.diff} /></div>}
+          {r.parts && <PartList r={r} autoplay={autoplay} forceReduce={forceReduce} />}
 
           <dl className="secs">
             {parts.why && <><dt id="sec-why">Vì sao</dt><dd><p className="lead"><Inline src={parts.whyLead} /></p><Md className="soft" src={parts.whyRest} /></dd></>}

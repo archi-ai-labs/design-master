@@ -7,6 +7,7 @@ Ngôn ngữ & chữ · Nội dung & chữ (content design) · bắt buộc
 
 - **Liên quan:** `one-ui-language`, `aligned-form-grid`, `required-mark-warm`
 
+
 ## Quy tắc
 Mọi `input` và `textarea` có placeholder là **một giá trị mẫu cụ thể**, mở đầu bằng "VD:":
 - Tên tài khoản: "VD: @beecenter.edu"
@@ -26,10 +27,11 @@ Nhãn nói ô cần gì, ví dụ cho thấy điền thế nào. "Tên tài kho�
 ## Ngoại lệ
 - Ô đã có giá trị sẵn (sửa bản ghi): placeholder không hiện, không sao, nhưng vẫn khai để khi xoá trắng còn gợi ý.
 - Ô mật khẩu, ô mã OTP: không đưa ví dụ trông như giá trị thật; ghi yêu cầu (độ dài, ký tự) ở dòng mô tả dưới ô.
+- Ô tìm lớn ở đầu trang có ví dụ **tự gõ, tự xoá** lần lượt (gợi ý những gì tìm được): không cần chữ "VD:" ở đầu, vì chuyển động gõ đã cho thấy đó là ví dụ. Gõ đủ chậm để đọc kịp (Bee Center dùng trung bình 110 ms một ký tự, xoá 45 ms), mỗi lượt chạy dưới 5 giây rồi đứng yên (WCAG 2.2.2), bấm vào ô thì dừng, giảm chuyển động thì chỉ hiện một ví dụ đứng yên. Chỉ áp cho ô tìm lớn ở đầu trang, không cho ô nhập trong form.
 - Placeholder kiểu "Nhập tên tài khoản" chỉ nhắc lại nhãn, không phải ví dụ, nên không đạt quy tắc này.
 
 ## Cách kiểm
-- Tìm mọi `<input` (trừ `hidden`, `checkbox`, `radio`) và `<textarea`: phải có `placeholder` bắt đầu bằng "VD:".
+- Tìm mọi `<input` (trừ `hidden`, `checkbox`, `radio`) và `<textarea`: phải có `placeholder` bắt đầu bằng "VD:" (trừ ô tìm lớn tự gõ ví dụ, theo Ngoại lệ).
 - Mỗi ô có nhãn hiện thật (`<label>` hoặc `aria-labelledby`), không dùng placeholder thay nhãn.
 - Ví dụ phải hợp lệ: dán nguyên ví dụ vào ô thì form chấp nhận.
 

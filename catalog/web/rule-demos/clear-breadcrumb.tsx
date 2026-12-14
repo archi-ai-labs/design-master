@@ -14,6 +14,7 @@ function Body() {
 }
 
 const link = { color: "var(--k-muted)", textDecoration: "none", fontSize: 13 } as const;
+const srOnly = { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" } as const;
 
 /** Sai: các cấp cha là những dòng xám chồng lên nhau — không có dấu phân cách, không có lối quay lại. */
 export function Wrong() {
@@ -28,7 +29,7 @@ export function Wrong() {
   );
 }
 
-/** Đúng: một hàng breadcrumb có nút quay lại, dấu ">" rõ, trang hiện tại có aria-current. */
+/** Đúng: một hàng breadcrumb có nút quay lại, dấu ">" rõ; tiêu đề ngay dưới nên hàng chỉ ghi trang cha, tên trang chỉ cho trình đọc màn hình. */
 export function Right() {
   return (
     <div style={{ padding: 16, display: "grid", gap: 10, alignContent: "start" }}>
@@ -45,10 +46,10 @@ export function Right() {
                 <span aria-hidden="true" style={{ color: "var(--k-muted)", fontWeight: 700 }}>&gt;</span>
               </li>
             ))}
-            <li aria-current="page" style={{ color: "var(--k-fg)", fontWeight: 600, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{PAGE}</li>
+            <li aria-current="page" style={srOnly}>{PAGE}</li>
           </ol>
         </nav>
-        <strong style={{ fontSize: 17 }}>{PAGE}</strong>
+        <h3 style={{ margin: 0, fontSize: 17 }}>{PAGE}</h3>
       </div>
       <Body />
     </div>

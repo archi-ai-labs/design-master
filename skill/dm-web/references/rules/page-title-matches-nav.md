@@ -7,6 +7,7 @@ Thứ bậc & định hướng · Nội dung & chữ (content design) · nên
 
 - **Liên quan:** `current-location-visible`, `clear-breadcrumb`, `headings-in-order`, `one-ui-language`
 
+
 ## Quy tắc
 - Bấm mục "Báo cáo" thì trang mở ra có h1 "Báo cáo", không phải một tên khác cùng nghĩa.
 - `<title>` = tên trang · tên sản phẩm (vd. "Báo cáo · Bee Studio"). Trang chi tiết: tên mục · tên khu · tên sản phẩm.

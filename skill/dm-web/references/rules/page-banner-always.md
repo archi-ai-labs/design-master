@@ -9,6 +9,7 @@ Người dùng: “khoảng trống rất khó chịu”
 
 - **Liên quan:** `illustration-beside-text`, `no-fake-numbers`, `illustration-plays-once`
 
+
 ## Quy tắc
 - **Luôn hiện.** Banner đầu trang không có nút ẩn, thu gọn hay đóng.
 - **Màn rộng:**

@@ -7,6 +7,9 @@ Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guidelin
 
 - **Liên quan:** `truncate-with-full-text`, `reflow-320`, `resilient-content-length`, `equal-height-cards`
 
+
+- **Nằm trong quy tắc gộp:** `text-fits`
+
 ## Quy tắc
 - Trong hàng flex, phần tử co giãn chứa chữ (`flex: 1`) luôn kèm `min-width: 0`. Cột flex dọc thì cùng lý với `min-height: 0` khi cần cuộn bên trong.
 - Trong grid, cột chứa chữ dài dùng `minmax(0, 1fr)` thay cho `1fr`, hoặc đặt `min-width: 0` trên ô.

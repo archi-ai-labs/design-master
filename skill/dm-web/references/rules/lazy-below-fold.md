@@ -7,6 +7,9 @@ Hiệu năng & tải trang · Hướng dẫn sử dụng (usage guideline) · n�
 
 - **Liên quan:** `image-dimensions`, `skeleton-matches-layout`, `virtualize-long-lists`, `page-banner-always`
 
+
+- **Nằm trong quy tắc gộp:** `image-loading`
+
 ## Quy tắc
 - Ảnh chính ở đầu trang (ảnh bìa bài, banner, ảnh sản phẩm đầu tiên): **không** đặt `loading="lazy"`, thêm `fetchpriority="high"`.
 - `fetchpriority="high"` chỉ đặt cho một vài ảnh quan trọng nhất trong khung nhìn đầu, không rải cho mọi ảnh: đây là mức ưu tiên so với các ảnh khác.

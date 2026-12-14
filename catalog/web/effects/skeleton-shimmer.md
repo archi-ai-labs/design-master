@@ -20,7 +20,7 @@ params:
   other: "Một dải gradient cho cả vùng, x -100% → 100%; độ sáng dải ≤65% trắng trên khối xám nhạt; khung cùng kích thước nội dung thật"
 reduced_motion: "Tắt dải sáng, giữ khung xương tĩnh (useReducedMotion). Khung tĩnh + aria-busy vẫn đủ báo đang tải."
 interaction: auto
-related: [content-fade-in, progress-indicator, optimistic-update, skeleton-matches-layout, response-time-feedback, no-fake-numbers, motion-has-purpose-and-respects-reduced]
+related: [content-fade-in, progress-indicator, optimistic-update, skeleton-matches-layout, response-time-feedback, no-fake-numbers]
 status: approved
 review_note: ""
 sources:

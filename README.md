@@ -1,10 +1,10 @@
 # Design Master — thư viện thiết kế UI + Claude Code skill
 
-Mỗi sản phẩm thiết kế (web, sau này video, game) là một skill riêng. Sản phẩm Web UI có hai loại mục: **quy tắc UI** (màu, điều khiển, form, xác nhận, bộ lọc, trang…) và **hiệu ứng chuyển động**. Mỗi mục có demo sống so sánh (quy tắc: Sai/Đúng; hiệu ứng: bản thuần/có hiệu ứng), nguồn, và code React + Motion. Bạn duyệt trong gallery; skill sinh từ đúng các mục đó.
+Mỗi sản phẩm thiết kế (web, video, sau này game) là một skill riêng. Sản phẩm Web UI có hai loại mục: **quy tắc UI** (màu, điều khiển, form, xác nhận, bộ lọc, trang…) và **hiệu ứng chuyển động**. Mỗi mục có demo sống so sánh (quy tắc: Sai/Đúng; hiệu ứng: bản thuần/có hiệu ứng), nguồn, và code React + Motion. Bạn duyệt trong gallery; skill sinh từ đúng các mục đó.
 
 ```
 catalog/                 ← NGUỒN DUY NHẤT (sửa ở đây)
-  products.yaml          sản phẩm thiết kế: web (live), video, game (planned); mỗi sản phẩm một skill
+  products.yaml          sản phẩm thiết kế: web, video (live), game (planned); mỗi sản phẩm một skill
   SCHEMA.md · FEEDBACK.md  schema và quy trình góp ý, chung cho mọi sản phẩm
   feedback-channel.json  repo GitHub nhận góp ý từ máy khác
   web/                   dữ liệu sản phẩm Web UI (skill dm-web)
@@ -15,9 +15,11 @@ catalog/                 ← NGUỒN DUY NHẤT (sửa ở đây)
     rules/<id>.md        quy tắc       rule-demos/<id>.tsx   Wrong + Right
     effects/<id>.md      hiệu ứng      demos/<id>.tsx        Plain + Animated
     tokens.ts · foundations/
-gallery/                 app Vite: trang chủ Sản phẩm; trong sản phẩm có Thư viện, Góp ý, Skill, Tham khảo
+  video/                 quy tắc dựng video (skill dm-video): taxonomy.yaml, feedback.json, rules/<id>.md; chưa có demo (products.yaml › rule_demos: false)
+gallery/                 app Vite: trang chủ Sản phẩm; trong sản phẩm (?p=<key>) có Thư viện, Góp ý; web thêm Skill, Tham khảo
   skill-sizes.json       SINH TỰ ĐỘNG bởi build-skill: độ dài skill, đã cài chưa (tab Skill)
 skill/dm-web/            skill của sản phẩm Web UI (SKILL.md viết tay; references/ SINH TỰ ĐỘNG)
+skill/dm-video/          skill của sản phẩm Video (như trên)
 scripts/                 validate · lint-ui · lint-motion · build-skill · feedback · report · nudge (hook) · check-sources
 evals/                   kịch bản + runner so sánh có/không skill (phần chuyển động)
 ```

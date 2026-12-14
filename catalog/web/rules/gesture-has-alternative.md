@@ -10,7 +10,7 @@ scope: fixed
 origin: proposed
 components: [list, card, sheet]
 interaction: tap
-related: [keyboard-reachable, control-beside-target, delete-on-item, touch-target-size, motion-has-purpose-and-respects-reduced, swipe-actions, drag-reorder, carousel-snap-drag, bottom-sheet-drag, pull-to-refresh]
+related: [keyboard-reachable, control-beside-target, delete-on-item, touch-target-size, swipe-actions, drag-reorder, carousel-snap-drag, bottom-sheet-drag, pull-to-refresh]
 autoplay:
   - [drag, "drag", -150, 0]
   - [wait, 1200]

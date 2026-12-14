@@ -7,6 +7,7 @@
 
 - **Liên quan:** `red-means-danger`, `mostly-neutral-color`, `required-mark-warm`, `badge-pulse`, `attention-budget`, `row-highlight-flash`
 
+
 ## Quy tắc
 Thứ gì **đang chờ mình xử lý** (Chờ duyệt, Cần bổ sung, Sắp đến hạn) hiện bằng **cam hoặc vàng**: nền cam nhạt, chữ cam đậm đủ tương phản.
 - Không dùng đỏ: đỏ dành cho lỗi và xoá (`red-means-danger`).

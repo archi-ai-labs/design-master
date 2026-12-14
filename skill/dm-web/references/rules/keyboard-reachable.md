@@ -7,6 +7,7 @@
 
 - **Liên quan:** `visible-focus`, `link-vs-button`, `custom-dropdown`, `confirm-delete-and-edit`, `drag-reorder`, `carousel-snap-drag`, `gesture-has-alternative`
 
+
 ## Quy tắc
 - Thứ bấm được dùng phần tử gốc: `<button>` cho hành động, `<a href>` cho điều hướng. Không gắn `onClick` lên `<div>`, `<span>`, `<li>`, `<tr>`.
 - Bắt buộc phải dùng phần tử khác (widget tự vẽ): thêm vai trò ARIA, `tabindex="0"` và xử lý phím như mẫu WAI-ARIA tương ứng.

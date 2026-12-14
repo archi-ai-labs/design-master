@@ -7,6 +7,7 @@ Form · Hướng dẫn sử dụng (usage guideline) · nên
 
 - **Liên quan:** `touch-target-size`, `keyboard-reachable`, `visible-focus`, `aligned-form-grid`
 
+
 ## Quy tắc
 - Mỗi checkbox, radio có `<label>`: bọc cả ô lẫn chữ, hoặc `<label for>` trỏ tới `id` của ô.
 - Cả hàng (ô, khoảng cách, chữ) là một vùng bấm liền, không có khe chết giữa ô và chữ. Đặt `padding` trên `<label>`, không đặt `margin` giữa ô và chữ.

@@ -7,6 +7,7 @@ Ngôn ngữ & chữ · Nội dung & chữ (content design) · nên
 
 - **Liên quan:** `action-button-labels`, `one-ui-language`, `plain-words`
 
+
 ## Quy tắc
 - Mọi chữ giao diện viết hoa kiểu câu: chỉ hoa **chữ cái đầu** và **tên riêng**. "Lịch đăng bài", "Tạo bài mới", "Đã lên lịch".
 - Không viết hoa chữ đầu mọi từ ("Tạo Bài Mới", "Đã Lên Lịch").

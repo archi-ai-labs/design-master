@@ -3,15 +3,18 @@
 # min-loading-duration — Skeleton hiện sau một nhịp trễ và ở đủ lâu, không nháy
 Phản hồi & trạng thái · Mẫu giải pháp UX (pattern) · nên
 
-> Vùng nội dung đang tải chỉ hiện skeleton hay vòng xoay nếu sau khoảng 150–300 ms vẫn chưa có dữ liệu. Đã hiện thì giữ ít nhất khoảng 300–500 ms rồi mới thay bằng nội dung, để không nháy. Không áp cho nút đang gửi.
+> Vùng nội dung đang tải chỉ hiện skeleton hay vòng xoay nếu sau 300 ms vẫn chưa có dữ liệu. Đã hiện thì giữ ít nhất 300 ms rồi mới thay bằng nội dung, để không nháy. Không áp cho nút đang gửi.
 
 - **Liên quan:** `skeleton-matches-layout`, `response-time-feedback`, `busy-submit`, `error-state-retry`, `skeleton-shimmer`, `content-fade-in`
 
+
+- **Nằm trong quy tắc gộp:** `loading-feedback`
+
 ## Quy tắc
 - Áp cho chỗ giữ chỗ **thay cho một vùng nội dung** (skeleton danh sách, thẻ, bảng; vòng xoay giữa một khối). Nút đang gửi theo `busy-submit` và `response-time-feedback`, không theo quy tắc này.
-- **Trễ trước khi hiện:** bắt đầu tải thì hẹn giờ khoảng 150–300 ms. Dữ liệu về trước mốc đó: hiện thẳng nội dung, không có skeleton.
-- Khoảng 150–300 ms là mức tối thiểu. Vùng thường tải xong dưới 1 giây có thể đặt trễ dài hơn, vì NN/g cho rằng dưới 1 giây thì không cần chỉ báo.
-- **Giữ tối thiểu:** skeleton đã hiện thì ở ít nhất khoảng 300–500 ms, kể cả khi dữ liệu về ngay sau đó. Hết mốc mới thay bằng nội dung.
+- **Trễ trước khi hiện:** bắt đầu tải thì hẹn giờ 300 ms. Dữ liệu về trước mốc đó: hiện thẳng nội dung, không có skeleton.
+- Cả sản phẩm dùng chung một mốc 300 ms. Các nguồn lệch nhau (Vercel 150–300 ms, NN/g 1 giây); 300 ms là mốc người dùng đã chọn.
+- **Giữ tối thiểu:** skeleton đã hiện ở ít nhất 300 ms, kể cả khi dữ liệu về ngay sau đó. Hết mốc mới thay bằng nội dung.
 - Trong lúc chờ mốc trễ, giữ nguyên nội dung cũ (nếu có) và đặt `aria-busy="true"` trên vùng; không xoá trắng vùng.
 - Skeleton đúng hình bố cục thật theo `skeleton-matches-layout`.
 - Lỗi về trong lúc skeleton đang giữ: cũng chờ hết mốc rồi mới hiện lỗi theo `error-state-retry`.
@@ -21,7 +24,7 @@ Chỉ báo tải hiện rồi tắt trong chớp mắt chỉ gây nháy: ngườ
 
 ## Sai và đúng
 **Sai:** Bộ lọc "Hôm nay / Tuần này / Tháng này" của danh sách bài đăng. Bấm lọc nào, skeleton cũng hiện ngay rồi biến mất khi dữ liệu về: lần trả lời sau 120 ms chỉ còn một cái chớp, lần 380 ms là một nhịp nháy ngắn.
-**Đúng:** Cùng bộ lọc và cùng tốc độ trả lời. Lần 120 ms: danh sách đổi thẳng, không có skeleton. Lần 380 ms: skeleton hiện ở mốc 200 ms và ở đủ 400 ms. Lần 1.200 ms: skeleton hiện ở mốc 200 ms cho tới khi dữ liệu về.
+**Đúng:** Cùng bộ lọc và cùng tốc độ trả lời. Lần 120 ms: danh sách đổi thẳng, không có skeleton. Lần 380 ms: skeleton hiện ở mốc 300 ms và ở đủ 300 ms. Lần 1.200 ms: skeleton hiện ở mốc 300 ms cho tới khi dữ liệu về.
 **Tại sao khác:** Mỗi lần tải chỉ có hai trạng thái rõ ràng: nội dung đổi ngay, hoặc một skeleton đứng yên đủ lâu. Không còn trường hợp loé lên rồi tắt.
 
 ## Ngoại lệ
@@ -40,9 +43,9 @@ Chỉ báo tải hiện rồi tắt trong chớp mắt chỉ gây nháy: ngườ
 import { useEffect, useRef, useState } from "react";
 import { k } from "../demo-kit";
 
-/** Mốc của quy tắc (README Vercel: trễ ~150–300 ms, giữ tối thiểu ~300–500 ms). */
-const SHOW_DELAY = 200;
-const MIN_VISIBLE = 400;
+/** Mốc của quy tắc: một mốc 300 ms cho cả trễ lẫn giữ tối thiểu. */
+const SHOW_DELAY = 300;
+const MIN_VISIBLE = 300;
 
 type Range = "today" | "week" | "month";
 const LABEL: Record<Range, string> = { today: "Hôm nay", week: "Tuần này", month: "Tháng này" };
@@ -156,7 +159,7 @@ export function Wrong() {
   return <Panel state={useLoadImmediate()} />;
 }
 
-/** Đúng: trễ 200 ms trước khi hiện, giữ tối thiểu 400 ms; lần tải nhanh đổi thẳng nội dung. */
+/** Đúng: trễ 300 ms trước khi hiện, giữ tối thiểu 300 ms; lần tải nhanh đổi thẳng nội dung. */
 export function Right() {
   return <Panel state={useLoadDelayed()} />;
 }

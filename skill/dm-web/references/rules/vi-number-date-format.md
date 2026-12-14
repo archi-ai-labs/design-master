@@ -7,6 +7,9 @@ Ngôn ngữ & chữ · Nội dung & chữ (content design) · nên
 
 - **Liên quan:** `one-ui-language`, `numbers-right-aligned`, `example-placeholder`, `right-input-type`, `number-ticker`
 
+
+- **Nằm trong quy tắc gộp:** `local-formats`
+
 ## Quy tắc
 - **Số:** dấu chấm ngăn nghìn, dấu phẩy thập phân: `1.234.567`, `12,5`.
 - **Phần trăm:** `12,5%`, không có khoảng trắng trước `%`.

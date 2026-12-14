@@ -6,6 +6,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
+import { composeRules } from "../gallery/ruleSections.ts";
 
 export const ROOT = new URL("..", import.meta.url).pathname;
 export const EFFECTS = join(ROOT, "catalog/web/effects");
@@ -52,6 +53,12 @@ export interface Rule extends Base {
   verified_at?: string;
   demo?: boolean;
   sources?: { title: string; url: string }[];
+  /** Quy tắc gộp: id các quy tắc bên trong; Quy tắc, Ngoại lệ, Cách kiểm, mức, nguồn lấy từ chúng (composeRules) */
+  parts?: string[];
+  /** Suy ra khi nạp: quy tắc này là phần của quy tắc gộp nào */
+  part_of?: string;
+  /** Hiệu ứng luôn đi kèm quy tắc này (hiện ngay ở dòng chỉ mục của skill) */
+  motion?: string[];
 }
 
 export function splitFrontmatter(src: string) {
@@ -68,7 +75,9 @@ function loadDir<T>(dir: string, defaults: object = {}): T[] {
   });
 }
 export const loadEffects = () => loadDir<Effect>(EFFECTS);
-export const loadRules = () => loadDir<Rule>(RULES, { demo: true });
+/** Quy tắc của một sản phẩm (catalog/products.yaml › dir); mặc định web. */
+export const loadRules = (product = "web") => composeRules(loadDir<Rule>(join(ROOT, "catalog", product, "rules"), { demo: true }));
+export const picturePath = (product: string, id: string) => join(ROOT, "catalog", product, "pictures", `${id}.html`);
 
 export const demoPath = (id: string) => join(DEMOS, `${id}.tsx`);
 export const hasDemo = (id: string) => existsSync(demoPath(id));
@@ -76,7 +85,13 @@ export const ruleDemoPath = (id: string) => join(RULE_DEMOS, `${id}.tsx`);
 
 // ---------- Taxonomy ----------
 export type Taxonomy = Record<string, Record<string, unknown>>;
-export const loadTaxonomy = () => parse(readFileSync(join(ROOT, "catalog/web/taxonomy.yaml"), "utf8")) as Taxonomy;
+export const loadTaxonomy = (product = "web") => parse(readFileSync(join(ROOT, "catalog", product, "taxonomy.yaml"), "utf8")) as Taxonomy;
+
+// ---------- Sản phẩm (catalog/products.yaml) ----------
+export interface Product { key: string; vi: string; icon: string; skill: string; dir: string; status: "live" | "planned"; desc: string }
+export const loadProducts = () =>
+  Object.entries((parse(readFileSync(join(ROOT, "catalog/products.yaml"), "utf8")) as { products: Record<string, Omit<Product, "key">> }).products ?? {})
+    .map(([key, p]) => ({ key, ...p }) as Product);
 /** Nhãn tiếng Việt của một giá trị taxonomy (chuỗi, hoặc `{ vi }`). */
 export const label = (tax: Taxonomy, group: string, key: string) => {
   const v = tax[group]?.[key];
@@ -86,9 +101,13 @@ export const label = (tax: Taxonomy, group: string, key: string) => {
 export const interactionsFor = (tax: Taxonomy, type: ItemType) =>
   Object.entries(tax.interactions ?? {}).filter(([, v]) => ((v as { for?: string[] }).for ?? []).includes(type)).map(([k]) => k);
 
-// ---------- Góp ý (catalog/web/feedback.json, quy trình: catalog/FEEDBACK.md) ----------
+// ---------- Góp ý (catalog/<dir>/feedback.json, quy trình: catalog/FEEDBACK.md) ----------
 export interface FeedbackEntry { id: string; kind: "effects" | "rules"; part: string; reasons: string[]; note: string; at: string; resolved?: string }
-export const loadFeedback = () => (JSON.parse(readFileSync(FEEDBACK, "utf8")) as { items: FeedbackEntry[] }).items;
+/** Góp ý "Cần sửa" của một sản phẩm (catalog/<dir>/feedback.json); chưa có file thì rỗng. */
+export const loadFeedback = (product = "web") => {
+  const f = join(ROOT, "catalog", product, "feedback.json");
+  return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as { items: FeedbackEntry[] }).items : [];
+};
 export const openFeedback = (items: FeedbackEntry[], id: string) => items.filter((f) => f.id === id && !f.resolved);
 /** Góp ý mở của một mục, gộp một dòng để trích vào skill. */
 export const pendingText = (items: FeedbackEntry[], id: string) =>

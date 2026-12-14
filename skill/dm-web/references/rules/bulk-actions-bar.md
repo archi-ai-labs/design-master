@@ -7,6 +7,7 @@
 
 - **Liên quan:** `confirm-delete-and-edit`, `delete-on-item`, `red-means-danger`, `icon-first`, `selected-is-neutral`, `control-beside-target`, `not-color-alone`
 
+
 ## Quy tắc
 - Mỗi mục có ô chọn; bấm cả nhãn cũng chọn được (ô chọn nằm trong `<label>`).
 - Chưa chọn gì: không có thanh hành động hàng loạt, đầu danh sách chỉ có tiêu đề và ô "Chọn tất cả".

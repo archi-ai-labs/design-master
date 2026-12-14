@@ -7,6 +7,9 @@ Bảng & số liệu · Hướng dẫn sử dụng (usage guideline) · nên
 
 - **Liên quan:** `vi-number-date-format`, `sticky-table-header`, `sort-state-visible`, `equal-height-cards`, `number-ticker`
 
+
+- **Nằm trong quy tắc gộp:** `readable-tables`
+
 ## Quy tắc
 - Cột chứa số để so sánh (tiền, số lượng, phần trăm) **canh phải** trong ô.
 - Tiêu đề của cột số cũng canh phải, để nhãn đứng ngay trên con số.

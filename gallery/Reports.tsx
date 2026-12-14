@@ -6,7 +6,7 @@
  * Claude xử lý theo catalog/FEEDBACK.md và ghi resolved.
  */
 import { useState } from "react";
-import { effects, reportIsOpen, reports, rules, type Report, type ReportKind, type ReportStatus } from "./data";
+import { effects, findRule, reportIsOpen, reports, type Report, type ReportKind, type ReportStatus } from "./data";
 
 const REPORT_ASK = "Xử lý góp ý từ dự án trong design-master";
 const KIND: Record<ReportKind, string> = {
@@ -29,7 +29,7 @@ function groups(list: Report[]) {
   for (const r of list) by.set(r.target ?? "", [...(by.get(r.target ?? "") ?? []), r]);
   return [...by.entries()]
     .map(([target, items]) => {
-      const rule = rules.find((x) => x.id === target);
+      const rule = findRule(target);
       const fx = effects.find((x) => x.id === target);
       return {
         target, items,

@@ -7,6 +7,7 @@
 
 - **Liên quan:** `keyboard-reachable`, `visible-focus`, `confirm-delete-and-edit`, `delete-on-item`, `detail-in-drawer`, `entry-form-in-dialog`, `unsaved-changes-guard`, `custom-dropdown`
 
+
 ## Quy tắc
 - **Mở:** focus chuyển vào trong lớp phủ. Chỗ đặt focus đầu tiên theo quy tắc của từng loại: Huỷ (`confirm-delete-and-edit`), Ở lại (`unsaved-changes-guard`), ô đầu tiên (`entry-form-in-dialog`), drawer (`detail-in-drawer`).
 - **Dialog modal** (`aria-modal="true"`, có lớp nền che): Tab ở phần tử cuối quay về phần tử đầu trong dialog, Shift+Tab ở phần tử đầu quay về phần tử cuối. Phần trang phía sau đặt `inert` để chuột và bàn phím không chạm tới.

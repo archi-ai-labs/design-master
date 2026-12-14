@@ -7,6 +7,7 @@ Trang & tab · Mẫu giải pháp UX (pattern) · bắt buộc
 
 - **Liên quan:** `tab-own-content`, `analytics-order`, `submit-after-required`, `modal-scale-fade`, `drawer-slide`
 
+
 ## Quy tắc
 - Áp cho **mọi** form tạo mới hay nhập liệu mở từ một nút: "Thêm việc", "Tạo dự án", "Thêm kênh", "Cập nhật số liệu"… trên trang danh sách, bảng, tổng quan hay phân tích.
 - Trang phân tích (số liệu, biểu đồ, bảng) **chỉ để đọc**. Form nhập hay cập nhật dữ liệu không nằm inline trên trang đó.

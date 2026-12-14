@@ -7,6 +7,7 @@ Ngôn ngữ & chữ · Nội dung & chữ (content design) · nên
 
 - **Liên quan:** `action-button-labels`, `busy-submit`, `truncate-with-full-text`, `confirm-delete-and-edit`, `icon-first`, `sentence-case`
 
+
 ## Quy tắc
 - Mọi chỗ cần dấu lửng dùng **một ký tự** `…` (U+2026), không dùng `...` ba dấu chấm.
 - Mục trong menu (menu ⋯, menu chuột phải, menu thả xuống của nút) mà bấm vào mở bước hỏi thêm thông tin trước khi làm (gõ tên mới, chọn nơi chuyển tới, chọn định dạng xuất): kết thúc bằng `…`. VD: "Đổi tên…", "Chuyển sang chiến dịch…", "Xuất báo cáo…".

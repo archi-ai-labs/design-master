@@ -7,6 +7,7 @@ Banner & minh hoạ · Nội dung & chữ (content design) · cố định (DESI
 
 - **Liên quan:** `page-banner-always`, `illustration-beside-text`, `icon-first`, `real-brand-logos`, `chart-direct-labels`
 
+
 ## Quy tắc
 Hỏi "bỏ ảnh này đi thì người đọc mất gì?", rồi chọn:
 - **Ảnh mang thông tin** (ảnh bìa bài, ảnh sản phẩm, ảnh chụp màn hình): alt nói ngắn gọn điều ảnh cho thấy, không bắt đầu bằng "Ảnh của…".

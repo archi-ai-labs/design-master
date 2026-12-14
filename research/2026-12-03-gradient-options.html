@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chọn kiểu gradient</title>
+<!-- Ba hướng gradient cho quy tắc gradient-for-depth, dựng trên cùng một màn hình. Kỹ thuật: nhiều lớp sáng mờ, trộn màu OKLCH, hạt mịn. -->
+<style>
+  :root { --ink: #0c1030; --mut: #575c78; --line: #e3e5ee; --brand: oklch(0.44 0.19 268); }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 400 15px/1.5 -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+  header button { margin-left: auto; font: inherit; font-weight: 600; border: 1px solid #b9bccb; background: #fff; color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  section { margin-top: 34px; }
+  h2 { margin: 0 0 10px; font-size: 17px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+  h2 small { font-weight: 400; font-size: 14px; color: var(--mut); }
+  .app { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fff; }
+  .hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 8px; padding: 26px 28px; min-height: 206px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .hero p { margin: 0; }
+  .num { font-size: clamp(30px, 5.4vw, 46px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; font-variant-numeric: tabular-nums; }
+  .cta { align-self: flex-start; border-radius: 8px; padding: 8px 14px; font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .stats div { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .stats span { color: var(--mut); font-size: 14px; } .stats b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .light { position: absolute; z-index: -1; border-radius: 50%; filter: blur(44px); animation: drift 16s ease-in-out infinite alternate; }
+  .grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: soft-light; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  @keyframes drift { to { transform: translate(-26px, 16px) scale(1.08); } }
+  .still .light, .still .silk g { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .light, .silk g { animation: none !important; } }
+
+  .old .hero { background: linear-gradient(120deg, #1f4fd8, #14307f); color: #fff; }
+  .old .cta { background: #fff; color: var(--ink); }
+
+  /* A · Rạng sáng: nền gần trắng, ánh sáng tụ ở góc phải */
+  .dawn .hero { background: #fafbff; box-shadow: inset 0 0 0 1px rgb(12 16 48 / .07); }
+  .dawn .light { filter: blur(58px); }
+  .dawn .l1 { width: 56%; height: 120%; right: -14%; top: -62%; background: oklch(0.76 0.125 262); }
+  .dawn .l2 { width: 50%; height: 90%; right: -4%; top: 22%; background: oklch(0.89 0.065 285); }
+  .dawn .l3 { width: 34%; height: 70%; right: -10%; top: 74%; background: oklch(0.92 0.06 50); }
+  .dawn .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(102deg in oklab, #fafbff 30%, rgb(250 251 255 / .82) 46%, rgb(250 251 255 / .34) 64%, transparent 86%); }
+  .dawn .cta, .silkcard .cta { background: var(--ink); color: #fff; }
+
+  /* B · Chàm đêm: nền chàm rất tối, sáng lên từ mép dưới */
+  .night .hero { background: oklch(0.205 0.062 272); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), inset 0 0 0 1px rgb(255 255 255 / .05); }
+  .night .l1 { width: 74%; height: 120%; right: -14%; top: 56%; background: oklch(0.47 0.2 266); }
+  .night .l2 { width: 36%; height: 66%; right: 2%; top: 80%; background: oklch(0.74 0.125 232); }
+  .night .l3 { width: 24%; height: 30%; right: 6%; top: 96%; background: oklch(0.93 0.045 225); filter: blur(26px); }
+  .night .grain { opacity: .5; }
+  .night .cta { background: #fff; color: var(--ink); }
+  .night .sub { color: #c9cee8; }
+
+  /* C · Lụa chàm: nền trắng, dải lụa dệt từ nhiều sợi mảnh */
+  .silkcard .hero { background: #fff; box-shadow: inset 0 0 0 1px rgb(12 16 48 / .08); }
+  .silk { position: absolute; z-index: -1; right: 0; top: 0; height: 100%; width: 60%; overflow: visible; }
+  .silk g { animation: sway 14s ease-in-out infinite alternate; }
+  @keyframes sway { to { transform: translate(-16px, 5px); } }
+  .dawn .sub, .silkcard .sub { color: #454a68; }
+  @media (max-width: 560px) { .hero { padding: 20px; } .silk { top: auto; bottom: 0; width: 66%; height: 50%; -webkit-mask: linear-gradient(transparent 6%, #000 62%); mask: linear-gradient(transparent 6%, #000 62%); } .stats div { padding: 10px; } .stats b { font-size: 17px; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Chọn kiểu gradient</h1><button type="button" id="pause" aria-pressed="false">Tạm dừng chuyển động</button></header>
+  <div id="list"></div>
+</main>
+<script>
+const light = '<i class="light l1"></i><i class="light l2"></i><i class="light l3"></i>';
+// Dải lụa: sợi mảnh xoè ở trên, thắt lại ở giữa rồi lật sang bên kia, như tấm lụa xoắn
+function silk() {
+  const N = 110, lines = [];
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1), s = Math.sin(t * Math.PI);
+    const top = 205 + 235 * t, end = 655 - 330 * t;
+    const color = `oklch(${(0.42 + 0.36 * t).toFixed(3)} ${(0.2 - 0.085 * t).toFixed(3)} ${(276 - 44 * t).toFixed(1)})`;
+    lines.push(`<path d="M${top.toFixed(1)} -20 C ${(top + 46 + 30 * s).toFixed(1)} 96, ${(end - 120 + 60 * t).toFixed(1)} 108, ${end.toFixed(1)} 264" stroke="${color}" stroke-width="1.05" stroke-opacity="${(0.5 + 0.42 * s).toFixed(2)}" fill="none"/>`);
+  }
+  return `<svg class="silk" viewBox="150 0 470 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g>${lines.join("")}</g></svg>`;
+}
+const OPTIONS = [
+  ["dawn", "A · Rạng sáng", "nền sáng, màu chỉ là ánh sáng ở góc", light + '<i class="grain" style="opacity:.35"></i>'],
+  ["night", "B · Chàm đêm", "nền tối, sáng dần từ mép dưới", light + '<i class="grain"></i>'],
+  ["silkcard", "C · Lụa chàm", "nền trắng, dải lụa dệt từ sợi mảnh", silk()],
+  ["old", "Bản cũ", "hai màu kéo thẳng", ""],
+];
+document.getElementById("list").innerHTML = OPTIONS.map(([cls, name, note, art]) => `
+  <section class="${cls}" aria-labelledby="h-${cls}"><h2 id="h-${cls}">${name} <small>${note}</small></h2>
+    <div class="app">
+      <div class="hero">${art}<div><p class="sub">Doanh thu tháng 12</p><p class="num">248.500.000 ₫</p><p class="sub">▲ 12% so với tháng 11</p></div><span class="cta">Xem báo cáo</span></div>
+      <div class="stats"><div><span>Đơn mới</span><b>36</b></div><div><span>Khách</span><b>128</b></div><div><span>Hoàn tiền</span><b>2</b></div></div>
+    </div></section>`).join("");
+document.getElementById("pause").addEventListener("click", (e) => {
+  const on = document.body.classList.toggle("still");
+  e.currentTarget.setAttribute("aria-pressed", on);
+  e.currentTarget.textContent = on ? "Cho chuyển động lại" : "Tạm dừng chuyển động";
+});
+</script>
+</body>
+</html>

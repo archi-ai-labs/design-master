@@ -7,6 +7,7 @@ Thứ bậc & định hướng · Mẫu giải pháp UX (pattern) · bắt buộ
 
 - **Liên quan:** `attention-is-warm`, `control-beside-target`, `no-extra-control-row`, `attention-budget`
 
+
 ## Quy tắc
 Mỗi trang có một điều khiển quyết định công việc tiếp theo (ví dụ trang chi tiết bài: trạng thái trong luồng duyệt). Điều khiển đó phải:
 - **nổi bật**: là một khối riêng ở đầu nội dung, trạng thái hiện to và có màu theo nghĩa (chờ duyệt là cam);

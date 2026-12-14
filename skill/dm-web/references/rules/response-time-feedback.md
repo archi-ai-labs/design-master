@@ -7,6 +7,9 @@ Phản hồi & trạng thái · Hướng dẫn sử dụng (usage guideline) · 
 
 - **Liên quan:** `skeleton-matches-layout`, `success-fades-error-stays`, `progress-indicator`, `button-state-morph`, `optimistic-update`, `skeleton-shimmer`
 
+
+- **Nằm trong quy tắc gộp:** `loading-feedback`
+
 ## Quy tắc
 Chọn phản hồi theo thời gian chờ (mốc của NN/g):
 - **Dưới 0,1 giây:** hiện kết quả là đủ.

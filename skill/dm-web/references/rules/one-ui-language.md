@@ -7,6 +7,7 @@ Ngôn ngữ & chữ · Nội dung & chữ (content design) · bắt buộc
 
 - **Liên quan:** `example-placeholder`, `icon-first`
 
+
 ## Quy tắc
 Chọn một ngôn ngữ cho giao diện và dùng nó ở **mọi chữ người dùng thấy**: nhãn ô, nút, tiêu đề, placeholder, thông báo lỗi, tooltip, `aria-label`.
 - Dự án tiếng Việt: "Handle" → "Tên tài khoản", "URL" → "Đường dẫn", "Copy" → "Sao chép", "Save" → "Lưu", "Settings" → "Cài đặt".

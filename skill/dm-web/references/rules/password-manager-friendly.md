@@ -7,6 +7,9 @@ Form · Hướng dẫn sử dụng (usage guideline) · cố định (DESIGN.md 
 
 - **Liên quan:** `allow-paste`, `right-input-type`, `no-spellcheck-codes`, `submit-after-required`, `keep-input-on-error`
 
+
+- **Nằm trong quy tắc gộp:** `paste-and-autofill`
+
 ## Quy tắc
 - Đặt các ô trong một `<form>` thật có `<button type="submit">`. MDN ghi trình duyệt có thể chỉ tự điền ô có `name`/`id`, nằm trong `<form>` có nút gửi.
 - Ô tài khoản (email hay tên đăng nhập): `autocomplete="username"`. Trên form đăng nhập, đăng ký, giá trị này thay cho `autocomplete="email"` của `right-input-type`; ô vẫn `type="email"`.

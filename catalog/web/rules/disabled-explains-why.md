@@ -1,8 +1,8 @@
 ---
 id: disabled-explains-why
 name_vi: Nút bị khoá phải nói vì sao
-rule: "Điều khiển bị khoá tạm thời phải nói vì sao và làm gì để mở khoá, bằng bong bóng trên chính nó, hiện khi rê chuột hoặc focus, Esc tắt được. Dùng aria-disabled để nó vẫn nhận focus. Quyền không bao giờ có thì ẩn hẳn."
-short: "Khoá tạm: `aria-disabled` + bong bóng khi rê/focus (Esc tắt) nói vì sao, cách mở; quyền không bao giờ có thì ẩn hẳn."
+rule: "Điều khiển khoá tạm thời nói vì sao và cách mở khoá bằng bong bóng khi rê chuột hoặc focus, Esc tắt được; dùng aria-disabled. Quyền không bao giờ có thì ẩn hẳn. Trong danh sách, mục khoá nằm dưới mục mở được."
+short: "Khoá tạm: `aria-disabled` + bong bóng nói vì sao, cách mở; không có quyền thì ẩn; mục khoá xếp dưới mục mở."
 group: controls
 kind: guideline
 strength: should
@@ -41,6 +41,10 @@ sources:
 - `aria-disabled` không tự chặn gì: hàm xử lý phải bỏ qua cả bấm chuột lẫn Enter, Space.
 - Trông khác hẳn trạng thái dùng được (nền xám, chữ trung tính, con trỏ "cấm"), nhưng chữ vẫn đạt tương phản của `contrast-aa`. Không dùng đỏ hay cam cho trạng thái khoá.
 - Hết lý do khoá thì mở ngay, bong bóng biến mất.
+- **Danh sách trộn mục mở được với mục bị khoá** (tài liệu, bài học, gói, tính năng):
+  - mọi mục mở được đứng trên, mọi mục bị khoá xếp dưới;
+  - mục bị khoá nhạt hơn mục mở (icon ổ khoá, chữ trung tính, không tô màu nhấn), nhưng tên vẫn đạt tương phản của `contrast-aa`;
+  - lý do khoá theo đúng cách ở trên (bong bóng), hoặc một dòng chung đầu nhóm khoá nếu cả nhóm cùng một lý do ("Mở khi lên gói Đồng hành").
 
 ## Vì sao
 Nút xám không nói gì khiến người dùng tưởng app hỏng hoặc mình làm sai, rồi bấm mãi hay bỏ đi. NN/g nêu đúng vấn đề này: nút trông bấm được mà không phản hồi gì. Nút có thuộc tính `disabled` còn bị bỏ khỏi thứ tự Tab, nên người dùng bàn phím và trình đọc màn hình không biết nó tồn tại. APG khuyên giữ focus được cho điều khiển bị khoá khi người dùng cần biết nó có ở đó. Bong bóng đặt lời giải thích đúng trên nút được hỏi, nên không ai phải đoán nó nói về nút nào.
@@ -54,6 +58,7 @@ Nút xám không nói gì khiến người dùng tưởng app hỏng hoặc mìn
 - Màn cảm ứng không có rê chuột: chạm vào điều khiển đang khoá thì mở bong bóng giải thích.
 - Người dùng không bao giờ có quyền làm việc đó (vai trò chỉ xem, gói không có tính năng): ẩn hẳn điều khiển, không khoá.
 - Nút đang gửi: theo `busy-submit`, chữ "Đang …" trên nút đã là lời giải thích.
+- Danh sách phải học theo thứ tự (bài 1, bài 2, bài 3…): giữ nguyên thứ tự, mục khoá vẫn nằm đúng chỗ của nó, chỉ nhạt hơn.
 - Nút mà lý do khoá đã hiển nhiên từ điều khiển bên cạnh (nút "Trang sau" ở trang cuối): được dùng `disabled`, không cần chữ (APG).
 
 ## Cách kiểm
@@ -65,3 +70,4 @@ Nút xám không nói gì khiến người dùng tưởng app hỏng hoặc mìn
 - Bấm, Enter, Space trên nút bị khoá: không có gì được gửi đi.
 - Trên điện thoại, chạm vào nút bị khoá: bong bóng giải thích mở ra.
 - Đăng nhập bằng tài khoản không có quyền: không thấy nút, chứ không phải thấy nút bị khoá.
+- Mở một danh sách có cả mục khoá lẫn mục mở (không phải danh sách theo thứ tự học): không mục khoá nào nằm trên mục mở; tên mục khoá vẫn đạt 4.5:1.

@@ -9,7 +9,7 @@ strength: must
 origin: user
 components: [tabs, page, chart]
 interaction: tap
-related: [analytics-order, hide-empty-sections, entry-form-in-dialog, selected-is-neutral, tab-indicator-shared, page-crossfade]
+related: [analytics-order, entry-form-in-dialog, selected-is-neutral, tab-indicator-shared, page-crossfade]
 autoplay:
   - [click, "text=Tăng trưởng"]
   - [wait, 1800]

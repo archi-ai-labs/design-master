@@ -7,6 +7,9 @@
 
 - **Liên quan:** `control-beside-target`, `custom-dropdown`, `key-control-prominent`
 
+
+- **Nằm trong quy tắc gộp:** `control-placement`
+
 ## Quy tắc
 Trước khi thêm một hàng mới chỉ để đặt một điều khiển, xem phần tử đang hiển thị thứ đó có tự làm điều khiển được không.
 - **Tên dự án / workspace** ở đầu trang chính là nút đổi dự án: chevron ▾ đặt **ngay sau chữ**, bấm vào mở danh sách dự án.

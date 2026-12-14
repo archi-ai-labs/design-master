@@ -7,6 +7,9 @@ Bộ lọc · Mẫu giải pháp UX (pattern) · bắt buộc
 
 - **Liên quan:** `custom-dropdown`, `selected-is-neutral`, `recognizable-icons`, `filter-layout-shift`
 
+
+- **Nằm trong quy tắc gộp:** `list-tools`
+
 ## Quy tắc
 - **Một thanh lọc** trên đầu danh sách. Mỗi bộ lọc (Trạng thái, Kênh, Chiến dịch…) là một **dropdown tự vẽ** gồm icon riêng + nhãn, theo `custom-dropdown` (combobox + listbox, đủ bàn phím).
 - Mỗi lựa chọn trong dropdown hiện **số lượng** canh phải, tính theo các bộ lọc khác đang bật, để người dùng biết chọn xong còn bao nhiêu mục.

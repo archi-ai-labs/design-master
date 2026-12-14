@@ -7,6 +7,9 @@ Phong cách, chống na ná · Hướng dẫn sử dụng (usage guideline) · n
 
 - **Liên quan:** `entry-form-in-dialog`, `detail-in-drawer`, `visible-focus`, `spacing-scale`, `radius-scale`
 
+
+- **Nằm trong quy tắc gộp:** `design-scales`
+
 ## Quy tắc
 - Khai **một thang lớp** thành token có tên, theo thứ tự từ thấp lên cao, ví dụ:
   - `base` 0: nội dung thường;

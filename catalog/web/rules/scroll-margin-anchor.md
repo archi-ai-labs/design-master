@@ -9,7 +9,7 @@ strength: should
 origin: proposed
 components: [navigation, page]
 interaction: tap
-related: [visible-focus, skip-to-content, headings-in-order, url-keeps-state, sticky-table-header]
+related: [visible-focus, headings-in-order, url-keeps-state, sticky-table-header]
 autoplay:
   - [click, "text=Lên lịch"]
   - [wait, 1300]

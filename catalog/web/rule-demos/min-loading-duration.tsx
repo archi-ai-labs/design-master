@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { k } from "../demos/_kit";
 
-/** Mốc của quy tắc (README Vercel: trễ ~150–300 ms, giữ tối thiểu ~300–500 ms). */
-const SHOW_DELAY = 200;
-const MIN_VISIBLE = 400;
+/** Mốc của quy tắc: một mốc 300 ms cho cả trễ lẫn giữ tối thiểu. */
+const SHOW_DELAY = 300;
+const MIN_VISIBLE = 300;
 
 type Range = "today" | "week" | "month";
 const LABEL: Record<Range, string> = { today: "Hôm nay", week: "Tuần này", month: "Tháng này" };
@@ -117,7 +117,7 @@ export function Wrong() {
   return <Panel state={useLoadImmediate()} />;
 }
 
-/** Đúng: trễ 200 ms trước khi hiện, giữ tối thiểu 400 ms; lần tải nhanh đổi thẳng nội dung. */
+/** Đúng: trễ 300 ms trước khi hiện, giữ tối thiểu 300 ms; lần tải nhanh đổi thẳng nội dung. */
 export function Right() {
   return <Panel state={useLoadDelayed()} />;
 }

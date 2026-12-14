@@ -9,7 +9,7 @@ strength: should
 origin: proposed
 components: [badge, toast, button]
 interaction: auto
-related: [attention-is-warm, key-control-prominent, motion-has-purpose-and-respects-reduced, badge-pulse, nudge-wiggle, celebration-confetti, like-burst, validation-shake, row-highlight-flash]
+related: [attention-is-warm, key-control-prominent, badge-pulse, nudge-wiggle, celebration-confetti, like-burst, validation-shake, row-highlight-flash]
 autoplay:
   - [wait, 6500]
 status: approved

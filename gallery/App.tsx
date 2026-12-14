@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { LayoutGroup, MotionConfig, motion } from "motion/react";
 import { Underline } from "./Segmented";
-import { CURRENT, effects, feedback, reportIsOpen, reports, FIT_GLYPH, FIT_WORD, rules, foundations, isDecided, STATUS_GLYPH, STATUS_LABEL, type Status, label, splitFrontmatter, systemKeys, taxonomy } from "./data";
+import { CURRENT, effects, feedback, HAS_MOTION, PRODUCTS, productItems, reportIsOpen, reports, FIT_GLYPH, FIT_WORD, rules, foundations, findRule, isDecided, STATUS_GLYPH, STATUS_LABEL, type Status, label, splitFrontmatter, systemKeys, taxonomy } from "./data";
 import { dur, ease, personalities, spring } from "../catalog/web/tokens";
 import { RULER_MAX } from "./timing";
 import { sysShort } from "./Book";
@@ -12,7 +12,7 @@ import { Md } from "./PageAside";
 import { Segmented } from "./Segmented";
 
 import { Inbox } from "./Inbox";
-import { TAB_KEYS, usePersisted } from "./persist";
+import { skey, TAB_KEYS, usePersisted } from "./persist";
 
 /*
  * Design Master — sách mẫu chuyển động (xem gallery/DIRECTION.md).
@@ -24,7 +24,8 @@ import { TAB_KEYS, usePersisted } from "./persist";
 type Tab = "home" | "library" | "inbox" | "skill" | "matrix" | "foundations" | "tokens";
 const REF: Tab[] = ["matrix", "foundations", "tokens"];
 const REF_LABEL: Record<string, string> = { matrix: "Ma trận", foundations: "Nền tảng", tokens: "Tokens" };
-const NAV: [Tab, string][] = [["library", "Thư viện"], ["inbox", "Góp ý"], ["skill", "Skill"], ["matrix", "Tham khảo"]];
+// Skill (đo độ dài dm-web) và Tham khảo (nền của phần chuyển động) chỉ có ở sản phẩm có chuyển động
+const NAV: [Tab, string][] = HAS_MOTION ? [["library", "Thư viện"], ["inbox", "Góp ý"], ["skill", "Skill"], ["matrix", "Tham khảo"]] : [["library", "Thư viện"], ["inbox", "Góp ý"]];
 const navOf = (t: Tab): Tab => (REF.includes(t) ? "matrix" : t);
 
 // Đọc địa chỉ trước lần vẽ đầu: sách con ghi #<trang> ngay khi vẽ, nên phải biết link được mở là gì trước đó
@@ -32,18 +33,28 @@ function fromHash(): { tab?: Tab; id?: string } {
   const id = decodeURIComponent(location.hash.slice(1));
   if (id === "rules") return { tab: "library" };   // địa chỉ cũ của tab Quy tắc UI
   if ((TAB_KEYS as readonly string[]).includes(id)) return { tab: id as Tab };
-  if (rules.some((r) => r.id === id)) return { tab: "library", id };
+  if (findRule(id)) return { tab: "library", id };
   if (effects.some((e) => e.id === id)) return { tab: "library", id };
   return {};
 }
 const boot = fromHash();
-if (sessionStorage.getItem("dm:tab") === '"rules"') sessionStorage.setItem("dm:tab", '"library"');   // trạng thái lưu từ bản hai tab
-if (boot.tab) sessionStorage.setItem("dm:tab", JSON.stringify(boot.tab));
+if (sessionStorage.getItem(skey("tab")) === '"rules"') sessionStorage.setItem(skey("tab"), '"library"');   // trạng thái lưu từ bản hai tab
+if (boot.tab) sessionStorage.setItem(skey("tab"), JSON.stringify(boot.tab));
+// Từ trang chủ của sản phẩm khác sang (openProduct): lọc tới mục chờ đầu tiên, rồi bỏ tham số để tải lại không lọc lần nữa
+const params = new URLSearchParams(location.search);
+if (params.get("open") === "pending") {
+  const st = (["draft", "changes"] as Status[]).find((x) => [...rules, ...effects].some((i) => i.status === x));
+  if (st) openStatus(st);
+  params.delete("open");
+  history.replaceState(null, "", `${location.pathname}?${params}${location.hash}`);
+}
 // Mở lại (tab mới, không có địa chỉ): vào thẳng sản phẩm dùng lần trước; lần đầu thì ra trang chủ
 const firstTab: Tab = localStorage.getItem("dm:lastProduct") ? "library" : "home";
 
 export function App() {
-  const [tab, setTab] = usePersisted<Tab>("tab", firstTab);
+  const [tabRaw, setTab] = usePersisted<Tab>("tab", firstTab);
+  // Sản phẩm không có chuyển động: tab Skill, Tham khảo không có (link cũ, trạng thái lưu) → về Thư viện
+  const tab: Tab = !HAS_MOTION && (tabRaw === "skill" || REF.includes(tabRaw)) ? "library" : tabRaw;
   useEffect(() => { if (tab !== "home") localStorage.setItem("dm:lastProduct", CURRENT.key); }, [tab]);
   const [jump, setJump] = useState<string | undefined>(boot.id && `${boot.id}#boot`);
   // url-keeps-state: #<tab> mở tab, #<id> mở trang quy tắc/hiệu ứng. Giữ nguyên địa chỉ để reload, chép link, Back đều đúng.
@@ -65,7 +76,11 @@ export function App() {
   // Tiến độ cả thư viện (quy tắc + chuyển động); thanh duyệt ở đáy trang tính theo bộ lọc đang xem
   const all = useMemo(() => [...rules, ...effects], []);
   const decided = all.filter((x) => isDecided(x.status)).length;
-  const pending = all.filter((x) => x.status === "draft" || x.status === "changes").length;
+  // Đầu trang chủ đếm mọi sản phẩm live; trong một sản phẩm thì Tally đếm riêng sản phẩm đó
+  const pendingAll = PRODUCTS.filter((p) => p.status === "live").reduce((n, p) => {
+    const it = productItems(p.dir);
+    return n + [...it.rules, ...it.effects].filter((st) => st === "draft" || st === "changes").length;
+  }, 0);
   const [lastRef, setLastRef] = usePersisted<Tab>("lastRef", "matrix");
   useEffect(() => { if (REF.includes(tab)) setLastRef(tab); }, [tab, setLastRef]);
   return (
@@ -80,7 +95,7 @@ export function App() {
           </div>
           {tab === "home" ? (
             <>
-              <p className="home-pend">{pending > 0 ? <><b>◷ {pending}</b> chờ duyệt ở mọi sản phẩm</> : <>✓ Không còn mục nào chờ duyệt</>}</p>
+              <p className="home-pend">{pendingAll > 0 ? <><b>◷ {pendingAll}</b> chờ duyệt ở mọi sản phẩm</> : <>✓ Không còn mục nào chờ duyệt</>}</p>
             </>
           ) : (<>
           <LayoutGroup id="top-tabs">

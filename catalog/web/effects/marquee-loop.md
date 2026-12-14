@@ -20,7 +20,7 @@ params:
   other: "2 bản sao nội dung, x 0% → -50%, repeat Infinity; tạm dừng khi hover/focus + nút Tạm dừng; mép mờ bằng mask-image"
 reduced_motion: "Không chạy: hiển thị tĩnh (hoặc wrap thành lưới). Bắt buộc useReducedMotion."
 interaction: auto
-related: [horizontal-scroll-section, gradient-ambient-bg, carousel-snap-drag, motion-has-purpose-and-respects-reduced]
+related: [horizontal-scroll-section, gradient-ambient-bg, carousel-snap-drag]
 status: approved
 review_note: ""
 sources:

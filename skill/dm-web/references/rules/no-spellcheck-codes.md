@@ -7,6 +7,9 @@ Form · Hướng dẫn sử dụng (usage guideline) · nên
 
 - **Liên quan:** `right-input-type`, `password-manager-friendly`, `example-placeholder`, `red-means-danger`
 
+
+- **Nằm trong quy tắc gộp:** `input-types`
+
 ## Quy tắc
 - Áp cho ô `type="text"` mà giá trị không phải câu chữ: tên tài khoản ("beecenter.edu"), mã lớp, mã giảm giá, mã giới thiệu, đường dẫn rút gọn, mã đơn hàng.
 - Đặt đủ ba thuộc tính: `spellcheck="false"`, `autocorrect="off"`, `autocapitalize="none"`.

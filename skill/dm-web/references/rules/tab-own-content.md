@@ -5,7 +5,8 @@ Trang & tab · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
 > Mỗi tab hay trang trả lời một câu hỏi riêng và chỉ hiện đúng thứ nó cần. Không lặp nội dung của tab khác (trang Tăng trưởng không được giống trang Kênh).
 
-- **Liên quan:** `analytics-order`, `hide-empty-sections`, `entry-form-in-dialog`, `selected-is-neutral`, `tab-indicator-shared`, `page-crossfade`
+- **Liên quan:** `analytics-order`, `entry-form-in-dialog`, `selected-is-neutral`, `tab-indicator-shared`, `page-crossfade`
+
 
 ## Quy tắc
 - Trước khi dựng một tab, viết ra **câu hỏi nó trả lời**: Kênh = "từng kênh đang ra sao?", Tăng trưởng = "đang tăng nhanh hay chậm lại theo thời gian?". Nội dung nào không trả lời câu hỏi đó thì không thuộc tab đó.

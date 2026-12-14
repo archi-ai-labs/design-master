@@ -9,7 +9,7 @@ import { useId, useState } from "react";
 import skillMd from "../skill/dm-web/SKILL.md?raw";
 import sizes from "./skill-sizes.json";
 import { SkillFlow } from "./SkillFlow";
-import { effects, rules } from "./data";
+import { effects, findRule, rules } from "./data";
 
 const CHARS_PER_TOKEN = 3;
 /** Hướng dẫn viết skill của Anthropic: thân SKILL.md nên dưới khoảng 500 dòng, phần dài để ở references/ */
@@ -23,6 +23,7 @@ type ItemSize = { index: number; detail: number; detailChars: number };
 const items = sizes.items as Record<string, ItemSize>;
 const names: Record<string, { name: string; kind: "rule" | "effect" }> = Object.fromEntries([
   ...rules.map((r) => [r.id, { name: r.name_vi, kind: "rule" as const }]),
+  ...rules.flatMap((r) => r.parts ?? []).map((id) => [id, { name: findRule(id)?.name_vi ?? id, kind: "rule" as const }]),
   ...effects.map((e) => [e.id, { name: e.name_vi, kind: "effect" as const }]),
 ]);
 const ranked = Object.entries(items).sort((a, b) => b[1].detail - a[1].detail);
@@ -33,7 +34,14 @@ export function installState(skill: string): { ok: boolean; text: string } {
   const inst = (sizes as { installed?: string[] }).installed ?? [];
   return inst.includes(skill) ? { ok: true, text: "Đã cài" } : { ok: false, text: "Chưa cài" };
 }
-export const perTaskTokens = () => tok(sizes.always.chars + sizes.perTask.chars);
+/* Mọi skill trong repo: SKILL.md (luôn nạp) + references/RULES.md (đọc mỗi lần làm việc), đọc thẳng file đã sinh */
+const skillMds = import.meta.glob("../skill/*/SKILL.md", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const ruleIdx = import.meta.glob("../skill/*/references/RULES.md", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+/** Token ước lượng mỗi lần dùng một skill; undefined khi skill chưa sinh. */
+export function tokensOf(skill: string) {
+  const a = skillMds[`../skill/${skill}/SKILL.md`], b = ruleIdx[`../skill/${skill}/references/RULES.md`];
+  return a === undefined || b === undefined ? undefined : tok(a.length + b.length);
+}
 
 /** Tab Skill của một sản phẩm: skill nặng bao nhiêu theo từng lớp nạp, đã cài chưa, file nào dài nhất, nội dung SKILL.md */
 export function SkillPage() {

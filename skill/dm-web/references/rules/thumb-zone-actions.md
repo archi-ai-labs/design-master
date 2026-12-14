@@ -7,6 +7,7 @@ Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guidelin
 
 - **Liên quan:** `touch-target-size`, `one-primary-action`, `consistent-placement`, `delete-on-item`, `confirm-delete-and-edit`, `red-means-danger`
 
+
 ## Quy tắc
 - Màn hình mobile có một hành động chính (Đăng bài, Lưu, Thanh toán): đặt ở **nửa dưới** màn hình, thường là thanh dưới cố định, nút đủ rộng để chạm bằng ngón cái.
 - Thanh dưới cố định không che nội dung cuối trang: chừa `padding-bottom` bằng chiều cao thanh, cộng `env(safe-area-inset-bottom)`.

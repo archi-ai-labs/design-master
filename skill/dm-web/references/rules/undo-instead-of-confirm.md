@@ -7,6 +7,9 @@ Xác nhận xoá & sửa · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `confirm-delete-and-edit`, `delete-on-item`, `success-fades-error-stays`, `toast-stack`, `list-add-remove`, `swipe-actions`
 
+
+- **Nằm trong quy tắc gộp:** `confirm-changes`
+
 ## Quy tắc
 - Mặc định vẫn là `confirm-delete-and-edit`: xoá và lưu thay đổi phải qua dialog. Quy tắc này là cách làm chi tiết cho ngoại lệ "có hoàn tác thật" của quy tắc đó, và chỉ áp khi DESIGN.md của dự án đã ghi chọn ngoại lệ này.
 - Việc **đảo ngược được** (xoá vào thùng rác, lưu trữ, gỡ khỏi danh sách, bỏ gán nhãn): làm ngay khi bấm, không mở dialog.

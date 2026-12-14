@@ -9,6 +9,9 @@ Người dùng: “Khi xoá hay sửa phải hỏi và có confirm”
 
 - **Liên quan:** `delete-on-item`, `red-means-danger`, `modal-scale-fade`, `swipe-actions`, `undo-instead-of-confirm`
 
+
+- **Nằm trong quy tắc gộp:** `confirm-changes`
+
 ## Quy tắc
 - **Khi xoá:** mở dialog `role="alertdialog"` (`aria-modal`, giữ focus bên trong) gồm:
   - tên mục sẽ bị xoá;

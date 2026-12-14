@@ -7,6 +7,7 @@ Di động & chạm · Hướng dẫn sử dụng (usage guideline) · nên
 
 - **Liên quan:** `thumb-zone-actions`, `touch-target-size`, `consistent-placement`, `overscroll-contain`
 
+
 ## Quy tắc
 - Áp khi trang tràn kín màn hình bằng `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`. MDN khuyên rõ: dùng `cover` thì phải dùng biến safe area.
 - Header dính trên: `padding-top: calc(12px + env(safe-area-inset-top))`.

@@ -7,6 +7,9 @@ Bảng & số liệu · Hướng dẫn sử dụng (usage guideline) · nên
 
 - **Liên quan:** `not-color-alone`, `bar-axis-from-zero`, `analytics-order`, `alt-text-for-meaning`, `no-fake-numbers`, `chart-draw-in`, `bar-morph-update`
 
+
+- **Nằm trong quy tắc gộp:** `honest-charts`
+
 ## Quy tắc
 - Biểu đồ đường: tên chuỗi đặt ở **cuối mỗi đường**, cùng màu với đường, chữ đậm vừa.
 - Biểu đồ cột nhóm hoặc cột chồng: tên nhóm ghi ngay trên hoặc trong đoạn cột, hoặc dưới trục nếu mỗi cột là một nhóm.

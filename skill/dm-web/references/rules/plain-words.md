@@ -7,6 +7,7 @@ Ngôn ngữ & chữ · Nội dung & chữ (content design) · nên
 
 - **Liên quan:** `one-ui-language`, `helpful-error-messages`, `action-button-labels`, `attention-is-warm`
 
+
 ## Quy tắc
 - Gọi mọi thứ bằng tên người dùng gọi: "bài", "kênh", "lịch đăng", "hoá đơn". Không dùng tên trong cơ sở dữ liệu: "bản ghi", "đối tượng", "job", "entity".
 - Trạng thái hiện bằng chữ: "Chờ duyệt", không phải `PENDING_REVIEW` hay "Trạng thái 3".

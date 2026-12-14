@@ -20,7 +20,7 @@ params:
   other: "Lớp xa +45% quãng cuộn, lớp giữa +20%, lớp chữ -10%. Chỉ transform y"
 reduced_motion: "BẮT BUỘC: mọi lớp về [0,0], hero cuộn như một ảnh phẳng."
 interaction: scroll
-related: [scroll-reveal, sticky-scrollytelling, header-shrink, motion-has-purpose-and-respects-reduced]
+related: [scroll-reveal, sticky-scrollytelling, header-shrink]
 status: approved
 review_note: ""
 sources:

@@ -7,6 +7,9 @@ Bộ lọc · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `compact-filter-bar`, `hide-inapplicable-filters`, `no-extra-control-row`, `custom-dropdown`
 
+
+- **Nằm trong quy tắc gộp:** `list-tools`
+
 ## Quy tắc
 - **Bộ lọc** thu hẹp tập dữ liệu: trạng thái, nguồn, kênh, khoảng ngày. Đổi bộ lọc thì số kết quả đổi. Bộ lọc nằm trong thanh lọc theo `compact-filter-bar`.
 - **Tuỳ chọn hiển thị** chỉ đổi cách trình bày cùng một dữ liệu: tự chạy demo, mật độ dòng, cột hiện/ẩn, xem thử chế độ giảm chuyển động, sắp xếp mặc định. Đổi tuỳ chọn thì số kết quả không đổi.

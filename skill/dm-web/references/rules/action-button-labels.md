@@ -7,6 +7,7 @@ Ngôn ngữ & chữ · Nội dung & chữ (content design) · nên
 
 - **Liên quan:** `confirm-delete-and-edit`, `icon-first`, `one-primary-action`, `plain-words`, `sentence-case`
 
+
 ## Quy tắc
 - Chữ trên nút **gọi tên hành động** sẽ xảy ra khi bấm: "Lưu", "Tạo", "Gửi", "Đăng ngay", "Thử lại".
 - **Thêm đối tượng** khi trên màn hình có nhiều thứ có thể bị tác động, hoặc nút đứng xa đối tượng: "Thêm kênh", "Xuất báo cáo", "Lưu bài".

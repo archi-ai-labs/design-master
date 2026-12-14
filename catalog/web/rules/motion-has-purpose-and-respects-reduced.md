@@ -1,7 +1,7 @@
 ---
 id: motion-has-purpose-and-respects-reduced
 name_vi: Chuyển động có mục đích và tắt được
-rule: "Chuyển động chỉ để giải thích thay đổi hoặc phản hồi thao tác. Bật giảm chuyển động thì giữ đổi độ mờ, màu; bỏ trượt, phóng to, parallax. Ra nhanh hơn vào. Lặp vô hạn chỉ cho chỉ báo đang chờ, idle rất nhẹ của minh hoạ, hoặc khi có nút tạm dừng."
+rule: "Chuyển động chỉ để giải thích thay đổi hoặc phản hồi thao tác. Giảm chuyển động thì giữ độ mờ, màu; bỏ trượt, phóng, parallax. Thứ gì tự hiện, tự mất đều động cả lúc vào lẫn ra; ra nhanh hơn vào. Chỉ lặp vô hạn cho chỉ báo chờ, idle nhẹ, hoặc khi có nút dừng."
 short: "Chuyển động chỉ để giải thích thay đổi, phản hồi; giảm chuyển động thì bỏ trượt, phóng to, parallax; ra nhanh hơn vào."
 group: feedback
 kind: guideline
@@ -19,7 +19,7 @@ autoplay:
   - [wait, 1400]
   - [click, "text=Đóng"]
   - [wait, 1200]
-status: approved
+status: rejected
 review_note: ""
 sources:
   - { title: "WCAG 2.2 Understanding 2.2.2: Pause, Stop, Hide", url: "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html" }
@@ -29,6 +29,7 @@ sources:
 ---
 ## Quy tắc
 - Mỗi chuyển động phải nói được nó làm gì: giải thích một thay đổi (vật đến từ đâu, đi đâu, cái gì vừa đổi) hoặc phản hồi một thao tác. Không nói được thì bỏ.
+- Thứ **tự hiện hoặc tự mất** (thẻ gợi ý, thanh nổi, toast, bong bóng, banner hiện khi cuộn) có chuyển động **cả lúc vào lẫn lúc ra**: không bật ra hay tắt cụp trong một khung hình. Lúc ra ngắn hơn lúc vào, nhưng vẫn có. Giảm chuyển động thì cả hai chiều chỉ đổi độ mờ.
 - Phần tử rời đi nhanh hơn lúc vào (ví dụ vào `dur.md`, ra `dur.sm`): thông tin cũ đã hết hạn, không cần giữ mắt.
 - Khi người dùng bật giảm chuyển động (`prefers-reduced-motion`):
   - giữ: đổi độ mờ, đổi màu, phản hồi nhỏ tại chỗ (nhấn, focus);
@@ -56,4 +57,5 @@ Chuyển động không có mục đích kéo mắt khỏi nội dung mà không
 - Bật giảm chuyển động trong hệ điều hành rồi tải lại: không còn trượt, phóng, xoay, parallax; trạng thái vẫn đổi đúng.
 - Tìm `repeat: Infinity`, `infinite` trong code: mỗi chỗ là chỉ báo đang chờ, idle rất nhẹ của minh hoạ, hoặc có nút tạm dừng thấy được.
 - So thời lượng vào và ra của cùng một phần tử: ra ngắn hơn.
+- Xem cả lúc mỗi thẻ gợi ý, thanh nổi, toast **biến mất** (cuộn qua, hết giờ, bấm đóng), không chỉ lúc hiện: không cái nào tắt cụp. Trong code, phần tử điều kiện có animation vào thì cũng có `exit` (bọc trong `AnimatePresence`) hoặc transition khi ẩn.
 - Chạy `npm run lint:motion`: không có lỗi `infinite-no-reduce`.

@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gộp các quy tắc trùng nhau</title>
+<!--
+  MẪU TRANG KHẢO SÁT (quy tắc consult-before-changing). Cách dùng:
+  1. Chép file này vào dự án, vd. design-review/2026-12-01-settings.html (ảnh chụp để cạnh, vd. design-review/shots/).
+  2. Chỉ sửa khối <script id="report" type="application/json"> bên dưới. Không sửa phần còn lại.
+  3. Mỗi mục: id (F1, F2…), where (trang · vùng), file (đường dẫn:dòng), rule (id quy tắc), rule_text (câu quy tắc),
+     strength ("must" | "should" | "bug"), basis ("rule" | "design-md" | "opinion"; mục ý kiến tối đa 5),
+     problem (đang sai gì, lời thường), proposal (sẽ sửa thế nào), effort ("nhỏ" | "vừa" | "lớn"),
+     before / after: { "img": "shots/f1-before.png" } hoặc { "html": "<button>…</button>", "css": "…" } hoặc { "text": "…" }.
+     Ngoài items: "not_checked": ["Trang Bảo mật: cần đăng nhập", …] — phần chưa kiểm được và vì sao (để [] nếu kiểm đủ).
+     "coverage": BẮT BUỘC, một dòng cho MỌI quy tắc [cố định] và [bắt buộc] trong RULES.md (kể cả quy tắc tưởng không liên quan):
+       { "rule": "entry-form-in-dialog", "status": "pass" | "fail" | "unchecked" | "n/a", "items": ["F3"], "note": "…" }
+       pass = đã đối chiếu, không lệch; fail = có lệch, "items" trỏ tới mục tương ứng (mọi fail phải có mục);
+       unchecked = chưa kiểm được, "note" nói vì sao; n/a = phạm vi không có thứ quy tắc nói tới, "note" nói vì sao.
+       Bảng này để lộ ra chỗ chưa kiểm, không để lặng lẽ bỏ sót một quy tắc bắt buộc.
+  4. Mở bằng trình duyệt. Người dùng chọn Duyệt / Bỏ / Cần bàn, ghi chú, rồi bấm "Chép kết quả" và dán lại cho Claude.
+  Chữ trong trang theo đúng quy tắc của skill: một ngôn ngữ, màu mang nghĩa (cam = chờ, đỏ chỉ cho lỗi), không dùng màu làm dấu hiệu duy nhất.
+-->
+<style>
+  :root { --ink: #111; --ink-2: #5c5c5c; --line: #d9d9d9; --wash: #f4f4f4; --warn: #8f5300; --warn-soft: #fdeccd; --good: #1b7a3a; --good-soft: #e3f3e8; --bad: #b3261e; --r: 10px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 400 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px 120px; }
+  h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+  .lead { margin: 6px 0 0; color: var(--ink-2); max-width: 75ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink-2); }
+  .meta b { color: var(--ink); }
+  .how { margin: 20px 0 0; padding: 12px 16px; background: var(--wash); border-radius: var(--r); font-size: 14px; }
+  .how ol { margin: 4px 0 0; padding-left: 20px; }
+  .filters { display: flex; gap: 8px; margin: 24px 0 12px; flex-wrap: wrap; }
+  .filters button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .item { border: 1px solid var(--line); border-radius: var(--r); margin: 0 0 20px; overflow: hidden; }
+  .item.d-approve { border-color: var(--good); }
+  .item.d-discuss { border-color: var(--warn); }
+  .ihead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 14px 16px 10px; }
+  .ihead h2 { margin: 0; font-size: 17px; }
+  .fid { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .badge { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 7px; border: 1px solid var(--line); }
+  .badge.must { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .badge.bug { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+  .badge.basis { font-weight: 500; color: var(--ink-2); }
+  .badge.basis.opinion { border-style: dashed; }
+  .where { font-size: 13px; color: var(--ink-2); }
+  .where code { font-size: 12px; background: var(--wash); padding: 1px 5px; border-radius: 4px; }
+  .rule { margin: 0 16px; padding: 8px 12px; border-left: 3px solid var(--ink); font-size: 14px; }
+  .rule code { font-size: 12px; color: var(--ink-2); }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px 16px; }
+  .side h3 { margin: 0 0 6px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .side.now h3 { color: var(--ink-2); }
+  .side p { margin: 8px 0 0; font-size: 14px; }
+  .vis { border: 1px solid var(--line); border-radius: 8px; background: var(--wash); min-height: 120px; display: grid; place-items: center; overflow: hidden; }
+  .vis img { display: block; max-width: 100%; height: auto; }
+  .vis iframe { width: 100%; height: 180px; border: 0; background: #fff; }
+  .vis .txt { padding: 16px; font-size: 14px; color: var(--ink-2); white-space: pre-line; }
+  .decide { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 16px; border-top: 1px solid var(--line); background: #fafafa; }
+  .seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-left: 1px solid var(--ink); background: #fff; padding: 6px 14px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .seg button:first-child { border-left: 0; }
+  .seg button[aria-checked="true"].approve { background: var(--good-soft); color: var(--good); font-weight: 700; }
+  .seg button[aria-checked="true"].skip { background: var(--ink); color: #fff; font-weight: 700; }
+  .seg button[aria-checked="true"].discuss { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+  .effort { font-size: 13px; color: var(--ink-2); }
+  .note { flex: 1 1 260px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; resize: vertical; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--ink); }
+  .bar .in { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  .count { font-size: 14px; }
+  .count .pend { color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 2px 9px; font-weight: 700; }
+  .copy { margin-left: auto; border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 9px 16px; font-weight: 700; cursor: pointer; }
+
+  .mk { position: relative; font: 400 13px/1.4 ui-sans-serif, system-ui, -apple-system, sans-serif; color: #111; background: #fff; border: 1px solid #cfcfcf; border-radius: 8px; padding: 12px; min-height: 196px; height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 9px; }
+  .mk * { box-sizing: border-box; }
+  .mk .rw { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .mk .sp { flex: 1 1 auto; min-width: 0; }
+  .mk .hd { font-size: 15px; font-weight: 700; }
+  .mk .mu { color: #5c5c5c; }
+  .mk .er { color: #b3261e; } .mk .wa { color: #8f5300; } .mk .ok { color: #1b7a3a; }
+  .mk .bt, .mk .b2 { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; font-weight: 600; white-space: nowrap; flex: none; background: #1f4fd8; color: #fff; border: 1px solid #1f4fd8; }
+  .mk .b2 { background: #fff; color: #111; border-color: #bdbdbd; }
+  .mk .in { border: 1px solid #8a8a8a; border-radius: 8px; padding: 6px 10px; min-width: 0; background: #fff; }
+  .mk .ln { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #ececec; min-width: 0; }
+  .mk .cd { border: 1px solid #dedede; border-radius: 8px; padding: 10px; min-width: 0; }
+  .mk .tg { border-radius: 999px; padding: 2px 9px; font-size: 12px; border: 1px solid #cfcfcf; white-space: nowrap; }
+  .mk .sk { display: block; background: #e2e2e2; border-radius: 4px; flex: none; }
+  .mk .bb { background: #111; color: #fff; border-radius: 6px; padding: 5px 9px; font-size: 12px; width: max-content; max-width: 100%; }
+  .mk .nn { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: #111; color: #fff; font: 700 11px/1 system-ui; flex: none; outline: 2px solid #fff; }
+  .mk .num { font-variant-numeric: tabular-nums; }
+  .mk table { border-collapse: collapse; width: 100%; } .mk td, .mk th { padding: 5px 6px; border-bottom: 1px solid #ececec; text-align: left; font-weight: 400; } .mk th { font-weight: 700; background: #f1f1f1; }
+  .mk .fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .26s cubic-bezier(.2,0,0,1), opacity .18s; }
+  .mk .fold > div { overflow: hidden; min-height: 0; }
+  .mk.on .fold.off { grid-template-rows: 0fr; opacity: 0; }
+  .mk .chip { display: none; } .mk.on .chip { display: inline-flex; gap: 6px; }
+  @media (prefers-reduced-motion: reduce) { .mk .fold { transition: opacity .18s; } }
+
+  .new { margin: 0 16px; font-size: 16px; font-weight: 600; max-width: 80ch; }
+  .why { margin: 8px 16px 0; font-size: 14px; color: var(--ink-2); max-width: 80ch; }
+  .old + .why { margin: -2px 16px 14px; }
+  .pics figure { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+  .pics figcaption { display: flex; align-items: center; gap: 6px; min-height: 34px; font-weight: 700; font-size: 14px; }
+  .pics .no { color: var(--bad); } .pics .yes { color: var(--good); }
+  .try { margin-left: auto; border: 1px solid var(--ink); background: #fff; color: var(--ink); border-radius: 8px; padding: 4px 10px; font-weight: 600; cursor: pointer; }
+  .try[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .old { counter-reset: o; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 16px 12px; padding: 0; font-size: 13px; color: var(--ink-2); }
+  .old li { counter-increment: o; display: flex; gap: 6px; align-items: center; }
+  .old li::before { content: counter(o); display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #111; color: #fff; font: 700 11px/1 system-ui; flex: none; }
+  .rest { margin-left: auto; border: 1px solid var(--ink); background: #fff; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  .rest + .copy { margin-left: 0; }
+  @media (max-width: 760px) { .rest { margin-left: 0; } .rest, .copy { flex: 1; } .count { flex-basis: 100%; } }
+  .copied { font-size: 13px; color: var(--good); }
+  .cov { margin: 28px 0 0; }
+  .cov h2 { margin: 0 0 4px; font-size: 18px; }
+  .cov .sum { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
+  .cov table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cov th, .cov td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  .cov th { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+  .cov code { font-size: 12px; }
+  .st { white-space: nowrap; font-weight: 600; }
+  .st.pass { color: var(--good); }
+  .st.fail { color: var(--bad); }
+  .st.unchecked { color: var(--warn); }
+  .st.na { color: var(--ink-2); font-weight: 500; }
+  @media (max-width: 760px) { .cmp { grid-template-columns: 1fr; } .copy { margin-left: 0; } }
+</style>
+</head>
+<body>
+<!-- ===== DỮ LIỆU: Claude chỉ sửa khối này ===== -->
+<script id="report" type="application/json">
+{
+  "id": "merge-rules-2026-12-03",
+  "title": "Gộp các quy tắc trùng nhau",
+  "date": "03/12/2026",
+  "live": 112,
+  "used": 48,
+  "groups": 18,
+  "after": 82,
+  "items": [
+    {
+      "id": "M1",
+      "where": "Màu của giao diện",
+      "file": "3 → 1",
+      "strength": "bug",
+      "ids": [
+        "mostly-neutral-color",
+        "one-accent-per-view",
+        "gradient-for-depth"
+      ],
+      "why": "Một quy tắc cấm dùng màu nhấn để trang trí, quy tắc khác khuyến khích gradient màu thương hiệu. Claude đọc cả hai thì không biết theo cái nào.",
+      "text": "Khoảng 90% giao diện là màu trung tính. Mọi thứ bấm được dùng chung một màu nhấn. Gradient màu thương hiệu dùng cho hero, banner và thẻ nổi bật; bảng và ô nhập nên để phẳng.",
+      "note": "Ở hero, banner và thẻ nổi bật, gradient thắng, theo góp ý của bạn.",
+      "w": "<div class=\"cd\" style=\"background:#e9e9e9;border:0\"><div class=\"mu\">Doanh thu tháng 12<\/div><div class=\"hd\">248.500.000 ₫<\/div><\/div>\n      <div class=\"rw\"><div class=\"cd sp\" style=\"background:#ffd9e6\">Đơn mới<br><b>36<\/b><\/div><div class=\"cd sp\" style=\"background:#d7f5d2\">Khách<br><b>128<\/b><\/div><div class=\"cd sp\" style=\"background:#fff0b8\">Hoàn<br><b>2<\/b><\/div><\/div>\n      <div class=\"rw\"><span class=\"bt\" style=\"background:#0c8a5b;border-color:#0c8a5b\">Xem báo cáo<\/span><span style=\"color:#8a2be2;text-decoration:underline\">Tải về<\/span><span style=\"width:34px;height:18px;border-radius:9px;background:#e0700a\"><\/span><\/div>",
+      "r": "<div class=\"cd\" style=\"border-color:#e3e5ee;background:linear-gradient(102deg in oklab,#fafbff 34%,rgb(250 251 255/.78) 48%,rgb(250 251 255/.28) 66%,transparent 90%),radial-gradient(62% 150% at 100% -14% in oklab,oklch(.74 .135 264),transparent 72%),radial-gradient(58% 120% at 90% 62% in oklab,oklch(.88 .07 288),transparent 72%),radial-gradient(44% 96% at 102% 118% in oklab,oklch(.91 .07 52),transparent 72%),#fafbff\"><div class=\"rw\"><span class=\"sp\">Doanh thu tháng 12<\/span><i class=\"nn\">3<\/i><\/div><div class=\"hd\">248.500.000 ₫<\/div><\/div>\n      <div class=\"rw\"><div class=\"cd sp\">Đơn mới<br><b>36<\/b><\/div><div class=\"cd sp\">Khách<br><b>128<\/b><\/div><div class=\"cd sp\">Hoàn<br><b>2<\/b><\/div><i class=\"nn\">1<\/i><\/div>\n      <div class=\"rw\"><span class=\"bt\">Xem báo cáo<\/span><span style=\"color:#1f4fd8;text-decoration:underline\">Tải về<\/span><span style=\"width:34px;height:18px;border-radius:9px;background:#1f4fd8\"><\/span><i class=\"nn\">2<\/i><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Khoảng 90% màu trung tính",
+        "Một màu nhấn cho mọi thứ bấm được",
+        "Gradient có chiều sâu: nền yên, màu dồn về một phía"
+      ]
+    },
+    {
+      "id": "M2",
+      "where": "Đang tải",
+      "file": "3 → 1",
+      "strength": "bug",
+      "ids": [
+        "response-time-feedback",
+        "min-loading-duration",
+        "skeleton-matches-layout"
+      ],
+      "why": "Cùng một chỗ đang tải mà có hai mốc: một quy tắc nói chờ 150–300 ms rồi hiện khung xương, quy tắc khác nói dưới 1 giây thì không hiện gì.",
+      "text": "Bấm là có phản hồi ngay tại chỗ. Nội dung tải quá 300 ms thì hiện khung xương đúng hình, giữ ít nhất 300 ms để khỏi nháy. Việc từ 10 giây thì hiện phần trăm và nút Huỷ.",
+      "note": "Tôi chọn mốc 300 ms. Muốn theo mốc 1 giây thì ghi vào ô ghi chú.",
+      "w": "<div style=\"flex:1;display:grid;place-items:center;background:#f3f3f3;border-radius:6px\"><div style=\"text-align:center\" class=\"mu\"><div style=\"width:34px;height:34px;border:4px solid #c9c9c9;border-top-color:#111;border-radius:50%;margin:0 auto 8px\"><\/div>Đang tải…<br>Cả trang bị che<\/div><\/div>",
+      "r": "<div class=\"rw\"><b class=\"sp\">Lịch đăng<\/b><span class=\"b2\">Đang xuất…<\/span><i class=\"nn\">1<\/i><\/div>\n      <div class=\"rw\" style=\"align-items:flex-start\"><div class=\"sp\"><div class=\"ln\"><span class=\"sk\" style=\"width:26px;height:26px\"><\/span><div class=\"sp\" style=\"display:grid;gap:5px\"><span class=\"sk\" style=\"width:70%;height:10px\"><\/span><span class=\"sk\" style=\"width:34%;height:8px\"><\/span><\/div><\/div><div class=\"ln\"><span class=\"sk\" style=\"width:26px;height:26px\"><\/span><div class=\"sp\" style=\"display:grid;gap:5px\"><span class=\"sk\" style=\"width:55%;height:10px\"><\/span><span class=\"sk\" style=\"width:34%;height:8px\"><\/span><\/div><\/div><div class=\"ln\"><span class=\"sk\" style=\"width:26px;height:26px\"><\/span><div class=\"sp\" style=\"display:grid;gap:5px\"><span class=\"sk\" style=\"width:62%;height:10px\"><\/span><span class=\"sk\" style=\"width:34%;height:8px\"><\/span><\/div><\/div><\/div><i class=\"nn\">3<\/i><\/div>\n      <div class=\"rw\" style=\"font-size:12px\"><span>Bấm<\/span><span class=\"sp\" style=\"height:6px;border-radius:3px;background:linear-gradient(90deg,#dedede 34%,#111 34%)\"><\/span><b>sau 300 ms mới hiện<\/b><i class=\"nn\">2<\/i><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Phản hồi theo thời gian chờ (0,1 giây / 1 giây / 10 giây)",
+        "Skeleton hiện sau một nhịp trễ và ở đủ lâu, không nháy",
+        "Skeleton đúng hình bố cục thật, không spinner che cả trang"
+      ]
+    },
+    {
+      "id": "M3",
+      "where": "Quy tắc đã loại vẫn được nhắc tới",
+      "file": "10 chỗ",
+      "strength": "must",
+      "ids": [],
+      "why": "",
+      "text": "Gỡ các chỗ nhắc tới quy tắc bạn đã loại, có ở 10 quy tắc. Bước kiểm tự động báo lỗi nếu còn sót.",
+      "note": "",
+      "w": "<b>Quy tắc “Khung xương đúng hình”<\/b><div class=\"cd\">Tải xong mà không có dữ liệu: theo <s class=\"er\">Ẩn section trống<\/s><\/div><div class=\"er\">✕ Bạn đã loại quy tắc này, Claude mở ra không thấy gì.<\/div>",
+      "r": "<b>Quy tắc “Khung xương đúng hình”<\/b><div class=\"cd\">Tải xong mà không có dữ liệu: hiện một dòng nói rõ chưa có gì.<\/div><div class=\"ok\">✓ Không còn trỏ tới quy tắc đã loại.<\/div>",
+      "caps": [
+        "Bây giờ",
+        "Sau khi dọn"
+      ],
+      "try": "",
+      "old": []
+    },
+    {
+      "id": "M4",
+      "where": "Danh sách có tìm, lọc, sắp xếp",
+      "file": "4 → 1",
+      "strength": "should",
+      "ids": [
+        "managed-list-tools",
+        "compact-filter-bar",
+        "hide-inapplicable-filters",
+        "settings-apart-from-filters"
+      ],
+      "why": "",
+      "text": "Danh sách quản lý có tìm không dấu, lọc và sắp xếp ngay từ bản đầu; việc cần xử lý lên trên. Bộ lọc gom một thanh, mỗi bộ lọc là dropdown kèm số lượng; đang bật thì hiện chip gỡ được.",
+      "note": "Gắn sẵn hiệu ứng thêm, xoá dòng danh sách. Hiệu ứng lưới dời mượt khi lọc chỉ dùng cho lưới thẻ.",
+      "w": "<div class=\"rw\" style=\"flex-wrap:wrap;gap:5px\"><span class=\"tg\">Tất cả<\/span><span class=\"tg\">Còn hạn<\/span><span class=\"tg\">Sắp hết<\/span><span class=\"tg\">Đã hết<\/span><span class=\"tg\" style=\"opacity:.35\">Nam<\/span><span class=\"tg\" style=\"opacity:.35\">Nữ<\/span><span class=\"tg\">Gọn<\/span><span class=\"tg\">Thoáng<\/span><\/div>\n      <div><div class=\"ln\"><span class=\"sp\">Võ Gia Hân<\/span><\/div><div class=\"ln\"><span class=\"sp\">Bùi Thanh Tùng<\/span><\/div><div class=\"ln\"><span class=\"sp\">Lê Minh Châu<\/span><\/div><div class=\"ln\"><span class=\"sp\">Trần Quốc Bảo<\/span><\/div><\/div>\n      <div class=\"mu\">Ai sắp hết hạn? Phải đọc từng dòng.<\/div>",
+      "r": "<div class=\"rw\"><span class=\"in sp mu\">⌕ VD: ha<\/span><i class=\"nn\">1<\/i><span class=\"b2\" style=\"padding:6px 9px\">⚙<\/span><i class=\"nn\">4<\/i><\/div>\n      <div class=\"rw\" style=\"flex-wrap:wrap\"><span class=\"b2\">◷ Tình trạng ▾<\/span><span class=\"b2\">↕ Cần xử lý trước<\/span><i class=\"nn\">2<\/i><i class=\"nn\">3<\/i><\/div>\n      <div class=\"rw\" style=\"min-height:24px\"><span class=\"tg chip\"><b>Sắp hết hạn<\/b> ✕<\/span><span class=\"mu cnt\">4 trong 4 thành viên<\/span><\/div>\n      <div><div class=\"fold\"><div><div class=\"ln\"><span class=\"sp\">Bùi Thanh Tùng<\/span><span class=\"wa\">◷ Sắp hết hạn<\/span><\/div><\/div><\/div><div class=\"fold\"><div><div class=\"ln\"><span class=\"sp\">Trần Quốc Bảo<\/span><span class=\"wa\">◷ Sắp hết hạn<\/span><\/div><\/div><\/div><div class=\"fold off\"><div><div class=\"ln\"><span class=\"sp\">Lê Minh Châu<\/span><span class=\"ok\">✓ Còn hạn<\/span><\/div><\/div><\/div><div class=\"fold off\"><div><div class=\"ln\"><span class=\"sp\">Võ Gia Hân<\/span><span class=\"ok\">✓ Còn hạn<\/span><\/div><\/div><\/div><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "Lọc thử “Sắp hết hạn”",
+      "old": [
+        "Danh sách quản lý phải tìm, lọc, sắp xếp được",
+        "Một thanh lọc gọn, không phải các hàng pill",
+        "Bộ lọc không áp dụng thì ẩn, không để cả nhóm mờ",
+        "Tuỳ chọn hiển thị tách khỏi bộ lọc"
+      ]
+    },
+    {
+      "id": "M5",
+      "where": "Thang số đo",
+      "file": "4 → 1",
+      "strength": "should",
+      "ids": [
+        "spacing-scale",
+        "limited-type-scale",
+        "radius-scale",
+        "z-index-scale"
+      ],
+      "why": "",
+      "text": "Khoảng cách, cỡ chữ, bo góc và thứ tự lớp đều lấy từ thang khai sẵn. Không viết số lẻ hay z-index 9999. Một thẻ dùng tối đa 3 cỡ chữ; khối bên trong bo nhỏ hơn hoặc bằng khung ngoài.",
+      "note": "",
+      "w": "<div style=\"background:#333;color:#fff;margin:-12px -12px 0;padding:8px 12px;position:relative;z-index:2\">Thanh đầu trang<\/div>\n      <div style=\"position:absolute;top:22px;right:16px;border:1px solid #bbb;background:#fff;padding:26px 14px 8px;border-radius:8px;z-index:1\">Đổi tên<br>Xoá<\/div>\n      <div style=\"border:1px solid #ccc;border-radius:28px;padding:7px 19px 23px;width:66%\"><div style=\"font-size:19px\">Hoá đơn<\/div><div style=\"font-size:11px;margin-top:13px\">Khách<\/div><div style=\"font-size:16px\">An Phát<\/div><div style=\"font-size:14px;margin-top:3px\">Hạn 05/12<\/div><span class=\"b2\" style=\"border-radius:24px;margin-top:5px;font-size:12px\">Gửi<\/span><\/div>",
+      "r": "<div style=\"background:#333;color:#fff;margin:-12px -12px 0;padding:8px 12px\">Thanh đầu trang<\/div>\n      <div style=\"position:absolute;top:22px;right:16px;border:1px solid #bbb;background:#fff;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.18)\"><div class=\"rw\">Đổi tên <i class=\"nn\">4<\/i><\/div>Xoá<\/div>\n      <div style=\"border:1px solid #ccc;border-radius:12px;padding:12px;width:66%;display:grid;gap:8px;justify-items:start\"><div class=\"rw\"><b style=\"font-size:15px\">Hoá đơn<\/b><i class=\"nn\">2<\/i><\/div><div><span class=\"mu\">Khách<\/span><br>An Phát<\/div><div class=\"rw\"><span><span class=\"mu\">Hạn<\/span><br>05/12/2026<\/span><i class=\"nn\">1<\/i><\/div><div class=\"rw\"><span class=\"b2\">Gửi<\/span><i class=\"nn\">3<\/i><\/div><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Khoảng cách theo thang, gần nhau là liên quan",
+        "Ít cỡ chữ, thứ bậc bằng cỡ và độ đậm",
+        "Bo góc theo thang nhỏ, lồng thì bo nhỏ hơn",
+        "Thứ tự lớp theo thang có tên"
+      ]
+    },
+    {
+      "id": "M6",
+      "where": "Chữ dài, chữ ngắn",
+      "file": "3 → 1",
+      "strength": "should",
+      "ids": [
+        "truncate-with-full-text",
+        "min-width-truncate",
+        "resilient-content-length"
+      ],
+      "why": "",
+      "text": "Chữ người dùng nhập phải ổn khi rất ngắn, rất dài và trống. Chữ dài xuống tối đa 2 dòng; bị cắt thì rê chuột hoặc Tab tới xem được đầy đủ. Chữ không đẩy nút ra khỏi khung, số không bị cắt.",
+      "note": "",
+      "w": "<div class=\"ln\" style=\"flex-wrap:nowrap\"><span style=\"white-space:nowrap;flex:none\">Chiến dịch Tết Nguyên đán 2027 cho nhóm phụ huynh Hà Nội<\/span><span class=\"b2\">Sửa<\/span><\/div>\n      <div class=\"ln\"><span class=\"sp\">An<\/span><span class=\"b2\">Sửa<\/span><\/div><div class=\"ln\"><span class=\"sp\"><\/span><span class=\"b2\">Sửa<\/span><\/div>\n      <div class=\"er\">✕ Tên dài đẩy nút Sửa ra ngoài. Dòng trống không biết là gì.<\/div>",
+      "r": "<div class=\"ln\"><span class=\"sp\" style=\"display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden\">Chiến dịch Tết Nguyên đán 2027 cho nhóm phụ huynh Hà Nội, Hải Phòng, Đà Nẵng, Cần Thơ và Nha Trang<\/span><i class=\"nn\">1<\/i><span class=\"b2\">Sửa<\/span><i class=\"nn\">2<\/i><\/div>\n      <div class=\"bb\">Chiến dịch Tết Nguyên đán 2027 cho nhóm phụ huynh Hà Nội, Hải Phòng, Đà Nẵng, Cần Thơ và Nha Trang<\/div>\n      <div class=\"ln\"><span class=\"sp\">An<\/span><span class=\"b2\">Sửa<\/span><\/div><div class=\"ln\"><span class=\"sp mu\">— chưa đặt tên<\/span><i class=\"nn\">3<\/i><span class=\"b2\">Sửa<\/span><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Chữ bị cắt thì xem được đầy đủ, ưu tiên xuống dòng",
+        "Cột chữ trong flex/grid có min-width 0 để chữ dài co lại được",
+        "Bố cục đứng vững với nội dung rất ngắn, vừa và rất dài"
+      ]
+    },
+    {
+      "id": "M7",
+      "where": "Bảng số liệu",
+      "file": "3 → 1",
+      "strength": "should",
+      "ids": [
+        "numbers-right-aligned",
+        "sticky-table-header",
+        "sort-state-visible"
+      ],
+      "why": "",
+      "text": "Cột số canh phải, chữ số rộng đều. Bảng dài thì tiêu đề cột đứng yên khi cuộn. Cột đang sắp xếp có mũi tên chỉ chiều.",
+      "note": "",
+      "w": "<table><tr><td>Facebook<\/td><td>1.250.000<\/td><\/tr><tr><td>TikTok<\/td><td>980.000<\/td><\/tr><tr><td>YouTube<\/td><td>12.400.000<\/td><\/tr><tr><td>Zalo<\/td><td>75.000<\/td><\/tr><\/table><div class=\"er\">✕ Cuộn xuống là mất tiêu đề. Số so le, khó so.<\/div>",
+      "r": "<table class=\"num\"><tr><th>Kênh <i class=\"nn\">2<\/i><\/th><th style=\"text-align:right\">Chi phí (₫) ▼ <i class=\"nn\">3<\/i><\/th><\/tr><tr><td>YouTube<\/td><td style=\"text-align:right\"><i class=\"nn\">1<\/i> 12.400.000<\/td><\/tr><tr><td>Facebook<\/td><td style=\"text-align:right\">1.250.000<\/td><\/tr><tr><td>TikTok<\/td><td style=\"text-align:right\">980.000<\/td><\/tr><tr><td>Zalo<\/td><td style=\"text-align:right\">75.000<\/td><\/tr><\/table>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Số trong bảng canh phải, chữ số đều",
+        "Bảng dài giữ dòng tiêu đề khi cuộn",
+        "Cột đang sắp xếp có mũi tên chỉ chiều"
+      ]
+    },
+    {
+      "id": "M8",
+      "where": "Danh sách rất dài",
+      "file": "2 → 1",
+      "strength": "should",
+      "ids": [
+        "long-list-keeps-place",
+        "virtualize-long-lists"
+      ],
+      "why": "",
+      "text": "Danh sách dài dùng “Xem thêm” hoặc phân trang thay cho cuộn vô hạn; quay lại thì còn đúng chỗ đang xem. Quá khoảng 50 dòng thì chia trang hoặc chỉ dựng phần đang thấy.",
+      "note": "",
+      "w": "<div><div class=\"ln\">Bài 497<\/div><div class=\"ln\">Bài 498<\/div><div class=\"ln\">Bài 499<\/div><\/div><div class=\"mu\" style=\"text-align:center\">◌ Đang tải thêm…<\/div><div class=\"er\">✕ Cuộn mãi không tới chân trang. Mở một bài rồi quay lại thì về đầu danh sách.<\/div>",
+      "r": "<div><div class=\"ln\"><span class=\"sp\">Bài 18<\/span><\/div><div class=\"ln\" style=\"background:#f1f1f1;padding-left:8px\"><span class=\"sp\">Bài 19<\/span><span class=\"mu\">vừa xem, vẫn ở đây<\/span><\/div><div class=\"ln\"><span class=\"sp\">Bài 20<\/span><\/div><\/div>\n      <div class=\"rw\"><span class=\"b2\">Xem thêm · 20/500 bài<\/span><i class=\"nn\">1<\/i><\/div><div class=\"rw\"><span class=\"mu\">Trang chỉ dựng 20 dòng đang thấy<\/span><i class=\"nn\">2<\/i><\/div><div class=\"mu\" style=\"border-top:1px solid #ddd;padding-top:6px\">Chân trang · Liên hệ<\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Danh sách dài dùng \"Xem thêm\", quay lại đúng chỗ",
+        "Danh sách hơn 50 dòng chỉ dựng phần đang thấy, hoặc chia trang"
+      ]
+    },
+    {
+      "id": "M9",
+      "where": "Icon",
+      "file": "3 → 1",
+      "strength": "should",
+      "ids": [
+        "icon-first",
+        "icon-near-object",
+        "recognizable-icons"
+      ],
+      "why": "",
+      "text": "Nút và tiêu đề có icon khi icon nhận ra ngay, không thì để chữ. Nút chỉ có icon phải nằm sát thứ nó tác động. Ưu tiên mũi tên đơn giản; nút chính và chú giải giữ chữ.",
+      "note": "Giữ nguyên phần nút thu gọn thanh bên.",
+      "w": "<div class=\"rw\"><b>Nội dung bài<\/b><span class=\"sp\"><\/span><span class=\"b2\" style=\"padding:4px 8px\">◫<\/span><\/div><span class=\"mu\" style=\"font-size:17px\">⧉<\/span><div class=\"in\">Khai giảng lớp Robotics tháng 12<\/div><div class=\"rw\"><span class=\"b2\">Chỉnh sửa bài viết<\/span><span class=\"b2\">Xoá bài viết<\/span><\/div><div class=\"er\">✕ ⧉ chép cái gì? ◫ là nút gì?<\/div>",
+      "r": "<div class=\"rw\"><span class=\"b2\" style=\"padding:4px 9px\">‹<\/span><i class=\"nn\">3<\/i><b class=\"sp\">Nội dung bài<\/b><span class=\"b2\" style=\"padding:4px 9px\">✎<\/span><span class=\"b2 er\" style=\"padding:4px 9px\">🗑︎<\/span><i class=\"nn\">1<\/i><\/div><div class=\"in rw\"><span class=\"sp\">Khai giảng lớp Robotics tháng 12<\/span><span class=\"b2\" style=\"padding:2px 7px\">⧉<\/span><i class=\"nn\">2<\/i><\/div><div class=\"rw\"><span class=\"bt\">＋ Tạo bài<\/span><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Icon trước chữ, khi icon nhận ra ngay",
+        "Icon đặt cạnh hoặc trong đối tượng nó tác động",
+        "Icon phải nhận ra ngay"
+      ]
+    },
+    {
+      "id": "M10",
+      "where": "Số, ngày, đơn vị",
+      "file": "3 → 1",
+      "strength": "should",
+      "ids": [
+        "vi-number-date-format",
+        "non-breaking-units",
+        "relative-time-with-exact"
+      ],
+      "why": "",
+      "text": "Viết 1.234.567, 05/12/2026, 19:30, 2.450.000 ₫; số và đơn vị không tách dòng. Việc trong 7 ngày ghi “2 giờ trước”, rê vào thấy giờ chính xác; lịch hẹn ghi đủ ngày giờ.",
+      "note": "",
+      "w": "<div class=\"cd\"><span class=\"mu\">Học phí<\/span><br><b>VND 2,450,000<\/b><\/div><div class=\"cd\"><span class=\"mu\">Tệp đính kèm<\/span><br><b style=\"display:block;width:34px\">500 MB<\/b><\/div><div class=\"cd\"><span class=\"mu\">Sửa lần cuối<\/span><br><b>2026-12-03T07:30Z<\/b><\/div>",
+      "r": "<div class=\"cd rw\"><span class=\"sp\"><span class=\"mu\">Học phí<\/span><br><b>2.450.000 ₫<\/b><\/span><i class=\"nn\">1<\/i><\/div><div class=\"cd rw\"><span class=\"sp\"><span class=\"mu\">Tệp đính kèm<\/span><br><b>500&nbsp;MB<\/b><\/span><i class=\"nn\">2<\/i><\/div><div class=\"cd rw\"><span class=\"sp\"><span class=\"mu\">Sửa lần cuối<\/span><br><b>2 giờ trước<\/b><\/span><span class=\"bb\">03/12/2026 14:30<\/span><i class=\"nn\">3<\/i><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Số, ngày, giờ, tiền theo kiểu Việt Nam",
+        "Không ngắt dòng giữa số và đơn vị, giữa các phím tắt",
+        "Thời gian tương đối kèm thời điểm chính xác"
+      ]
+    },
+    {
+      "id": "M11",
+      "where": "Tải ảnh",
+      "file": "2 → 1",
+      "strength": "should",
+      "ids": [
+        "image-dimensions",
+        "lazy-below-fold"
+      ],
+      "why": "",
+      "text": "Ảnh khai sẵn kích thước để trang không nhảy. Ảnh dưới màn hình đầu tải sau; ảnh chính đầu trang tải trước.",
+      "note": "",
+      "w": "<div class=\"hd\">Khai giảng lớp Robotics<\/div><div style=\"height:74px;border-radius:6px;background:linear-gradient(135deg,#b9c9e8,#7f9bd1)\"><\/div><div class=\"rw er\"><b style=\"font-size:18px\">↓<\/b> Ảnh hiện ra, đẩy chữ bạn đang đọc xuống<\/div><div class=\"mu\">Lớp bắt đầu ngày 05/12…<\/div>",
+      "r": "<div class=\"hd\">Khai giảng lớp Robotics<\/div><div class=\"rw\" style=\"height:74px;border-radius:6px;background:linear-gradient(135deg,#b9c9e8,#7f9bd1);padding:8px;align-items:flex-start\"><span class=\"bb\">Ảnh chính: tải trước<\/span><i class=\"nn\">2<\/i><\/div><div class=\"mu\">Lớp bắt đầu ngày 05/12…<\/div><div class=\"rw\" style=\"height:44px;border-radius:6px;background:#e6e6e6;padding:8px\"><span class=\"sp\">Giữ sẵn chỗ, tải sau<\/span><i class=\"nn\">1<\/i><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Ảnh và video giữ chỗ sẵn, trang không nhảy khi tải xong",
+        "Ảnh dưới màn đầu tải chậm, ảnh chính đầu trang tải ngay"
+      ]
+    },
+    {
+      "id": "M12",
+      "where": "Biểu đồ",
+      "file": "2 → 1",
+      "strength": "should",
+      "ids": [
+        "bar-axis-from-zero",
+        "chart-direct-labels"
+      ],
+      "why": "",
+      "text": "Trục biểu đồ cột bắt đầu từ 0. Tên chuỗi ghi ngay cạnh đường hoặc cột; chỉ dùng chú giải khi không đặt vừa.",
+      "note": "",
+      "w": "<div class=\"rw\" style=\"align-items:flex-end;gap:14px;border-bottom:2px solid #111\"><span class=\"mu\" style=\"font-size:12px\">từ 90<\/span><div style=\"flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:112px\"><b style=\"font-size:12px\">92<\/b><div style=\"width:100%;height:23px;background:#9db4ee;border-radius:3px 3px 0 0\"><\/div><\/div><div style=\"flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:112px\"><b style=\"font-size:12px\">98<\/b><div style=\"width:100%;height:92px;background:#1f4fd8;border-radius:3px 3px 0 0\"><\/div><\/div><\/div><div class=\"rw mu\" style=\"justify-content:flex-end;font-size:12px\">■ Tháng 11 ■ Tháng 12<\/div><div class=\"er\">✕ Trông như gấp bốn, thật ra chỉ hơn 6,5%.<\/div>",
+      "r": "<div class=\"rw\" style=\"align-items:flex-end;gap:14px;border-bottom:2px solid #111\"><span class=\"rw\" style=\"font-size:12px\">từ 0 <i class=\"nn\">1<\/i><\/span><div style=\"flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:112px\"><b style=\"font-size:12px\">92<\/b><div style=\"width:100%;height:84px;background:#9db4ee;border-radius:3px 3px 0 0\"><\/div><\/div><div style=\"flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:112px\"><b style=\"font-size:12px\">98<\/b><div style=\"width:100%;height:90px;background:#1f4fd8;border-radius:3px 3px 0 0\"><\/div><\/div><\/div><div class=\"rw\" style=\"gap:14px\"><span style=\"width:52px\"><\/span><b class=\"sp\" style=\"text-align:center\">Tháng 11<\/b><b class=\"sp\" style=\"text-align:center\">Tháng 12 <i class=\"nn\">2<\/i><\/b><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Trục biểu đồ cột bắt đầu từ 0",
+        "Ghi nhãn ngay trên đường, cột"
+      ]
+    },
+    {
+      "id": "M13",
+      "where": "Loại ô nhập",
+      "file": "2 → 1",
+      "strength": "should",
+      "ids": [
+        "right-input-type",
+        "no-spellcheck-codes"
+      ],
+      "why": "",
+      "text": "Ô nhập khai đúng loại (email, điện thoại, số) và tự điền đúng. Ô mã và tên tài khoản tắt tự sửa, tự viết hoa.",
+      "note": "",
+      "w": "<b>Số điện thoại<\/b><div class=\"in\">09<\/div><div class=\"rw\" style=\"flex-wrap:wrap;gap:4px;background:#ececec;padding:7px;border-radius:6px\"><span class=\"cd\" style=\"background:#fff;padding:3px 6px\">Q<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 6px\">W<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 6px\">E<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 6px\">R<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 6px\">T<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 6px\">Y<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 6px\">U<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 6px\">I<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 6px\">O<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 6px\">P<\/span><\/div><b>Mã lớp<\/b><div class=\"in\"><span style=\"text-decoration:underline wavy #b3261e\">Robo12a<\/span><\/div>",
+      "r": "<div class=\"rw\"><b>Số điện thoại<\/b><i class=\"nn\">1<\/i><\/div><div class=\"in\">09<\/div><div class=\"rw\" style=\"flex-wrap:wrap;gap:4px;background:#ececec;padding:7px;border-radius:6px\"><span class=\"cd\" style=\"background:#fff;padding:3px 9px\">1<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 9px\">2<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 9px\">3<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 9px\">4<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 9px\">5<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 9px\">6<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 9px\">7<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 9px\">8<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 9px\">9<\/span><span class=\"cd\" style=\"background:#fff;padding:3px 9px\">0<\/span><\/div><div class=\"rw\"><b>Mã lớp<\/b><i class=\"nn\">2<\/i><\/div><div class=\"in\">robo12a<\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Ô nhập khai đúng type, inputmode, autocomplete",
+        "Tắt soát chính tả, tự sửa, tự viết hoa ở ô mã và tên tài khoản"
+      ]
+    },
+    {
+      "id": "M14",
+      "where": "Dán và tự điền",
+      "file": "2 → 1",
+      "strength": "should",
+      "ids": [
+        "allow-paste",
+        "password-manager-friendly"
+      ],
+      "why": "",
+      "text": "Không chặn dán ở bất kỳ ô nào. Form đăng nhập để trình quản lý mật khẩu tự điền được.",
+      "note": "Vẫn là quy tắc cố định.",
+      "w": "<b>Mã xác nhận<\/b><div class=\"rw\"><span class=\"in\" style=\"width:34px;text-align:center\">4<\/span><span class=\"in\" style=\"width:34px;text-align:center\">&nbsp;<\/span><span class=\"in\" style=\"width:34px;text-align:center\">&nbsp;<\/span><span class=\"in\" style=\"width:34px;text-align:center\">&nbsp;<\/span><span class=\"in\" style=\"width:34px;text-align:center\">&nbsp;<\/span><span class=\"in\" style=\"width:34px;text-align:center\">&nbsp;<\/span><\/div><div class=\"er\">✕ Không được dán, vui lòng tự gõ<\/div><b>Mật khẩu<\/b><div class=\"in mu\">Phải nhớ và gõ lại<\/div>",
+      "r": "<div class=\"rw\"><b>Mã xác nhận<\/b><i class=\"nn\">1<\/i><\/div><div class=\"rw\"><span class=\"in\" style=\"width:34px;text-align:center\">4<\/span><span class=\"in\" style=\"width:34px;text-align:center\">8<\/span><span class=\"in\" style=\"width:34px;text-align:center\">2<\/span><span class=\"in\" style=\"width:34px;text-align:center\">9<\/span><span class=\"in\" style=\"width:34px;text-align:center\">1<\/span><span class=\"in\" style=\"width:34px;text-align:center\">3<\/span><\/div><div class=\"ok\">✓ Dán một lần, đủ 6 số<\/div><div class=\"rw\"><b>Mật khẩu<\/b><i class=\"nn\">2<\/i><\/div><div class=\"in\">••••••••••<\/div><div class=\"bb\">🔑 Dùng mật khẩu đã lưu<\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Không chặn dán vào ô nhập",
+        "Form đăng nhập, đăng ký để trình quản lý mật khẩu điền được"
+      ]
+    },
+    {
+      "id": "M15",
+      "where": "Gửi form",
+      "file": "3 → 1",
+      "strength": "should",
+      "ids": [
+        "submit-after-required",
+        "busy-submit",
+        "enter-submits"
+      ],
+      "why": "",
+      "text": "Nút gửi luôn hiện, khoá khi còn thiếu ô bắt buộc và nói rõ thiếu gì. Đang gửi thì khoá và đổi chữ “Đang lưu…”. Enter gửi như bấm nút.",
+      "note": "",
+      "w": "<b>Tiêu đề<\/b><div class=\"in\">Khai giảng lớp Robotics<\/div><b>Ngày đăng<\/b><div class=\"in\">&nbsp;<\/div><span class=\"b2\" style=\"opacity:.4;align-self:flex-start\">Tạo bài<\/span><div class=\"er\">✕ Nút mờ, không biết thiếu gì.<\/div>",
+      "r": "<div><span class=\"mu\">Chưa điền đủ<\/span><div class=\"rw\" style=\"margin-top:4px\"><span class=\"b2\" style=\"background:#ececec;color:#555\">Tạo bài<\/span><span class=\"bb\">Còn thiếu: Ngày đăng<\/span><i class=\"nn\">1<\/i><\/div><\/div><div><span class=\"mu\">Đang gửi<\/span><div class=\"rw\" style=\"margin-top:4px\"><span class=\"b2\" style=\"background:#ececec;color:#555\">◌ Đang lưu…<\/span><i class=\"nn\">2<\/i><\/div><\/div><div><span class=\"mu\">Đủ rồi<\/span><div class=\"rw\" style=\"margin-top:4px\"><span class=\"bt\">Tạo bài<\/span><span class=\"cd\" style=\"padding:3px 8px\">Enter ⏎<\/span><i class=\"nn\">3<\/i><\/div><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Khoá nút gửi tới khi điền đủ, rê vào để biết thiếu gì",
+        "Nút gửi khoá lại khi đang gửi",
+        "Enter gửi ô một dòng, Ctrl/⌘ Enter gửi ô nhiều dòng"
+      ]
+    },
+    {
+      "id": "M16",
+      "where": "Lỗi trong form",
+      "file": "3 → 1",
+      "strength": "should",
+      "ids": [
+        "helpful-error-messages",
+        "keep-input-on-error",
+        "validate-on-blur"
+      ],
+      "why": "",
+      "text": "Rời ô mới báo lỗi, ngay dưới ô, nói cách sửa. Gửi lỗi thì giữ nguyên mọi thứ đã nhập và đưa con trỏ tới ô sai.",
+      "note": "",
+      "w": "<div style=\"background:#fbe4e2;padding:8px 10px;border-radius:6px\" class=\"er\">Dữ liệu không hợp lệ<\/div><b>Họ tên<\/b><div class=\"in\">&nbsp;<\/div><b>Ngày sinh<\/b><div class=\"in\">&nbsp;<\/div><div class=\"er\">✕ Sai ô nào? Phải nhập lại từ đầu.<\/div>",
+      "r": "<div class=\"rw\"><b>Họ tên<\/b><i class=\"nn\">2<\/i><\/div><div class=\"in\">Nguyễn Thu Hà<\/div><div class=\"rw\"><b>Ngày sinh<\/b><i class=\"nn\">3<\/i><\/div><div class=\"in\" style=\"border:2px solid #b3261e\">31/02/2015<\/div><div class=\"rw er\">⚠ Tháng 2 không có ngày 31. VD: 28/02/2015 <i class=\"nn\">1<\/i><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Thông báo lỗi nói sai gì và sửa thế nào",
+        "Báo lỗi không xoá dữ liệu đã nhập",
+        "Kiểm định dạng khi rời ô, không báo lỗi khi đang gõ"
+      ]
+    },
+    {
+      "id": "M17",
+      "where": "Mục đang chọn",
+      "file": "2 → 1",
+      "strength": "should",
+      "ids": [
+        "selected-is-neutral",
+        "current-location-visible"
+      ],
+      "why": "",
+      "text": "Mỗi trang đánh dấu đúng một mục menu đang ở. Nhấn bằng màu trung tính (nền và chữ đậm hơn), không tô màu nhấn.",
+      "note": "",
+      "w": "<div class=\"rw\" style=\"align-items:flex-start\"><div style=\"width:118px;flex:none;display:flex;flex-direction:column;gap:3px\"><div style=\"padding:6px 9px;border-radius:7px;color:#5c5c5c\">▦ Tổng quan<\/div><div style=\"padding:6px 9px;border-radius:7px;color:#5c5c5c\">◷ Lịch đăng<\/div><div style=\"padding:6px 9px;border-radius:7px;color:#5c5c5c\">◎ Chiến dịch<\/div><\/div><div class=\"cd sp\"><b>Tết 2027<\/b><br><span class=\"mu\">Trang chi tiết chiến dịch<\/span><\/div><\/div><div class=\"rw\" style=\"align-items:flex-start\"><div style=\"width:118px;flex:none;display:flex;flex-direction:column;gap:3px\"><div style=\"padding:6px 9px;border-radius:7px;background:#d81fb0;color:#fff\">◎ Chiến dịch<\/div><\/div><span class=\"sp er\">✕ Không biết đang ở đâu, hoặc màu chói át cả trang.<\/span><\/div>",
+      "r": "<div class=\"rw\" style=\"align-items:flex-start\"><div style=\"width:118px;flex:none;display:flex;flex-direction:column;gap:3px\"><div style=\"padding:6px 9px;border-radius:7px;color:#5c5c5c\">▦ Tổng quan<\/div><div style=\"padding:6px 9px;border-radius:7px;color:#5c5c5c\">◷ Lịch đăng<\/div><div style=\"padding:6px 9px;border-radius:7px;background:#e4e4e4;font-weight:700\">◎ Chiến dịch<\/div><\/div><div style=\"align-self:flex-end\" class=\"rw\"><i class=\"nn\">1<\/i><i class=\"nn\">2<\/i><\/div><div class=\"cd sp\"><b>Tết 2027<\/b><br><span class=\"mu\">Trang chi tiết chiến dịch<\/span><\/div><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Mục đang chọn nhấn trung tính",
+        "Menu luôn cho biết mình đang ở đâu"
+      ]
+    },
+    {
+      "id": "M18",
+      "where": "Chỗ đặt điều khiển",
+      "file": "2 → 1",
+      "strength": "should",
+      "ids": [
+        "control-beside-target",
+        "no-extra-control-row"
+      ],
+      "why": "",
+      "text": "Điều khiển nằm sát thứ nó điều khiển. Không thêm một hàng riêng nếu thứ đang hiện làm nút được, như tên dự án chính là nút đổi dự án.",
+      "note": "",
+      "w": "<div class=\"rw\"><span class=\"mu\">Dự án:<\/span><span class=\"b2\">Chiến dịch Tết ▾<\/span><\/div><div class=\"rw\"><b class=\"hd sp\">Chiến dịch Tết<\/b><span class=\"b2\">‹ Hôm nay ›<\/span><\/div><div class=\"cd\"><span class=\"mu\">Thống kê…<\/span><\/div><div class=\"cd\"><b>Tuần 49<\/b><div class=\"rw\" style=\"margin-top:6px\"><span class=\"cd sp\" style=\"padding:5px\">T2<\/span><span class=\"cd sp\" style=\"padding:5px\">T3<\/span><span class=\"cd sp\" style=\"padding:5px\">T4<\/span><span class=\"cd sp\" style=\"padding:5px\">T5<\/span><\/div><\/div>",
+      "r": "<div class=\"rw\"><b class=\"hd\">Chiến dịch Tết ▾<\/b><i class=\"nn\">2<\/i><span class=\"sp\"><\/span><span class=\"bt\">＋ Tạo bài<\/span><\/div><div class=\"cd\"><span class=\"mu\">Thống kê…<\/span><\/div><div class=\"cd\"><div class=\"rw\"><b class=\"sp\">Tuần 49<\/b><span class=\"b2\">‹ Hôm nay ›<\/span><i class=\"nn\">1<\/i><\/div><div class=\"rw\" style=\"margin-top:6px\"><span class=\"cd sp\" style=\"padding:5px\">T2<\/span><span class=\"cd sp\" style=\"padding:5px\">T3<\/span><span class=\"cd sp\" style=\"padding:5px\">T4<\/span><span class=\"cd sp\" style=\"padding:5px\">T5<\/span><\/div><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Điều khiển nằm ngay cạnh thứ nó điều khiển",
+        "Không thêm hàng chỉ để chứa điều khiển"
+      ]
+    },
+    {
+      "id": "M19",
+      "where": "Xác nhận xoá và sửa",
+      "file": "2 → 1",
+      "strength": "should",
+      "ids": [
+        "confirm-delete-and-edit",
+        "undo-instead-of-confirm"
+      ],
+      "why": "",
+      "text": "Xoá và lưu thay đổi hỏi lại bằng hộp thoại, nói rõ mất hay đổi gì. Dự án có hoàn tác thật thì xoá ngay kèm nút Hoàn tác; việc không đảo ngược được vẫn hỏi.",
+      "note": "",
+      "w": "<div class=\"cd\" style=\"margin:auto;width:78%;background:#f3f3f3\"><span class=\"mu\" style=\"font-size:12px\">localhost cho biết<\/span><br>Bạn có chắc không?<div class=\"rw\" style=\"justify-content:flex-end;margin-top:12px\"><span class=\"b2\">Cancel<\/span><span class=\"bt\">OK<\/span><\/div><\/div><div class=\"er\">✕ Xoá cái gì? Có lấy lại được không?<\/div>",
+      "r": "<div class=\"cd\" style=\"box-shadow:0 4px 16px rgba(0,0,0,.16)\"><div class=\"rw\"><b class=\"sp\">Xoá Hoá đơn #1042?<\/b><i class=\"nn\">1<\/i><\/div><span class=\"mu\">Mất luôn 2 tệp đính kèm, không lấy lại được.<\/span><div class=\"rw\" style=\"justify-content:flex-end;margin-top:10px\"><span class=\"b2\" style=\"outline:2px solid #111;outline-offset:2px\">Huỷ<\/span><span class=\"bt\" style=\"background:#b3261e;border-color:#b3261e\">Xoá hoá đơn<\/span><\/div><\/div><span class=\"mu\">Dự án có thùng rác:<\/span><div class=\"rw\"><span class=\"bb\">Đã xoá Hoá đơn #1042 · <u>Hoàn tác<\/u><\/span><i class=\"nn\">2<\/i><\/div>",
+      "caps": [
+        "Sai",
+        "Đúng"
+      ],
+      "try": "",
+      "old": [
+        "Hỏi xác nhận khi xoá và khi sửa",
+        "Có hoàn tác thật thì làm ngay, khỏi hỏi"
+      ]
+    }
+  ]
+}
+</script>
+<!-- ===== HẾT DỮ LIỆU ===== -->
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="lead">48 quy tắc gộp được thành 18, thư viện còn 82 thay vì 112. Chưa có gì bị sửa: Claude chỉ gộp các mục bạn duyệt.</p>
+  <ul class="meta" id="meta"></ul>
+  <div class="how">
+    <b>Cách duyệt</b>
+    <ol>
+      <li>Mỗi mục là một câu gộp. Số trên hình Đúng là chỗ của từng quy tắc cũ.</li>
+      <li>Chọn <b>✓ Duyệt</b>, <b>✕ Bỏ</b> hoặc <b>? Cần bàn</b>; ghi chú nếu muốn sửa khác đi.</li>
+      <li>Bấm <b>Chép kết quả</b> ở thanh dưới, dán vào cuộc trò chuyện với Claude.</li>
+    </ol>
+  </div>
+  <div class="filters" role="group" aria-label="Lọc mục">
+    <button type="button" data-f="all" aria-pressed="true">Tất cả</button>
+    <button type="button" data-f="open" aria-pressed="false">Chưa quyết</button>
+    <button type="button" data-f="must" aria-pressed="false">Cần sửa trước</button>
+  </div>
+  <div id="items"></div>
+  <section class="how" aria-labelledby="keep-h" style="margin-top:28px">
+    <b id="keep-h">Trông giống nhau nhưng nên để riêng</b>
+    <ul>
+      <li><b>Đỏ chỉ cho lỗi</b> và <b>dấu * không dùng đỏ</b>: dự án được phép đổi màu dấu * mà không mở luôn màu đỏ cho mọi chỗ khác.</li>
+      <li><b>Nút khoá phải nói vì sao</b> và <b>gửi form</b>: quy tắc đầu dùng cho mọi nút, không chỉ nút gửi.</li>
+      <li><b>Các quy tắc trợ năng</b> (bàn phím, vòng focus, vùng bấm): mỗi lỗi cần báo riêng để sửa đúng chỗ.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="bar" role="region" aria-label="Kết quả duyệt">
+  <div class="in">
+    <span class="count" id="count" role="status"></span>
+    <span class="copied" id="copied" role="status"></span>
+    <button type="button" class="rest" id="rest">Duyệt hết mục còn lại</button>
+    <button type="button" class="copy" id="copy">Chép kết quả</button>
+  </div>
+</div>
+
+<script>
+const R = JSON.parse(document.getElementById("report").textContent);
+const KEY = "consult:" + R.id;
+const STRENGTH = { must: "Cần dọn", should: "Gộp được", bug: "Đang chọi nhau" };
+const BASIS = { rule: "Theo quy tắc", "design-md": "Theo DESIGN.md", opinion: "Ý kiến của Claude" };
+const CHOICES = [["approve", "✓", "Duyệt"], ["skip", "✕", "Bỏ"], ["discuss", "?", "Cần bàn"]];
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+const state = Object.fromEntries(R.items.map((it) => [it.id, saved[it.id] || { d: "", note: "" }]));
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+let filter = "all";
+
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function vis(v, label) {
+  if (!v) return `<div class="vis"><div class="txt">Không có</div></div>`;
+  // lint-ui-allow image-dimensions ảnh chụp do Claude điền, không biết trước kích thước; khung .vis đã giữ chỗ (min-height)
+  if (v.img) return `<div class="vis"><img src="${esc(v.img)}" alt="${esc(label)}"></div>`;
+  if (v.html) {
+    const doc = `<!doctype html><meta charset="utf-8"><style>${v.css || ""}</style>${v.html}`;
+    return `<div class="vis"><iframe sandbox title="${esc(label)}" srcdoc="${esc(doc)}"></iframe></div>`;
+  }
+  return `<div class="vis"><div class="txt">${esc(v.text)}</div></div>`;
+}
+
+document.getElementById("title").textContent = R.title;
+document.title = R.title;
+document.getElementById("meta").innerHTML =
+  `<li>Ngày: <b>${esc(R.date)}</b></li><li><b>${R.items.length}</b> mục</li>`;
+
+function render() {
+  const box = document.getElementById("items");
+  box.innerHTML = R.items.filter((it) =>
+    filter === "all" || (filter === "open" && !state[it.id].d) || (filter === "must" && it.strength !== "should")
+  ).map((it) => {
+    const s = state[it.id];
+    return `<article class="item ${s.d ? "d-" + s.d : ""}" aria-labelledby="h-${esc(it.id)}">
+      <div class="ihead">
+        <h2 id="h-${esc(it.id)}"><span class="fid">${esc(it.id)}</span> · ${esc(it.where)}</h2>
+        <span class="badge ${esc(it.strength)}">${STRENGTH[it.strength] || esc(it.strength)}</span>
+        ${it.basis ? `<span class="badge basis ${esc(it.basis)}">${BASIS[it.basis] || esc(it.basis)}</span>` : ""}
+        <span class="where"><code>${esc(it.file)}</code></span>
+      </div>
+      <p class="new">${esc(it.text)}</p>
+      ${it.why ? `<p class="why">${esc(it.why)}</p>` : ""}
+      <div class="cmp pics">
+        <figure><figcaption class="no"><span aria-hidden="true">✕</span> ${esc(it.caps[0])}</figcaption><div class="mk">${it.w}</div></figure>
+        <figure><figcaption class="yes"><span aria-hidden="true">✓</span> ${esc(it.caps[1])}${it.try ? `<button type="button" class="try" aria-pressed="false">${esc(it.try)}</button>` : ""}</figcaption><div class="mk">${it.r}</div></figure>
+      </div>
+      ${it.old.length ? `<ol class="old">${it.old.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+      ${it.note ? `<p class="why">${esc(it.note)}</p>` : ""}
+      <div class="decide">
+        <div class="seg" role="radiogroup" aria-label="Quyết định cho ${esc(it.id)}">
+          ${CHOICES.map(([k, g, t]) => `<button type="button" role="radio" class="${k}" data-id="${esc(it.id)}" data-d="${k}" aria-checked="${s.d === k}" tabindex="${s.d === k || (!s.d && k === "approve") ? 0 : -1}"><span aria-hidden="true">${g}</span>${t}</button>`).join("")}
+        </div>
+        <textarea class="note" data-id="${esc(it.id)}" rows="1" placeholder="VD: giữ riêng quy tắc icon" aria-label="Ghi chú cho ${esc(it.id)}">${esc(s.note)}</textarea>
+      </div>
+    </article>`;
+  }).join("") || `<p>Không còn mục nào khớp bộ lọc.</p>`;
+  const cov = R.coverage || [];
+  const ST = { pass: ["✓", "Đạt"], fail: ["✕", "Vi phạm"], unchecked: ["◷", "Chưa kiểm"], "n/a": ["–", "Không áp dụng"] };
+  if (cov.length) {
+    const nOf = (k) => cov.filter((c) => c.status === k).length;
+    box.insertAdjacentHTML("beforeend", `<section class="cov" aria-labelledby="cov-h"><h2 id="cov-h">Quy tắc bắt buộc đã đối chiếu (${cov.length})</h2>
+      <p class="sum">✓ ${nOf("pass")} đạt · ✕ ${nOf("fail")} vi phạm · ◷ ${nOf("unchecked")} chưa kiểm · – ${nOf("n/a")} không áp dụng</p>
+      <table><thead><tr><th scope="col">Quy tắc</th><th scope="col">Kết quả</th><th scope="col">Ghi chú</th></tr></thead><tbody>
+      ${cov.map((c) => { const [g, t] = ST[c.status] || ["?", esc(c.status)]; return `<tr><td><code>${esc(c.rule)}</code></td>
+        <td><span class="st ${c.status === "n/a" ? "na" : esc(c.status)}"><span aria-hidden="true">${g}</span> ${t}${(c.items || []).length ? " · " + c.items.map(esc).join(", ") : ""}</span></td>
+        <td>${esc(c.note || "")}</td></tr>`; }).join("")}
+      </tbody></table></section>`);
+  }
+  const nc = R.not_checked || [];
+  if (nc.length) box.insertAdjacentHTML("beforeend", `<section class="how" aria-labelledby="nc-h"><b id="nc-h">Chưa kiểm được</b><ul>${nc.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>`);
+  count();
+}
+
+function count() {
+  const n = (d) => R.items.filter((it) => state[it.id].d === d).length;
+  const open = R.items.length - n("approve") - n("skip") - n("discuss");
+  document.getElementById("count").innerHTML =
+    `${open ? `<span class="pend">◷ ${open} chưa quyết</span> · ` : ""}✓ ${n("approve")} duyệt · ✕ ${n("skip")} bỏ · ? ${n("discuss")} cần bàn`;
+}
+
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-d]");
+  if (b) { const s = state[b.dataset.id]; s.d = s.d === b.dataset.d ? "" : b.dataset.d; save(); render(); document.querySelector(`[data-id="${CSS.escape(b.dataset.id)}"][data-d="${b.dataset.d}"]`)?.focus(); return; }
+  const f = ev.target.closest("[data-f]");
+  if (f) { filter = f.dataset.f; document.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", x === f)); render(); }
+});
+document.addEventListener("keydown", (ev) => {
+  const b = ev.target.closest?.("[role=radio]");
+  if (!b || !["ArrowRight", "ArrowLeft"].includes(ev.key)) return;
+  ev.preventDefault();
+  const all = [...b.parentElement.children];
+  const n = all[(all.indexOf(b) + (ev.key === "ArrowRight" ? 1 : -1) + all.length) % all.length];
+  n.click();
+});
+document.addEventListener("input", (ev) => {
+  const t = ev.target.closest("textarea[data-id]");
+  if (t) { state[t.dataset.id].note = t.value; save(); }
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  const pick = (d) => R.items.filter((it) => state[it.id].d === d);
+  const line = (it) => it.id + (state[it.id].note ? ` (${state[it.id].note})` : "");
+  const open = R.items.filter((it) => !state[it.id].d);
+  const text = [
+    `Kết quả duyệt gộp quy tắc (${R.id})`,
+    `Duyệt: ${pick("approve").map(line).join("; ") || "không"}`,
+    `Bỏ: ${pick("skip").map(line).join("; ") || "không"}`,
+    `Cần bàn: ${pick("discuss").map(line).join("; ") || "không"}`,
+    open.length ? `Chưa quyết: ${open.map((it) => it.id).join(", ")}` : "",
+  ].filter(Boolean).join("\n");
+  const msg = document.getElementById("copied");
+  try { await navigator.clipboard.writeText(text); msg.textContent = "Đã chép. Dán vào cuộc trò chuyện với Claude."; }
+  catch { msg.textContent = ""; prompt("Chép đoạn này:", text); }
+});
+document.getElementById("rest").addEventListener("click", () => {
+  for (const it of R.items) if (!state[it.id].d) state[it.id].d = "approve";
+  save(); render();
+});
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest(".try"); if (!t) return;
+  const mk = t.closest("figure").querySelector(".mk"), on = mk.classList.toggle("on");
+  t.setAttribute("aria-pressed", on); mk.querySelector(".cnt").textContent = on ? "2 trong 4 thành viên" : "4 trong 4 thành viên";
+});
+render();
+</script>
+</body>
+</html>

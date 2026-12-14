@@ -1,1 +1,175 @@
-{}
+{
+  "r-mx7bycmu-3tvu": {
+    "status": "accepted",
+    "resolved": "2026-12-04: viết quy tắc nháp mới: menu chính của app xếp dọc bên trái, không hàng ngang (sidebar-app-nav)"
+  },
+  "r-mx7bycnw-cih8": {
+    "status": "accepted",
+    "resolved": "2026-12-04: thêm mục menu và tab vào câu quy tắc, demo có hàng tab; đưa về nháp để duyệt lại (icon-first, icon-use)"
+  },
+  "r-mx7cuwlp-gxm9": {
+    "status": "accepted",
+    "resolved": "2026-12-04: bổ sung logo tách khỏi menu, menu chia nhóm và thu gọn được, demo có nút thu gọn (clear-page-regions)"
+  },
+  "r-mx8z5e1a-b5dr": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc nháp mới: đầu trang không chiếm chỗ hơn nội dung (content-earns-space)"
+  },
+  "r-mx8z5e3p-o42b": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc nháp mới: đầu trang không chiếm chỗ hơn nội dung (content-earns-space)"
+  },
+  "r-mx8z5e2i-m2po": {
+    "status": "accepted",
+    "resolved": "2026-12-07: phần mới: nhãn ngắn mình viết nằm một dòng, gộp vào text-fits, đưa về nháp (labels-fit-one-line, text-fits)"
+  },
+  "r-mx8z5e8j-dihx": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc nháp mới: đã xong thì xanh lá kèm dấu tích (green-means-done)"
+  },
+  "r-mx8z5eb5-tumm": {
+    "status": "accepted",
+    "resolved": "2026-12-07: thêm phần danh sách: mục khoá nằm dưới mục mở, nhạt hơn mà vẫn đủ tương phản; danh sách học theo thứ tự giữ nguyên; đưa về nháp (disabled-explains-why)"
+  },
+  "r-mx8z5ej7-tgwp": {
+    "status": "accepted",
+    "resolved": "2026-12-07: thêm: đã đăng nhập thì logo về trang đầu khu đang ở, mỗi khu có tên riêng; đưa về nháp (home-link-distinct)"
+  },
+  "r-mx7gtn5w-xdgn": {
+    "status": "accepted",
+    "resolved": "2026-12-07: thêm vạch thời gian chạy lùi cho toast tự tắt, rê chuột hoặc focus thì dừng; demo có toast Hoàn tác; đưa về nháp (success-fades-error-stays)"
+  },
+  "r-mx8z5e63-lp6w": {
+    "status": "accepted",
+    "resolved": "2026-12-07: thêm: thứ gì tự hiện, tự mất có chuyển động cả vào lẫn ra, giảm chuyển động chỉ đổi độ mờ; đưa về nháp (motion-has-purpose-and-respects-reduced)"
+  },
+  "r-mx6yvqdd-8eid": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc nháp mới: trang giới thiệu có chuyển động vào một lần (landing-entrance-once)"
+  },
+  "r-mx8z5ery-eldf": {
+    "status": "accepted",
+    "resolved": "2026-12-07: tiêu đề ngay dưới thì breadcrumb chỉ ghi trang cha, link cha vẫn gạch chân; demo sửa theo; đưa về nháp (clear-breadcrumb)"
+  },
+  "r-mx8z5epo-zj0n": {
+    "status": "accepted",
+    "resolved": "2026-12-07: phần mới: danh sách để đọc có phân loại, tìm, lọc; gộp vào list-tools, đưa về nháp (reader-lists-browsable, list-tools)"
+  },
+  "r-mx8z5eva-s3gl": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc nháp mới: trang đầu nói việc cần làm tiếp (home-says-what-next)"
+  },
+  "r-mx8z5end-8wwi": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc nháp mới: trang giới thiệu cho xem bằng hình và mời làm thử (landing-shows-and-asks)"
+  },
+  "r-mx8z5ewe-pqfr": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc nháp mới: trang giới thiệu cho xem bằng hình và mời làm thử (landing-shows-and-asks)"
+  },
+  "r-mx8z5et3-2mdt": {
+    "status": "dismissed"
+  },
+  "r-mx8z5em8-iohd": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc nháp mới: nền thương hiệu có hoạ tiết nhạt (quiet-brand-backdrop)"
+  },
+  "r-mx8z5eu7-rxfs": {
+    "status": "accepted",
+    "resolved": "2026-12-07: thêm: kiểu vẽ đã chọn áp cho tranh, icon, nút, ảnh, video; vẽ tay là tuỳ chọn; đưa về nháp (same-content-same-look)"
+  },
+  "r-mx8z5fck-fkmw": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc video nháp mới: khung, nhãn, nền cùng kiểu vẽ với nhân vật (video-matches-brand-art)"
+  },
+  "r-mxbplo03-9d3y": {
+    "status": "accepted",
+    "resolved": "2026-12-07: thêm: vẽ tay là tuỳ chọn theo loại sản phẩm, chỉ phần công khai, khu đăng nhập và quản trị giữ nét sạch, chữ thân bài dễ đọc; đưa về nháp (same-content-same-look)"
+  },
+  "r-mx9vju0m-r2k3": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc nháp mới: kiểu chữ hợp với tranh (type-fits-artwork)"
+  },
+  "r-mxbpjfz9-99ef": {
+    "status": "accepted",
+    "resolved": "2026-12-07: phần mới: chỉ báo chờ mang thương hiệu là một icon, một chuyển động; gộp vào loading-feedback, đưa về nháp (brand-loader-simple, loading-feedback)"
+  },
+  "r-mx67pdb5-rmho": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc quy trình nháp mới; /dm-web init hỏi logo, màu trước (brand-before-build)"
+  },
+  "r-mx8z5eyk-rgjy": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc quy trình nháp mới (remove-exactly-what-asked)"
+  },
+  "r-mx8z5ezp-dte8": {
+    "status": "accepted",
+    "resolved": "2026-12-07: áp cả nội dung, mức chi tiết; kích hoạt ngay lần chê đầu; đưa về nháp (mock-options-on-reject)"
+  },
+  "r-mxbpjg0c-rdqi": {
+    "status": "accepted",
+    "resolved": "2026-12-07: phương án phải khác hướng, luôn có bản đơn giản nhất; yêu cầu hình mở thì mock trước; đưa về nháp (mock-options-on-reject)"
+  },
+  "r-mx8z5f3g-498w": {
+    "status": "accepted",
+    "resolved": "2026-12-07: câu mở dưới 3 giây, ngược thói quen người xem; đưa về nháp (hook-first-cta-last)"
+  },
+  "r-mx8z5fbe-ne69": {
+    "status": "accepted",
+    "resolved": "2026-12-07: câu mở không ngược thứ thương hiệu bán, gộp vào quy tắc có sẵn; đưa về nháp (hook-first-cta-last)"
+  },
+  "r-mx8z5f4u-nknd": {
+    "status": "accepted",
+    "resolved": "2026-12-07: mở bằng câu gây chú ý thì logo từ khung đầu tới hết cảnh title; đưa về nháp (logo-on-title-and-outro)"
+  },
+  "r-mx8z5f67-ribg": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc video nháp mới; số đo ghi rõ là của Bee Center (vertical-safe-zone)"
+  },
+  "r-mx8z5f7l-98qf": {
+    "status": "accepted",
+    "resolved": "2026-12-07: thêm: ngắn nhưng trọn nghĩa, không cắt từ, không khẩu hiệu lạ; đưa về nháp (on-screen-text-limits)"
+  },
+  "r-mx8z5f8r-4lyq": {
+    "status": "accepted",
+    "resolved": "2026-12-07: thêm: mỗi lời khuyên nói làm gì và vì sao; bị chê nhanh thì xem thiếu ý trước; đưa về nháp (short-spoken-lines)"
+  },
+  "r-mx8z5e4w-54ro": {
+    "status": "accepted",
+    "resolved": "2026-12-07: điện thoại: thanh đáy tối đa 5 mục + Thêm; phần mở thêm không phủ kín màn; đưa về nháp (sidebar-app-nav)"
+  },
+  "r-mx8z5e7d-s60c": {
+    "status": "accepted",
+    "resolved": "2026-12-07: phần mới: chưa có thang chữ thì app 13, trang công khai 15; gộp vào design-scales, đưa về nháp (default-type-scale, design-scales)"
+  },
+  "r-mx8z5eoj-6xsp": {
+    "status": "dismissed"
+  },
+  "r-mx8z5eqt-bb07": {
+    "status": "accepted",
+    "resolved": "2026-12-07: ngoại lệ: ô tìm lớn tự gõ ví dụ không cần VD:, gõ chậm đủ đọc; đưa về nháp (example-placeholder)"
+  },
+  "r-mx8z5el2-l9ig": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc nháp mới: trang đăng nhập nhân sự tách riêng (separate-staff-login)"
+  },
+  "r-mx8z5exf-fi4z": {
+    "status": "accepted",
+    "resolved": "2026-12-07: quy tắc nháp mới: hướng dẫn người mới (newcomer-guide)"
+  },
+  "r-mx8z5fa6-d8ac": {
+    "status": "dismissed"
+  },
+  "r-mx8z5f24-xs66": {
+    "status": "accepted",
+    "resolved": "2026-12-07: report.mjs ghi mọi sản phẩm vào catalog/web/reports.jsonl; validate đối chiếu target với quy tắc của đúng sản phẩm (scripts/report.mjs, scripts/validate.ts)"
+  },
+  "r-mx8yj6tb-hgu4": {
+    "status": "accepted",
+    "resolved": "2026-12-07: gate.mjs: Stop lint cả file giao diện sửa bằng lệnh (git thấy đổi, sau mốc giờ); SKILL.md thêm hook Bash (scripts/gate.mjs)"
+  },
+  "r-mx8z5f0x-rvbr": {
+    "status": "accepted",
+    "resolved": "2026-12-07: gate.mjs: DESIGN.md đổi mà chưa gửi góp ý thì nhắc một lần (scripts/gate.mjs)"
+  }
+}

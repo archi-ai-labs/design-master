@@ -7,6 +7,7 @@
 
 - **Liên quan:** `key-control-prominent`, `control-beside-target`, `mostly-neutral-color`, `icon-first`, `confirm-delete-and-edit`
 
+
 ## Quy tắc
 - Mỗi vùng chỉ có **một** nút chính (nền đặc): hành động người dùng đến vùng đó để làm.
 - Hành động khác trong cùng vùng dùng nút phụ (viền hoặc chữ), đặt cùng nhóm với nút chính.

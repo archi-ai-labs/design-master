@@ -7,6 +7,9 @@ Form · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
 - **Liên quan:** `validate-on-blur`, `vi-number-date-format`, `aligned-form-grid`, `example-placeholder`
 
+
+- **Nằm trong quy tắc gộp:** `input-types`
+
 ## Quy tắc
 - **Họ tên:** `autocomplete="name"`.
 - **Email:** `type="email" autocomplete="email"`.

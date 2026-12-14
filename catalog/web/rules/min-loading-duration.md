@@ -1,8 +1,8 @@
 ---
 id: min-loading-duration
 name_vi: Skeleton hiện sau một nhịp trễ và ở đủ lâu, không nháy
-rule: "Vùng nội dung đang tải chỉ hiện skeleton hay vòng xoay nếu sau khoảng 150–300 ms vẫn chưa có dữ liệu. Đã hiện thì giữ ít nhất khoảng 300–500 ms rồi mới thay bằng nội dung, để không nháy. Không áp cho nút đang gửi."
-short: "Skeleton/vòng xoay chỉ hiện nếu ~150–300 ms chưa có dữ liệu, đã hiện thì giữ ≥ ~300–500 ms; không áp cho nút đang gửi."
+rule: "Vùng nội dung đang tải chỉ hiện skeleton hay vòng xoay nếu sau 300 ms vẫn chưa có dữ liệu. Đã hiện thì giữ ít nhất 300 ms rồi mới thay bằng nội dung, để không nháy. Không áp cho nút đang gửi."
+short: "Skeleton/vòng xoay chỉ hiện nếu sau 300 ms chưa có dữ liệu, đã hiện thì giữ ≥ 300 ms; không áp cho nút đang gửi."
 group: feedback
 kind: pattern
 strength: should
@@ -30,9 +30,9 @@ sources:
 ---
 ## Quy tắc
 - Áp cho chỗ giữ chỗ **thay cho một vùng nội dung** (skeleton danh sách, thẻ, bảng; vòng xoay giữa một khối). Nút đang gửi theo `busy-submit` và `response-time-feedback`, không theo quy tắc này.
-- **Trễ trước khi hiện:** bắt đầu tải thì hẹn giờ khoảng 150–300 ms. Dữ liệu về trước mốc đó: hiện thẳng nội dung, không có skeleton.
-- Khoảng 150–300 ms là mức tối thiểu. Vùng thường tải xong dưới 1 giây có thể đặt trễ dài hơn, vì NN/g cho rằng dưới 1 giây thì không cần chỉ báo.
-- **Giữ tối thiểu:** skeleton đã hiện thì ở ít nhất khoảng 300–500 ms, kể cả khi dữ liệu về ngay sau đó. Hết mốc mới thay bằng nội dung.
+- **Trễ trước khi hiện:** bắt đầu tải thì hẹn giờ 300 ms. Dữ liệu về trước mốc đó: hiện thẳng nội dung, không có skeleton.
+- Cả sản phẩm dùng chung một mốc 300 ms. Các nguồn lệch nhau (Vercel 150–300 ms, NN/g 1 giây); 300 ms là mốc người dùng đã chọn.
+- **Giữ tối thiểu:** skeleton đã hiện ở ít nhất 300 ms, kể cả khi dữ liệu về ngay sau đó. Hết mốc mới thay bằng nội dung.
 - Trong lúc chờ mốc trễ, giữ nguyên nội dung cũ (nếu có) và đặt `aria-busy="true"` trên vùng; không xoá trắng vùng.
 - Skeleton đúng hình bố cục thật theo `skeleton-matches-layout`.
 - Lỗi về trong lúc skeleton đang giữ: cũng chờ hết mốc rồi mới hiện lỗi theo `error-state-retry`.
@@ -42,7 +42,7 @@ Chỉ báo tải hiện rồi tắt trong chớp mắt chỉ gây nháy: ngườ
 
 ## Sai và đúng
 **Sai:** Bộ lọc "Hôm nay / Tuần này / Tháng này" của danh sách bài đăng. Bấm lọc nào, skeleton cũng hiện ngay rồi biến mất khi dữ liệu về: lần trả lời sau 120 ms chỉ còn một cái chớp, lần 380 ms là một nhịp nháy ngắn.
-**Đúng:** Cùng bộ lọc và cùng tốc độ trả lời. Lần 120 ms: danh sách đổi thẳng, không có skeleton. Lần 380 ms: skeleton hiện ở mốc 200 ms và ở đủ 400 ms. Lần 1.200 ms: skeleton hiện ở mốc 200 ms cho tới khi dữ liệu về.
+**Đúng:** Cùng bộ lọc và cùng tốc độ trả lời. Lần 120 ms: danh sách đổi thẳng, không có skeleton. Lần 380 ms: skeleton hiện ở mốc 300 ms và ở đủ 300 ms. Lần 1.200 ms: skeleton hiện ở mốc 300 ms cho tới khi dữ liệu về.
 **Tại sao khác:** Mỗi lần tải chỉ có hai trạng thái rõ ràng: nội dung đổi ngay, hoặc một skeleton đứng yên đủ lâu. Không còn trường hợp loé lên rồi tắt.
 
 ## Ngoại lệ

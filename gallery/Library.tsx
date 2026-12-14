@@ -5,12 +5,12 @@
  * Thân trang theo loại: RulePage (RuleBook.tsx) và EffectPage (Book.tsx).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CHAPTERS, chapterOf, effects, FIT_GLYPH, FIT_WORD, isDecided, prefersReduced, rules, STATUS_GLYPH as GLYPH, STATUS_LABEL, systemKeys, type Effect, type Fit, type Rule, type Status } from "./data";
+import { CHAPTERS, chapterOf, effects, FIT_GLYPH, FIT_WORD, HAS_MOTION, HAS_RULE_DEMOS, isDecided, pageIdOf, prefersReduced, rules, STATUS_GLYPH as GLYPH, STATUS_LABEL, systemKeys, type Effect, type Fit, type Rule, type Status } from "./data";
 import { EffectPage, ReducePreviewOff, sysShort } from "./Book";
 import { RulePage, inSkill } from "./RuleBook";
 import { ReviewBar } from "./ReviewBar";
 import { Chip, DisplayMenu, Dropdown, KindSwitch } from "./FilterMenu";
-import { syncHash, usePersisted } from "./persist";
+import { skey, syncHash, usePersisted } from "./persist";
 
 type View = "all" | "rule" | "effect";
 type Who = "all" | "user" | "proposed";
@@ -19,10 +19,11 @@ type Item =
   | { kind: "effect"; id: string; name_vi: string; status: Effect["status"]; chapter: string; e: Effect };
 
 const KIND = { rule: "Quy tắc", effect: "Hiệu ứng" } as const;
+const SEARCH_HINT = HAS_MOTION ? "VD: dropdown, toast, xoá" : "VD: logo, phụ đề, footage";
 const RANK: Record<Fit, number> = { recommended: 0, restrained: 1, avoid: 2 };
 
 // Một cuốn sách theo chủ đề: mỗi chương có cả quy tắc (khi nào, vì sao) lẫn hiệu ứng (chuyển động ra sao).
-// Trong chương: quy tắc trước, hiệu ứng sau. Danh sách chương ở catalog/web/taxonomy.yaml (chapters).
+// Trong chương: quy tắc trước, hiệu ứng sau. Danh sách chương ở taxonomy.yaml của sản phẩm (chapters).
 const CH = CHAPTERS.map((c) => c.key);
 const ALL: Item[] = [
   ...rules.map((r): Item => ({ kind: "rule", id: r.id, name_vi: r.name_vi, status: r.status, chapter: chapterOf(r), r })),
@@ -32,7 +33,7 @@ const chapterName = (c: string) => CHAPTERS.find((x) => x.key === c)?.vi ?? c;
 const chapterTab = (c: string) => CHAPTERS.find((x) => x.key === c)?.tab ?? c;
 
 // Trang đang xem từ bản cũ (hai tab) chuyển sang khoá chung
-const legacyPage = (() => { try { return JSON.parse(sessionStorage.getItem("dm:page") ?? sessionStorage.getItem("dm:rulePage") ?? "null") as string | null; } catch { return null; } })();
+const legacyPage = (() => { try { return JSON.parse(sessionStorage.getItem(skey("page")) ?? sessionStorage.getItem(skey("rulePage")) ?? "null") as string | null; } catch { return null; } })();
 
 /**
  * Đầu trang bấm vào một con số trạng thái: mở thư viện đầy đủ (bỏ lọc loại, nguồn, hệ thống) lọc đúng trạng thái đó,
@@ -40,7 +41,7 @@ const legacyPage = (() => { try { return JSON.parse(sessionStorage.getItem("dm:p
  */
 export function openStatus(st: Status) {
   const id = ALL.find((x) => x.status === st)?.id;
-  const put = (k: string, v: unknown) => sessionStorage.setItem(`dm:${k}`, JSON.stringify(v));
+  const put = (k: string, v: unknown) => sessionStorage.setItem(skey(k), JSON.stringify(v));
   put("libView", "all"); put("ruleWho", "all"); put("system", ""); put("libStatus", st);
   if (id) put("libPage", id);
   window.dispatchEvent(new CustomEvent("dm:status", { detail: { st, id } }));
@@ -86,7 +87,7 @@ export function Library({ jump }: { jump?: string }) {
 
   // Mở bằng link / Back / Hộp góp ý: không dựng lại cả sách (giữ báo hoàn tác, mục lục, gạch chân trượt).
   // Mục bị bộ lọc che thì gỡ đúng bộ lọc đó, để luôn mở đúng trang.
-  const jumpId = jump?.split("#")[0];
+  const jumpId = jump && pageIdOf(jump.split("#")[0]);
   const pending = useRef<string | undefined>(jumpId);
   useEffect(() => {
     const t = jumpId ? ALL.find((x) => x.id === jumpId) : undefined;
@@ -140,7 +141,7 @@ export function Library({ jump }: { jump?: string }) {
 
   const count = (k: View) => ALL.filter((x) => (k === "all" || x.kind === k) && (x.kind !== "rule" || who === "all" || x.r.origin === who) && (x.kind !== "effect" || !(system && hideAvoid && x.e.systems[system]?.fit === "avoid"))).length;
   const showWho = view !== "effect";
-  const showSys = view !== "rule";
+  const showSys = view !== "rule" && systemKeys.length > 0;
   const statCount = (st: Status) => scope.filter((x) => x.status === st).length;
   const anyFilter = !!stat || (showWho && who !== "all") || (showSys && !!system);
   const clearAll = () => { setStat(""); setWho("all"); setSystem(""); };
@@ -151,8 +152,11 @@ export function Library({ jump }: { jump?: string }) {
       {/* Phương án A: một thanh. Việc chọn chính (loại trang) là nút gạt đặc; bộ lọc là dropdown có icon (compact-filter-bar);
           bộ lọc không hợp loại đang xem thì ẩn (hide-inapplicable-filters); tuỳ chọn hiển thị ở menu ⚙ riêng (settings-apart-from-filters). */}
       <div className="fbar">
-        <KindSwitch label="Loại trang" value={view} onChange={setView}
-          options={[{ value: "all", text: "Tất cả", count: count("all") }, { value: "rule", text: "Quy tắc", count: count("rule") }, { value: "effect", text: "Hiệu ứng", count: count("effect") }]} />
+        {/* Sản phẩm chưa có hiệu ứng (vd. video): chỉ một loại trang, không cần nút gạt */}
+        {effects.length > 0 && (
+          <KindSwitch label="Loại trang" value={view} onChange={setView}
+            options={[{ value: "all", text: "Tất cả", count: count("all") }, { value: "rule", text: "Quy tắc", count: count("rule") }, { value: "effect", text: "Hiệu ứng", count: count("effect") }]} />
+        )}
         <Dropdown icon="◷" label="Trạng thái" value={stat} empty="" onChange={setStat}
           options={[{ value: "" as const, text: "Mọi trạng thái", count: scope.length }, ...(["draft", "approved", "changes", "rejected"] as Status[]).map((st) => ({ value: st, text: STATUS_LABEL[st], count: statCount(st) }))]} />
         {showWho && (
@@ -167,16 +171,16 @@ export function Library({ jump }: { jump?: string }) {
           <span className="fbar-count" role="status">{list.length} mục</span>
           <label className="fsearch">
             <span aria-hidden="true">⌕</span>
-            <input ref={search} type="search" value={q} placeholder="VD: dropdown, toast, xoá" aria-label="Tìm trong thư viện (mở mục lục)"
+            <input ref={search} type="search" value={q} placeholder={SEARCH_HINT} aria-label="Tìm trong thư viện (mở mục lục)"
               onFocus={() => setIndex(true)} onChange={(ev) => { setQ(ev.target.value); setIndex(true); }}
               onKeyDown={(ev) => { if (ev.key === "Escape") { setQ(""); setIndex(false); search.current?.blur(); } }} />
             <kbd aria-hidden="true">⌘K</kbd>
           </label>
           {index && <button type="button" className="linkish" onClick={() => { setIndex(false); setQ(""); }}>Đóng mục lục</button>}
-          <DisplayMenu items={[
+          {(HAS_MOTION || HAS_RULE_DEMOS) && <DisplayMenu items={[
             { key: "auto", text: "Tự chạy demo", hint: "Demo tự diễn thao tác khi cuộn tới", on: autoplay, set: setAutoplay, changed: autoplay === prefersReduced() },
             { key: "reduce", text: "Xem như giảm chuyển động", hint: "Ép MotionConfig = always cho mọi demo", on: forceReduce, set: setForceReduce, changed: forceReduce },
-          ]} />
+          ]} />}
         </div>
       </div>
       {anyFilter && (
@@ -232,7 +236,7 @@ export function Library({ jump }: { jump?: string }) {
 
       {index ? (
         <section className="index" aria-label="Mục lục">
-          <input type="search" placeholder="VD: dropdown, toast, xoá, nhún" value={q} onChange={(ev) => setQ(ev.target.value)} aria-label="Tìm trong thư viện" autoFocus />
+          <input type="search" placeholder={SEARCH_HINT} value={q} onChange={(ev) => setQ(ev.target.value)} aria-label="Tìm trong thư viện" autoFocus />
           {(() => {
             const found = list.filter(hit);
             if (!found.length) return <p className="empty">Không có mục nào khớp “{q}”.</p>;

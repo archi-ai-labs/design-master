@@ -5,7 +5,8 @@ Phong cách, chống na ná · Hướng dẫn sử dụng (usage guideline) · n
 
 > Trong app làm việc (SaaS, fintech, trang quản trị, dashboard, form), không dùng quầng sáng (glow, bóng màu nhoè, viền neon) để báo thứ bấm được hay quan trọng; dùng hình nút, tương phản, một nút chính. Landing page được dùng glow ở hero, CTA.
 
-- **Liên quan:** `one-primary-action`, `attention-is-warm`, `attention-budget`, `visible-focus`, `gradient-for-depth`, `key-control-prominent`, `motion-has-purpose-and-respects-reduced`
+- **Liên quan:** `one-primary-action`, `attention-is-warm`, `attention-budget`, `visible-focus`, `gradient-for-depth`, `key-control-prominent`
+
 
 ## Quy tắc
 - Phạm vi: app làm việc, nơi người dùng thao tác hằng ngày (SaaS, fintech, trang quản trị, dashboard, form).
@@ -25,7 +26,7 @@ Trong app dùng cả ngày, quầng sáng làm mọi thứ trông như đang "g�
 
 ## Ngoại lệ
 - Landing, trang marketing (DESIGN.md ghi hệ thống `marketing`, hoặc trang có nhiệm vụ thuyết phục): được dùng glow ở hero và nút CTA, miễn là tắt glow đi CTA vẫn nhận ra được là nút nhờ hình nút, tương phản và vị trí.
-- Glow có chuyển động trên landing (nhấp nháy, toả ra) phải đứng yên khi bật giảm chuyển động (`motion-has-purpose-and-respects-reduced`).
+- Glow có chuyển động trên landing (nhấp nháy, toả ra) phải đứng yên khi bật giảm chuyển động.
 - Vòng focus bàn phím (`visible-focus`) không phải glow trang trí: giữ vòng liền, rõ nét.
 - Bóng đổ xám trung tính báo độ cao của popover, dialog, thẻ kéo được.
 - Thương hiệu hoặc sản phẩm có phong cách neon có chủ đích (game, sự kiện): ghi trong DESIGN.md; vẫn không dùng glow thay cho hình nút.

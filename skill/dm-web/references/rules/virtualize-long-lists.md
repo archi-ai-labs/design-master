@@ -7,6 +7,9 @@ Hiệu năng & tải trang · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `long-list-keeps-place`, `url-keeps-state`, `sticky-table-header`, `lazy-below-fold`, `keyboard-reachable`
 
+
+- **Nằm trong quy tắc gộp:** `long-lists`
+
 ## Quy tắc
 - Danh sách, bảng có thể dài hơn khoảng **50 dòng** trên cùng một màn hình (lịch sử giao dịch, nhật ký, danh sách học viên): chọn một trong ba cách dưới đây, không dựng hết mọi dòng.
 - **Chia trang hoặc "Xem thêm"** theo `long-list-keeps-place`: cách đơn giản nhất, dùng trước tiên. Đã bấm "Xem thêm" nhiều lần tới hàng trăm dòng thì ảo hoá phần đã tải.

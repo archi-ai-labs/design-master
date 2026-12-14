@@ -7,6 +7,7 @@ Form · Mẫu giải pháp UX (pattern) · bắt buộc
 
 - **Liên quan:** `attention-is-warm`, `red-means-danger`, `helpful-error-messages`, `validate-on-blur`, `keep-input-on-error`, `example-placeholder`
 
+
 ## Quy tắc
 - Không dùng `maxlength` hay `slice()` để chặn hoặc cắt chữ. Người dùng gõ hay dán quá giới hạn vẫn thấy đủ chữ của mình.
 - Dòng gợi ý dưới nhãn nói giới hạn ngay từ đầu: "Tối đa 40 ký tự".

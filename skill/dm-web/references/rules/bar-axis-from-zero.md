@@ -7,6 +7,9 @@ Bảng & số liệu · Hướng dẫn sử dụng (usage guideline) · nên
 
 - **Liên quan:** `chart-direct-labels`, `numbers-right-aligned`, `analytics-order`, `no-fake-numbers`, `chart-draw-in`, `bar-morph-update`
 
+
+- **Nằm trong quy tắc gộp:** `honest-charts`
+
 ## Quy tắc
 - Biểu đồ cột và thanh: trục giá trị **bắt đầu từ 0**, không cắt, không gãy trục.
 - Khác biệt giữa các cột quá nhỏ để nhìn thấy khi bắt đầu từ 0: đổi sang biểu đồ điểm (dot plot) hoặc đường, hoặc hiện mức chênh lệch thành một biểu đồ riêng. Không cắt trục cột.

@@ -7,6 +7,9 @@ Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guidelin
 
 - **Liên quan:** `spacing-scale`, `readable-line-length`, `mostly-neutral-color`, `headings-in-order`, `sentence-case`
 
+
+- **Nằm trong quy tắc gộp:** `design-scales`
+
 ## Quy tắc
 - Dự án khai **một thang cỡ chữ** thành token. Cỡ mới phải là một bậc của thang; không đặt cỡ lẻ cho từng chỗ (GOV.UK: dùng kiểu chữ có sẵn, cần kiểu mới thì canh theo một bậc của thang).
 - Trong một thẻ, dialog hay vùng màn hình: **tối đa 3 cỡ** (lớn cho tiêu đề, vừa cho nội dung, nhỏ cho nhãn và ghi chú), theo NN/g.

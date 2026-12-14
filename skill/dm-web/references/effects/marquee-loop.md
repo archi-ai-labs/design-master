@@ -12,7 +12,7 @@ Thương hiệu & biểu cảm · moderate · cost low · a11y high
 
 - **Thông số:** 1 vòng ~14s (~40px/s). Đây là tốc độ vòng lặp, không phải transition UI nên không lấy từ dur.*; easing ease.linear (vòng lặp đều; easing làm dải khựng mỗi vòng); 2 bản sao nội dung, x 0% → -50%, repeat Infinity; tạm dừng khi hover/focus + nút Tạm dừng; mép mờ bằng mask-image
 - **Reduced motion:** Không chạy: hiển thị tĩnh (hoặc wrap thành lưới). Bắt buộc useReducedMotion.
-- **Liên quan:** `horizontal-scroll-section`, `gradient-ambient-bg`, `carousel-snap-drag`, `motion-has-purpose-and-respects-reduced`
+- **Liên quan:** `horizontal-scroll-section`, `gradient-ambient-bg`, `carousel-snap-drag`
 
 ## Là gì
 Một dải nội dung (thường là logo) chạy ngang liên tục, nối đuôi không có điểm đầu cuối. Kỹ thuật: nhân đôi nội dung, dịch -50% rồi lặp lại.

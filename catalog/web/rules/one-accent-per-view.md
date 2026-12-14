@@ -21,7 +21,7 @@ sources:
 - Dự án chọn **một** màu nhấn (accent) cho thứ bấm được: nút chính, link, công tắc và ô chọn đang bật, vòng focus.
 - Màu nhấn có thể là màu thương hiệu hoặc màu mực (nút chính màu mực cũng là một màu nhấn).
 - Trên một màn hình không có màu nhấn thứ hai: link không tím khi nút xanh, công tắc không xanh ngọc khi link xanh dương.
-- Màu nhấn không dùng cho mục đang chọn của menu, tab (`selected-is-neutral`) và không dùng làm màu trang trí.
+- Màu nhấn không dùng cho mục đang chọn của menu, tab (`selected-is-neutral`) và không dùng làm màu trang trí, trừ gradient ở hero, banner, thẻ nổi bật (`gradient-for-depth`).
 - Các màu trạng thái (đỏ lỗi, cam chờ, xanh lá thành công) không tính là màu nhấn và giữ nguyên nghĩa của chúng.
 
 ## Vì sao

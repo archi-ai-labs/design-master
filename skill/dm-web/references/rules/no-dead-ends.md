@@ -5,7 +5,8 @@ Thứ bậc & định hướng · Mẫu giải pháp UX (pattern) · nên
 
 > Mọi trang và trạng thái cả màn hình (xong việc, kết quả rỗng, trang không tìm thấy, danh sách chưa có gì) có ít nhất một lối đi tiếp rõ ràng ngay tại chỗ: bước tiếp, về danh sách, xoá bộ lọc hoặc tạo mới.
 
-- **Liên quan:** `hide-empty-sections`, `compact-filter-bar`, `one-primary-action`, `key-control-prominent`, `error-state-retry`
+- **Liên quan:** `compact-filter-bar`, `one-primary-action`, `key-control-prominent`, `error-state-retry`
+
 
 ## Quy tắc
 Áp dụng cho trạng thái chiếm **cả vùng nội dung chính**, không cho từng section nhỏ:
@@ -26,7 +27,7 @@ Màn hình không có lối đi tiếp bắt người dùng dừng lại tự h�
 **Tại sao khác:** Người dùng thấy việc đã xong và bước tiếp ở cùng một chỗ, đi tiếp bằng một cú bấm; một hàng một nút chính nên thẻ vẫn gọn. Bản Sai đúng về thông tin nhưng bỏ họ lại đó.
 
 ## Ngoại lệ
-- Section phụ không có dữ liệu trong một trang có nội dung khác: theo `hide-empty-sections` (ẩn, hoặc một dòng gọn), không cần nút.
+- Section phụ không có dữ liệu trong một trang có nội dung khác: hiện một dòng gọn nói chưa có gì, không cần nút.
 - Lỗi tải dữ liệu: dùng mẫu báo lỗi có nút thử lại (`error-state-retry`).
 - Màn chờ ngắn tự chuyển tiếp (đang xử lý vài giây rồi tự sang trang kết quả) không cần nút.
 

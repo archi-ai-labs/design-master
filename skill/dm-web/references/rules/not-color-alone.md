@@ -7,6 +7,7 @@
 
 - **Liên quan:** `contrast-aa`, `attention-is-warm`, `red-means-danger`, `required-mark-warm`
 
+
 ## Quy tắc
 - Trạng thái (đã đăng, chờ duyệt, lỗi) dùng **icon màu, mỗi trạng thái một hình**: ✓ xong, ◷ đang chờ, ! lỗi, ✕ huỷ. Icon cỡ bằng chấm màu, giữ dòng gọn.
 - Nghĩa của icon có lời giải thích: tooltip khi rê chuột **và** khi focus bằng bàn phím, hoặc một dòng chú giải gọn. Màn cảm ứng không có rê chuột: dùng chú giải, hoặc chạm để mở giải thích.

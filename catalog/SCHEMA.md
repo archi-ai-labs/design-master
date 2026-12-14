@@ -69,6 +69,15 @@ verified_at: 2026-12-01         # tuỳ chọn, nên có với origin: proposed:
 
 **Vào skill:** `origin: user` vào ngay cả khi còn `draft` hay `changes` (người dùng đã quyết quy tắc; phần cần duyệt là câu chữ và demo). `origin: proposed` chỉ vào khi `approved`. `rejected` không bao giờ vào.
 
+**Quy tắc gộp:** nhiều quy tắc luôn dùng cùng lúc thì gộp thành một, để thư viện và RULES.md chỉ còn một dòng. File của nó chỉ có `id`, `name_vi`, `rule`, `short`, `group`, `kind`, `status`, `review_note`, cộng:
+
+```yaml
+parts: [submit-after-required, busy-submit]   # ≥2 quy tắc bên trong; mỗi quy tắc chỉ nằm trong một quy tắc gộp
+motion: [list-add-remove]                     # tuỳ chọn: hiệu ứng luôn đi kèm
+```
+
+Thân chỉ viết "Vì sao" và "Sai và đúng"; mức, nguồn, Quy tắc, Ngoại lệ, Cách kiểm lấy từ các phần. Hình Sai / Đúng của cả nhóm ở `catalog/<dir>/pictures/<id>.html`. Quy tắc bên trong giữ nguyên file, id, demo và luật lint; duyệt quy tắc gộp là duyệt cả nhóm.
+
 Thân Markdown: đủ 5 mục, đúng tiêu đề, đúng thứ tự.
 
 ```md
@@ -92,6 +101,22 @@ Demo: `export function Wrong()` (cùng nội dung, chỉ sai đúng điểm quy 
 **Viết câu quy tắc theo ý định, không theo ví dụ.** Câu `rule` nói điều phải giữ ở **mọi nơi** nó đúng; một loại trang, một nút cụ thể chỉ đứng sau "vd." hoặc nằm ở Sai/Đúng. Sai: "Form nhập liệu không nằm inline trên trang phân tích" (Claude rà trang danh sách sẽ coi là ngoài phạm vi). Đúng: "Form tạo mới hay nhập liệu mở trong dialog, drawer hoặc trang riêng; không bung tại chỗ trên trang (vd. trang phân tích, banner)". Chỉ thu hẹp khi quy tắc thật sự chỉ đúng ở đó (như `analytics-order`), và khi đó ghi rõ ở "Ngoại lệ" vì sao nơi khác không áp dụng.
 
 **Định danh trong demo và ví dụ viết tiếng Anh** (`name="title"`, `#update-metrics`, `/campaigns`), tiếng Việt có dấu chỉ cho chữ hiển thị. Không dùng tiếng Việt bỏ dấu (`tieu-de`, `kenh`, `#chien-dich`): skill dạy theo demo, dự án sẽ chép theo. `validate` báo lỗi khi gặp.
+
+## Sản phẩm khác web (`catalog/<dir>/`, vd. `catalog/video/`)
+
+Sản phẩm `live` trong `catalog/products.yaml` (live = đã có thư viện, kể cả khi mọi mục còn `draft`) có thư mục riêng:
+
+| File | Nội dung |
+|---|---|
+| `catalog/<dir>/taxonomy.yaml` | từ vựng riêng: `status`, `interactions`, `components`, `rule_groups`, `chapters` (mỗi nhóm đúng một chương), `rule_kinds`, `strength`, `origin` |
+| `catalog/<dir>/rules/<id>.md` | quy tắc, cùng frontmatter và 5 mục thân như quy tắc web |
+| `catalog/<dir>/feedback.json` | góp ý "Cần sửa" của sản phẩm đó (`{ "items": [] }`) |
+
+- `id` không trùng với quy tắc hay hiệu ứng của web; `related` chỉ trỏ tới quy tắc cùng sản phẩm.
+- `products.yaml › <sản phẩm> › rule_demos: false`: sản phẩm chưa có khung demo; mọi quy tắc khai `demo: false` và được duyệt bằng câu chữ cùng ví dụ Sai/Đúng (viết bằng chữ, mô tả đúng thứ người xem thấy).
+- Video: `components` là kiểu cảnh của engine video-master (`title`, `text`, `bullets`, `image`, `quote`, `outro`, `chapter`, `clip`, `screen`) cộng `narration`, `captions`. Ví dụ và định danh viết tiếng Anh như web.
+- Skill sinh ở `skill/<skill>/references/RULES.md` + `rules/`; `SKILL.md` viết tay.
+- Gallery: thẻ sản phẩm ở trang chủ mở `?p=<key>`; Thư viện và Góp ý đọc dữ liệu của sản phẩm đó. Tab Skill và Tham khảo chỉ có ở web (phần chuyển động). `products.yaml › task` là chữ "Dòng skill đọc mỗi lần <task>".
 
 ## Hiệu ứng (`catalog/web/effects`)
 

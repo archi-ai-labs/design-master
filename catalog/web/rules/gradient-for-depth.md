@@ -1,50 +1,55 @@
 ---
 id: gradient-for-depth
-name_vi: Dùng gradient cho chiều sâu, không để giao diện nhạt nhoà
-rule: "Dùng gradient (tĩnh hoặc chuyển động chậm) lấy từ màu thương hiệu để hero, banner, thẻ nổi bật, nút chính và nền có chiều sâu, không phẳng nhạt. Chữ trên gradient đủ tương phản ở chỗ nhạt nhất."
-short: "Dùng gradient màu thương hiệu cho hero, banner, thẻ nổi bật, nút chính để có chiều sâu; chữ trên đó vẫn đủ tương phản."
+name_vi: "Gradient có chiều sâu: nền yên, màu dồn về một phía"
+rule: "Hero, banner, thẻ nổi bật có gradient từ màu thương hiệu: phần lớn nền để yên, màu dồn về một phía bằng nhiều lớp sáng mờ, chữ nằm ở phần yên. Không kéo thẳng hai màu đậm đổ kín cả khối."
+short: "Gradient màu thương hiệu: nền yên, màu dồn một phía, chữ ở phần yên; không kéo thẳng hai màu đậm kín khối."
 group: style
 kind: guideline
 strength: should
 origin: user
-quote: "KHông đúng gradient vẫn ok thậm chí có cả hiệu ứng cũng được để không như vậy nhìn nhạt nhoà lắm"
+quote: "KHông đúng gradient vẫn ok thậm chí có cả hiệu ứng cũng được để không như vậy nhìn nhạt nhoà lắm · gradient của bạn trông quê quá đã tham khảo kỹ các mẫu trên mạng chưa · Cả 3 đều nhìn rất ok"
 components: [hero, card, button, page]
 interaction: static
 demo: true
-related: [contrast-aa, red-means-danger, attention-is-warm, mostly-neutral-color, one-accent-per-view, one-primary-action, motion-has-purpose-and-respects-reduced, gradient-ambient-bg, no-glow-affordance, page-banner-always]
+related: [contrast-aa, red-means-danger, attention-is-warm, mostly-neutral-color, one-accent-per-view, one-primary-action, gradient-ambient-bg, no-glow-affordance, page-banner-always]
 status: approved
 review_note: ""
-verified_at: 2026-12-02
+verified_at: 2026-12-03
 sources:
-  - { title: "NN/g — Flat Design: Its Origins, Its Problems, and Why Flat 2.0 Is Better", url: "https://www.nngroup.com/articles/flat-design/" }
+  - { title: "Stripe — trang chủ: nền trắng, màu là một dải sáng lệch phải", url: "https://stripe.com" }
+  - { title: "Josh W. Comeau — Make Beautiful Gradients (vùng xám ở giữa, trộn màu OKLCH)", url: "https://www.joshwcomeau.com/css/make-beautiful-gradients/" }
+  - { title: "CSS-Tricks — Grainy Gradients", url: "https://css-tricks.com/grainy-gradients/" }
   - { title: "W3C — F83: chữ trên ảnh nền không đủ tương phản", url: "https://www.w3.org/WAI/WCAG22/Techniques/failures/F83" }
   - { title: "WCAG 2.2 — Understanding 2.2.2 Pause, Stop, Hide", url: "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html" }
 ---
 ## Quy tắc
-- Dùng gradient để bề mặt có chiều sâu và sức sống: hero, banner đầu trang, thẻ nổi bật (số liệu chính, gói khuyến nghị), nút chính, nền trang hay nền section.
-- Gradient động (nền trôi chậm, dải màu chuyển nhẹ) cũng được dùng.
-- Màu của gradient lấy từ bảng màu thương hiệu / token của dự án: một màu sang bản đậm hơn hay nhạt hơn của nó, hoặc giữa hai màu thương hiệu kề nhau.
-- Không lấy gradient tím–xanh mặc định của template khi thương hiệu không có hai màu đó.
-- Không dùng đỏ, cam của màu trạng thái làm màu trang trí trong gradient (`red-means-danger`, `attention-is-warm`).
-- Chữ và icon đặt trên gradient đạt tương phản ở **chỗ nhạt nhất** của gradient (`contrast-aa`).
-- Gradient động chạy chậm, có nút tạm dừng khi chạy quá 5 giây, và đứng yên khi bật giảm chuyển động (`motion-has-purpose-and-respects-reduced`, cách làm ở `gradient-ambient-bg`).
-- Nên để phẳng vùng nhiều dữ liệu (bảng, ô nhập) cho dễ đọc; gradient đặt ở vùng nhấn quanh chúng.
+- Chọn một trong ba kiểu, lấy code từ demo Đúng, không tự kéo gradient mới:
+  - **Rạng sáng** (`dawn`): mặc định cho app. Nền gần trắng, ánh sáng mềm tụ ở góc phải, chữ màu mực.
+  - **Chàm đêm** (`night`): một thẻ cần nổi bật trên trang. Nền rất tối, sáng dần từ mép dưới, có hạt mịn, chữ trắng.
+  - **Lụa** (`Silk`): trang giới thiệu, hero. Nền trắng, một dải lụa dệt từ sợi mảnh ở bên phải.
+- Cả ba lấy màu từ **một biến màu thương hiệu**. Đổi biến đó theo DESIGN.md, không chép mã màu chàm của demo.
+- Phần lớn nền để yên. Màu dồn về một phía, gồm 2–4 lớp sáng mờ chồng nhau.
+- Chữ và nút nằm ở phần nền yên. Nút trên đó để màu đặc.
+- Trộn màu bằng `in oklab` hoặc `oklch()`, để chỗ chuyển màu không bị xỉn.
+- Một màn hình app có tối đa một khối gradient; bảng, ô nhập và thẻ số liệu thường để phẳng.
+- Không dùng đỏ, cam đậm của màu trạng thái để trang trí (`red-means-danger`, `attention-is-warm`). Ánh ấm rất nhạt thì được.
+- Muốn có chuyển động thì cho các lớp sáng trôi thật chậm, có nút tạm dừng khi chạy quá 5 giây, đứng yên khi bật giảm chuyển động (`gradient-ambient-bg`).
 
 ## Vì sao
-Giao diện toàn màu phẳng trông nhạt nhoà: không có chiều sâu, mắt không thấy đâu là phần chính, sản phẩm thiếu sức sống. Gradient từ màu thương hiệu tạo lớp và điểm nhấn mà không cần thêm phần tử nào. NN/g cũng chỉ ra thiết kế phẳng hoàn toàn bỏ mất các tín hiệu thị giác, và hướng "Flat 2.0" dùng bóng, vùng sáng, lớp nhẹ để lấy lại chiều sâu. Cái giá phải trả là tương phản: nền đổi màu theo từng chữ, nên phải đo ở chỗ bất lợi nhất như với chữ trên ảnh nền (WCAG F83).
+Gradient trông quê khi đổ màu đậm kín cả khối, vì mắt không còn chỗ nghỉ và chữ phải nằm ngay trên màu. Các trang làm tốt để phần lớn nền trắng hoặc tối hẳn, rồi cho màu xuất hiện như ánh sáng ở một phía. Trộn thẳng hai màu bằng RGB còn làm đoạn giữa bị xám. Để hẳn màu phẳng thì ngược lại: giao diện nhạt nhoà, không có điểm nhấn.
 
 ## Sai và đúng
-**Sai:** Thẻ "Doanh thu tháng 12": phần đầu nền xám nhạt phẳng, tiêu đề xám, số 248.500.000 ₫ màu mực; nút "Xem báo cáo" một màu xanh phẳng. Đọc được, nhưng thẻ nhạt nhoà, lẫn vào nền.
-**Đúng:** Cùng thẻ, cùng nội dung. Phần đầu là gradient từ màu nhấn xanh sang xanh đậm của chính nó, chữ trắng đặc; nút "Xem báo cáo" cũng là gradient xanh sang xanh đậm.
-**Tại sao khác:** Thẻ có chiều sâu và nổi lên như số liệu chính của trang, mà không thêm màu thứ hai. Chữ trắng đặc trên chỗ nhạt nhất của gradient vẫn đạt khoảng 5.5:1, nên đẹp hơn mà không khó đọc hơn.
+**Sai:** Ba khối (doanh thu, gói dịch vụ, trang giới thiệu) đều đổ kín màu xanh sang xanh đậm. Ba chỗ khác nhau mà trông như một, chữ nằm trên màu.
+**Đúng:** Doanh thu có nền gần trắng với ánh sáng ở góc phải. Gói dịch vụ có nền chàm tối, sáng lên từ mép dưới. Trang giới thiệu có nền trắng với dải lụa bên phải.
+**Tại sao khác:** Mỗi khối có một chỗ để nhìn và một chỗ yên để đọc. Cả ba cùng một màu thương hiệu nhưng mỗi kiểu nói một vai trò.
 
 ## Ngoại lệ
-- Gradient kỹ thuật (mặt nạ mờ dần ở mép minh hoạ, bóng mờ báo còn nội dung khi cuộn, skeleton đang tải) không phải gradient trang trí; giữ theo quy tắc riêng của chúng (vd. `page-banner-always`).
-- Thương hiệu có gradient chính thức (ghi trong DESIGN.md): dùng đúng gradient đó, kể cả khi nó không theo cách phối ở trên.
+- Gradient kỹ thuật (mép minh hoạ mờ dần, bóng báo còn nội dung khi cuộn, khung xương đang tải) theo quy tắc riêng của chúng.
+- Thương hiệu có gradient chính thức ghi trong DESIGN.md: dùng đúng gradient đó.
 
 ## Cách kiểm
-- Nhìn màn hình: hero, banner, thẻ nổi bật hay nút chính có chiều sâu; không phải mọi bề mặt đều là một màu phẳng.
-- Với mỗi gradient: các màu trong đó có trong bảng màu thương hiệu hoặc token của dự án; không phải tím–xanh mặc định, không có đỏ, cam trạng thái.
-- Đo tương phản chữ và icon ở chỗ nhạt nhất của gradient (với gradient động: ở lúc đốm sáng nhất nằm sau chữ): chữ thường ≥ 4.5:1, chữ lớn ≥ 3:1.
-- Chữ trên gradient không dùng độ mờ (`/ .85`, `opacity`) làm tụt tương phản dưới chuẩn.
-- Gradient động: bật giảm chuyển động rồi tải lại, nền đứng yên; chạy quá 5 giây thì có nút tạm dừng thấy được; `npm run lint:motion` không báo lỗi.
+- Che phần có màu đi: hơn nửa khối vẫn là nền yên, và toàn bộ chữ nằm trong phần đó.
+- Đổi biến màu thương hiệu sang màu khác: cả khối đổi theo, không còn sót màu chàm của demo.
+- Đo tương phản ở cuối dòng chữ, chỗ gần màu nhất, cả trên màn 390 px: chữ thường ≥ 4.5:1, chữ lớn ≥ 3:1.
+- Đếm trên một màn hình app: không quá một khối gradient.
+- Có chuyển động thì bật giảm chuyển động rồi tải lại: nền đứng yên.

@@ -7,6 +7,9 @@ Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guidelin
 
 - **Liên quan:** `aligned-form-grid`, `equal-height-cards`, `limited-type-scale`, `control-beside-target`, `icon-near-object`
 
+
+- **Nằm trong quy tắc gộp:** `design-scales`
+
 ## Quy tắc
 - Khai một **thang khoảng cách** thành token và chỉ dùng các bậc trong đó (vd. thang tĩnh của GOV.UK: 0, 5, 10, 15, 20, 25, 30, 40, 50, 60 px). Không đặt số lẻ tuỳ hứng như 7, 13, 18.
 - Khoảng cách theo tầng, mỗi tầng một bậc rõ rệt lớn hơn tầng trong:

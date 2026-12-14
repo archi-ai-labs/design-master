@@ -7,6 +7,7 @@ Icon · Hướng dẫn sử dụng (usage guideline) · nên
 
 - **Liên quan:** `icon-first`, `alt-text-for-meaning`, `not-color-alone`, `recognizable-icons`, `real-brand-logos`
 
+
 ## Quy tắc
 - Icon đứng cạnh chữ nói cùng một ý (trong nút, link, tiêu đề, nhãn, mục menu) là trang trí: bọc trong `<span aria-hidden="true">`. Áp cho mọi loại: SVG inline, font icon, ký tự Unicode (＋ ✓ ✎ → ›), emoji.
 - Đặt `aria-hidden` lên **chính icon**, không lên nút hay link chứa nó: MDN cấm `aria-hidden="true"` trên phần tử focus được và trên phần tử cha của nó.

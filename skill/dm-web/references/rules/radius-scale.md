@@ -7,6 +7,9 @@ Phong cách, chống na ná · Hướng dẫn sử dụng (usage guideline) · n
 
 - **Liên quan:** `spacing-scale`, `limited-type-scale`, `gradient-for-depth`, `z-index-scale`, `equal-height-cards`
 
+
+- **Nằm trong quy tắc gộp:** `design-scales`
+
 ## Quy tắc
 - Khai **một thang bo góc** 2–3 bậc thành token, ví dụ `sm` 4 px, `md` 8 px, `lg` 12 px, cộng `full` (tròn hẳn) cho pill, avatar, công tắc.
 - Bậc đi theo cỡ và vai trò: huy hiệu, nhãn nhỏ dùng `sm`; nút, ô nhập, khối con dùng `md`; thẻ, dialog dùng `lg`.

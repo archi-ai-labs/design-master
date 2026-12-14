@@ -93,10 +93,10 @@ function readLines(file) {
   return out;
 }
 
+/** Mọi sản phẩm chung một hộp thư (catalog/web/reports.jsonl): gallery, list, pull và validate chỉ đọc file này; `product` của từng dòng cho biết nó thuộc sản phẩm nào. */
 function libraryFile(product) {
-  const dir = join(root, "catalog", product);
-  if (!existsSync(dir)) throw new Error(`không có catalog/${product}/ trong ${root}`);
-  return join(dir, "reports.jsonl");
+  if (!existsSync(join(root, "catalog", product))) throw new Error(`không có catalog/${product}/ trong ${root}`);
+  return join(root, "catalog", "web", "reports.jsonl");
 }
 
 function append(file, entry) {
@@ -207,7 +207,7 @@ try {
       ".[] | {number, title, body, login: .user.login, assoc: .author_association, url: .html_url, pr: (.pull_request != null), labels: [.labels[].name]}"])
       .split("\n").filter(Boolean).map((l) => JSON.parse(l));
     const known = new Map();
-    for (const product of ["web"]) for (const r of readLines(libraryFile(product))) { if (r.issue) known.set(r.issue, r.id); known.set(r.id, r.id); }
+    for (const r of readLines(libraryFile("web"))) { if (r.issue) known.set(r.issue, r.id); known.set(r.id, r.id); }
     let added = 0, closed = 0, skipped = 0;
     for (const is of issues.filter((i) => !i.pr && (i.title.startsWith(PREFIX) || i.labels.includes("dm-report")))) {
       let id = known.get(is.number);

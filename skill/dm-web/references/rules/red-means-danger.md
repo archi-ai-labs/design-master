@@ -9,6 +9,7 @@ Người dùng: “nhìn sợ quá”
 
 - **Liên quan:** `attention-is-warm`, `selected-is-neutral`, `confirm-delete-and-edit`, `badge-pulse`, `like-burst`
 
+
 ## Quy tắc
 Đỏ là màu của **lỗi, nguy hiểm và xoá**, và chỉ của những thứ đó. Mục đang chọn, nút chính, trạng thái chờ, huy hiệu thông báo đều dùng màu khác.
 

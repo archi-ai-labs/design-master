@@ -7,6 +7,7 @@
 
 - **Liên quan:** `keyboard-reachable`, `contrast-aa`, `custom-dropdown`, `input-focus-ring`
 
+
 ## Quy tắc
 - Mọi nút, link, ô nhập, dropdown tự vẽ có kiểu focus riêng qua `:focus-visible`.
 - Không viết `outline: none` (hay `outline: 0`) nếu không đặt vòng focus khác thay vào.

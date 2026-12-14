@@ -7,6 +7,7 @@ Form · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
 - **Liên quan:** `red-means-danger`, `attention-is-warm`, `submit-after-required`, `aligned-form-grid`
 
+
 ## Quy tắc
 Trường bắt buộc có dấu `*` ngay sau nhãn. Dấu `*` **không được màu đỏ**; ngoài đỏ ra màu nào cũng được.
 - Hai lựa chọn hay dùng: màu trung tính (màu chữ phụ, `--muted`), hoặc màu "chờ xử lý" của dự án (cam, `--warn`). Không bắt buộc phải là cam.

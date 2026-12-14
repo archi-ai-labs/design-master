@@ -1,12 +1,12 @@
 /*
  * Thanh duyệt cố định ở đáy màn hình, dùng chung cho hiệu ứng và quy tắc (phương án B người dùng chọn).
  * Ba lựa chọn ngang hàng: Loại (L) · Cần sửa (S) · Duyệt (D). U = hoàn tác.
- * "Cần sửa" mở bảng nhỏ: bấm nhanh lý do, chọn phần, gõ thêm nếu muốn → ghi vào catalog/web/feedback.json
+ * "Cần sửa" mở bảng nhỏ: bấm nhanh lý do, chọn phần, gõ thêm nếu muốn → ghi vào catalog/<dir>/feedback.json
  * và đổi status thành "changes". Hộp góp ý (Inbox.tsx) gom lại; người dùng nói "sửa theo góp ý" để Claude sửa.
  * Quyết xong tự sang mục chưa quyết kế tiếp. Chỉ chạy với npm run dev (API trong vite.config.ts).
  */
 import { useEffect, useRef, useState } from "react";
-import { openFeedbackFor, STATUS_GLYPH as GLYPH, STATUS_LABEL } from "./data";
+import { HAS_RULE_DEMOS, openFeedbackFor, STATUS_GLYPH as GLYPH, STATUS_LABEL } from "./data";
 export { STATUS_LABEL };
 
 export type ReviewStatus = "draft" | "approved" | "rejected" | "changes";
@@ -18,12 +18,13 @@ const VERB: Record<ReviewStatus, string> = { approved: "Đã duyệt", rejected:
 
 const PARTS: Record<Kind, string[]> = {
   // Cùng khung cho hai loại: cả mục → tên → hai demo → lời giải thích → chi tiết → code, nguồn
-  rules: ["Cả quy tắc", "Tên, câu quy tắc", "Demo Sai", "Demo Đúng", "Lời Sai / Đúng", "Vì sao", "Chi tiết, ngoại lệ", "Cách kiểm", "Code demo", "Nguồn, liên quan"],
+  // Sản phẩm chưa có demo (products.yaml › rule_demos: false): bỏ các phần demo
+  rules: ["Cả quy tắc", "Tên, câu quy tắc", ...(HAS_RULE_DEMOS ? ["Demo Sai", "Demo Đúng"] : []), "Lời Sai / Đúng", "Vì sao", "Chi tiết, ngoại lệ", "Cách kiểm", ...(HAS_RULE_DEMOS ? ["Code demo"] : []), "Nguồn, liên quan"],
   effects: ["Cả hiệu ứng", "Tên", "Bản thuần", "Bản có hiệu ứng", "Thông số", "Phù hợp theo hệ thống", "Mô tả, khi nào dùng", "Lỗi thường gặp", "Code demo", "Nguồn, liên quan"],
 };
 const REASONS: Record<Kind, string[]> = {
   // Lý do chung đứng trước, lý do riêng từng loại theo sau
-  rules: ["Demo chưa rõ", "Ví dụ không sát thực tế", "Câu khó hiểu / dài", "Sai ý tôi", "Trùng mục khác", "Quá chặt", "Quá lỏng"],
+  rules: [...(HAS_RULE_DEMOS ? ["Demo chưa rõ"] : []), "Ví dụ không sát thực tế", "Câu khó hiểu / dài", "Sai ý tôi", "Trùng mục khác", "Quá chặt", "Quá lỏng"],
   effects: ["Demo chưa rõ", "Ví dụ không sát thực tế", "Câu khó hiểu / dài", "Sai ý tôi", "Trùng mục khác", "Chuyển động quá nhiều", "Quá chậm", "Quá nhanh", "Không hợp hệ thống"],
 };
 

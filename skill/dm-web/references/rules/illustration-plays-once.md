@@ -7,7 +7,8 @@ Banner & minh hoạ · Hướng dẫn sử dụng (usage guideline) · bắt bu�
 
 Người dùng: “phát lại nhiều quá gây mệt”
 
-- **Liên quan:** `svg-path-draw`, `illustration-beside-text`, `no-fake-numbers`, `motion-has-purpose-and-respects-reduced`
+- **Liên quan:** `svg-path-draw`, `illustration-beside-text`, `no-fake-numbers`
+
 
 ## Quy tắc
 - App phải sống động: animation minh hoạ (vẽ nét, các phần tử rơi vào chỗ, dấu ✓ hiện ra) được phép và nên có.
@@ -26,7 +27,7 @@ Lần đầu xem, câu chuyện minh hoạ giúp người dùng hiểu trang là
 
 ## Ngoại lệ
 - Chỉ báo đang tải (spinner, skeleton shimmer) lặp được trong lúc chờ: đó là trạng thái hệ thống, không phải minh hoạ. Hết chờ thì dừng.
-- Quy tắc này chỉ áp cho minh hoạ. Chuyển động lặp ngoài minh hoạ theo `motion-has-purpose-and-respects-reduced`.
+- Quy tắc này chỉ áp cho minh hoạ.
 - Người dùng chủ động bấm "Xem lại" (ví dụ minh hoạ hướng dẫn): chạy lại một lần nữa rồi lại dừng.
 
 ## Cách kiểm

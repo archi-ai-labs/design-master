@@ -7,6 +7,9 @@
 
 - **Liên quan:** `icon-first`, `sidebar-collapse`, `control-beside-target`
 
+
+- **Nằm trong quy tắc gộp:** `icon-use`
+
 ## Quy tắc
 - Icon trên nút điều khiển phải **nhận ra ngay**, không cần đoán. Ưu tiên chevron và mũi tên đơn giản (‹ › ▾) hơn glyph mơ hồ như icon "panel-left" (hình chữ nhật có một vạch dọc).
 - **Thu gọn sidebar** dùng nút **chevron tròn đặt ở giữa mép sidebar**:

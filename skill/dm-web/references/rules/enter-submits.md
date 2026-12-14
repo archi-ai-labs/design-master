@@ -7,6 +7,9 @@ Form · Mẫu giải pháp UX (pattern) · nên
 
 - **Liên quan:** `submit-after-required`, `busy-submit`, `keyboard-reachable`, `custom-dropdown`, `confirm-delete-and-edit`
 
+
+- **Nằm trong quy tắc gộp:** `form-submit`
+
 ## Quy tắc
 - Ô nhập một dòng nằm trong `<form>` thật, có `<button type="submit">`. Trình duyệt tự cho Enter gửi form; không tự viết `onKeyDown` để bắt Enter.
 - Enter đi đúng đường của nút gửi chính: nút đang khoá (`submit-after-required`) thì Enter không gửi mà đưa focus tới ô thiếu; nút đang gửi (`busy-submit`) thì Enter lần hai bị bỏ qua; form cần xác nhận thì Enter mở cùng dialog đó.

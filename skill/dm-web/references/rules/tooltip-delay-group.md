@@ -7,6 +7,7 @@
 
 - **Liên quan:** `tooltip-delay`, `icon-first`, `disabled-explains-why`, `submit-after-required`, `truncate-with-full-text`, `keyboard-reachable`
 
+
 ## Quy tắc
 - Tooltip đầu tiên trong một nhóm nút chỉ mở khi con trỏ dừng lại; con trỏ lướt ngang qua thì không mở.
 - Đã có một tooltip đang mở (hoặc vừa đóng) mà rê sang nút cùng nhóm: tooltip của nút đó hiện **ngay**, không chờ lại.

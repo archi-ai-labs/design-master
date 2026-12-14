@@ -3,6 +3,8 @@
 #   dir    — thư mục dữ liệu trong catalog/ (rules, effects, demo, taxonomy.yaml, feedback.json của sản phẩm đó)
 #   skill  — tên skill sinh ra ở skill/<skill>/
 #   status — live: đã có thư viện · planned: chưa có mục nào (thẻ chỉ ghi cách bắt đầu)
+#   rule_demos — tuỳ chọn; false = sản phẩm chưa có khung demo, mọi quy tắc khai demo: false (scripts/validate.ts)
+#   task   — tuỳ chọn; lúc skill đọc chỉ mục quy tắc (gallery ghi "Dòng skill đọc mỗi lần <task>"); mặc định "làm UI"
 # Quy tắc dùng chung cho mọi sản phẩm (một ngôn ngữ, màu mang nghĩa, tương phản…) sẽ tách ra khi có sản phẩm thứ hai.
 products:
   web:
@@ -11,13 +13,16 @@ products:
     skill: dm-web
     dir: web
     status: live
+    task: "làm UI"
     desc: "Giao diện web và app: quy tắc UI và chuyển động"
   video:
     vi: "Video"
     icon: "🎬"
     skill: dm-video
     dir: video
-    status: planned
+    status: live
+    task: "dựng video"
+    rule_demos: false      # chưa có khung demo video: quy tắc khai demo: false, duyệt bằng câu chữ và ví dụ Sai/Đúng
     desc: "Nhịp dựng, chữ trên hình, chuyển cảnh, phụ đề"
   game:
     vi: "Game"

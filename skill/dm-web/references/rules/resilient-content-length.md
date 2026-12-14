@@ -5,7 +5,10 @@ Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guidelin
 
 > Mỗi chỗ hiện nội dung người dùng nhập (tên, tiêu đề, số tiền, ghi chú) được dựng và kiểm với ba mức: rất ngắn, bình thường, rất dài, và cả khi trống. Không chữ chồng lên nhau, không đẩy nút ra ngoài, không cắt mất số.
 
-- **Liên quan:** `truncate-with-full-text`, `min-width-truncate`, `reflow-320`, `equal-height-cards`, `hide-empty-sections`, `vi-number-date-format`
+- **Liên quan:** `truncate-with-full-text`, `min-width-truncate`, `reflow-320`, `equal-height-cards`, `vi-number-date-format`
+
+
+- **Nằm trong quy tắc gộp:** `text-fits`
 
 ## Quy tắc
 - Mỗi thẻ, dòng danh sách, ô bảng hiện dữ liệu người dùng nhập phải được xem với **bốn bộ dữ liệu**: rất ngắn ("An"), bình thường, rất dài (tên bốn chữ, tiêu đề cả câu, số tiền hàng trăm triệu), và trống.
@@ -15,7 +18,7 @@ Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guidelin
 - Số và tiền không bao giờ bị cắt hay xuống giữa số: `white-space: nowrap` cho riêng số, phần chữ bên cạnh co lại thay.
 - Nhãn trạng thái, nút, icon cạnh chữ dài giữ nguyên kích thước (`flex: none`), không bị đẩy ra ngoài hay chồng lên chữ.
 - Chữ rất ngắn không để lại khoảng trống lệch: thẻ cùng hàng vẫn cao bằng nhau theo `equal-height-cards`.
-- Trống: hiện dấu "—" hoặc gợi ý nhập, hoặc ẩn cả phần theo `hide-empty-sections`; không để nhãn đứng một mình cạnh chỗ trắng.
+- Trống: hiện dấu "—" hoặc gợi ý nhập; không để nhãn đứng một mình cạnh chỗ trắng.
 
 ## Vì sao
 Thiết kế chỉ thử với dữ liệu mẫu vừa vặn sẽ vỡ ngay lần đầu gặp một cái tên dài hay một số tiền lớn của người dùng thật. Vercel Web Interface Guidelines yêu cầu bố cục chịu được nội dung người dùng ngắn, trung bình và rất dài, và không vỡ khi chuỗi hay danh sách trống. Bài của W3C về độ dài chữ khi dịch khuyên cho chữ tự xuống dòng, tránh khung bề rộng cố định quá chật, và cũng kiểm cả trường hợp chữ ngắn hơn nhiều để khỏi để lại khoảng trống khó coi.

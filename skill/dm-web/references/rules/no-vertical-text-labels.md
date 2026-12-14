@@ -7,6 +7,7 @@ Bố cục, chữ & khoảng cách · Hướng dẫn sử dụng (usage guidelin
 
 - **Liên quan:** `recognizable-icons`, `truncate-with-full-text`, `current-location-visible`
 
+
 ## Quy tắc
 - Chữ trong điều hướng (tab, chương, mục menu, nhãn cột) đọc theo chiều ngang. Không dùng `writing-mode: vertical-*` hay xoay 90° cho chữ cần đọc.
 - Cột điều hướng hẹp: dùng icon kèm nhãn ngắn nằm ngang bên dưới (kiểu navigation rail), hoặc danh sách dọc mà mỗi dòng là chữ ngang.
