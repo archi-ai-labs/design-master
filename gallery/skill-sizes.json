@@ -8,9 +8,9 @@
  },
  "perTask": {
   "file": "references/RULES.md",
-  "bytes": 19101,
-  "chars": 15335,
-  "lines": 136
+  "bytes": 20195,
+  "chars": 16194,
+  "lines": 142
  },
  "motion": {
   "file": "references/MOTION.md",
@@ -19,9 +19,9 @@
   "lines": 63
  },
  "rules": {
-  "count": 95,
-  "bytes": 1120958,
-  "chars": 981256
+  "count": 101,
+  "bytes": 1155081,
+  "chars": 1011096
  },
  "effects": {
   "count": 53,
@@ -248,6 +248,11 @@
    "index": 166,
    "detail": 4689,
    "detailChars": 3982
+  },
+  "external-link-marked": {
+   "index": 134,
+   "detail": 5386,
+   "detailChars": 4744
   },
   "focus-return": {
    "index": 153,
@@ -539,6 +544,11 @@
    "detail": 5637,
    "detailChars": 4581
   },
+  "picture-own-meaning": {
+   "index": 155,
+   "detail": 4550,
+   "detailChars": 3916
+  },
   "plain-words": {
    "index": 131,
    "detail": 6200,
@@ -548,6 +558,11 @@
    "index": 140,
    "detail": 6672,
    "detailChars": 5544
+  },
+  "quiet-until-asked": {
+   "index": 156,
+   "detail": 6448,
+   "detailChars": 5497
   },
   "radius-scale": {
    "index": 0,
@@ -639,6 +654,11 @@
    "detail": 7532,
    "detailChars": 6637
   },
+  "scroll-more-hint": {
+   "index": 158,
+   "detail": 6808,
+   "detailChars": 5989
+  },
   "selected-is-neutral": {
    "index": 0,
    "detail": 5921,
@@ -658,6 +678,11 @@
    "index": 0,
    "detail": 16349,
    "detailChars": 15335
+  },
+  "shortcut-as-keycap": {
+   "index": 121,
+   "detail": 5549,
+   "detailChars": 5045
   },
   "sidebar-app-nav": {
    "index": 141,
@@ -763,6 +788,11 @@
    "index": 163,
    "detail": 6560,
    "detailChars": 5885
+  },
+  "warning-has-fix": {
+   "index": 128,
+   "detail": 5382,
+   "detailChars": 4649
   },
   "z-index-scale": {
    "index": 0,

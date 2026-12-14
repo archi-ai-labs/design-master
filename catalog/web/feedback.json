@@ -100,6 +100,24 @@
       "note": "Tuỳ tình huống chứ trong landing page tôi thấy vẫn ok",
       "at": "2026-12-02T15:01:29.804Z",
       "resolved": "2026-12-02: Thu hẹp: chỉ cấm glow làm dấu hiệu bấm được trong app làm việc (saas, fintech, quản trị, form); landing, marketing được dùng ở hero, CTA. lint-ui tự tắt luật này khi DESIGN.md đặt system: marketing."
+    },
+    {
+      "id": "scroll-more-hint",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "Làm dạng một mũi tên đơn giản và to hơn được rồi",
+      "at": "2026-12-14T00:24:27.488Z",
+      "resolved": "2026-12-14: bỏ nút viên thuốc “Còn nữa”, thay bằng một mũi tên xuống đơn giản, to 26px, vùng bấm 44×44, vẫn nhích 3 lần rồi đứng."
+    },
+    {
+      "id": "custom-dropdown",
+      "kind": "rules",
+      "part": "Cả quy tắc",
+      "reasons": [],
+      "note": "TÔi tưởng cái này đã có nói rồi",
+      "at": "2026-12-14T00:25:36.405Z",
+      "resolved": "2026-12-14: đúng là đã có (mọi lựa chọn một-trong-nhiều dùng dropdown, mục được có icon); bỏ phần bổ sung, câu chữ trở lại y như bản đã duyệt."
     }
   ]
 }

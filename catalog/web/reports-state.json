@@ -171,5 +171,37 @@
   "r-mx8z5f0x-rvbr": {
     "status": "accepted",
     "resolved": "2026-12-07: gate.mjs: DESIGN.md đổi mà chưa gửi góp ý thì nhắc một lần (scripts/gate.mjs)"
+  },
+  "r-mxjbo21o-6bc9": {
+    "status": "accepted",
+    "resolved": "2026-12-14: quy tắc nháp mới: link mở web có quả địa cầu đầu, ↗ cuối; phím tắt vẽ thành keycap (external-link-marked, shortcut-as-keycap)"
+  },
+  "r-mxjbpuxv-qqwy": {
+    "status": "accepted",
+    "resolved": "2026-12-14: keycap chỉ ở dòng gợi ý và tooltip, không gắn lên nút (shortcut-as-keycap)"
+  },
+  "r-mxm35hch-yztn": {
+    "status": "accepted",
+    "resolved": "2026-12-14: quy tắc nháp mới: thẻ chỉ số chỉ hình + số + nhãn, không nói lại số, không lặp Chi tiết (quiet-until-asked)"
+  },
+  "r-mxm35hdm-6pt2": {
+    "status": "accepted",
+    "resolved": "2026-12-14: quy tắc nháp mới: hình không mượn hình quen của chỉ số khác; độ bền pin vẽ pin co nhỏ cạnh viền nét đứt (picture-own-meaning)"
+  },
+  "r-mxm3py3x-wb7x": {
+    "status": "accepted",
+    "resolved": "2026-12-14: quy tắc nháp mới: không hỏi thì im, mở Chi tiết thì đủ trạng thái, là gì, bình thường, cần làm gì (quiet-until-asked)"
+  },
+  "r-mxm3py57-krv1": {
+    "status": "accepted",
+    "resolved": "2026-12-14: quy tắc nháp mới: trạng thái chưa đạt kèm nút làm luôn hoặc các bước (warning-has-fix)"
+  },
+  "r-mxm3py6d-r5in": {
+    "status": "accepted",
+    "resolved": "2026-12-14: quy tắc nháp mới: một mũi tên xuống to, dính đáy, nhích 3 lần rồi đứng, ẩn khi gần cuối (scroll-more-hint)"
+  },
+  "r-mxm3py7k-68sw": {
+    "status": "accepted",
+    "resolved": "2026-12-14: đã có sẵn trong quy tắc (mọi lựa chọn một-trong-nhiều dùng dropdown tự vẽ, mục có icon theo giá trị); không thêm gì (custom-dropdown)"
   }
 }
