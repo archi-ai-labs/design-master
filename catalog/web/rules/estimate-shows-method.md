@@ -19,7 +19,7 @@ autoplay:
   - [click, "text=Cách tính"]
   - [wait, 700]
 related: [quiet-until-asked, no-fake-numbers, plain-words]
-status: draft
+status: approved
 review_note: ""
 sources: []
 ---

@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # estimate-shows-method — Số ước tính có một cách tính, mở ra xem được
-Bảng & số liệu · Hướng dẫn sử dụng (usage guideline) · bắt buộc · người dùng đặt ra, câu chữ chưa duyệt
+Bảng & số liệu · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
 > Con số ước tính (tuổi thọ, thời gian còn lại, dự báo) dùng một cách tính duy nhất ở mọi chỗ hiện nó, và có lối mở “Cách tính” liệt kê từng bước với số thật, để người đọc tính lại ra đúng kết quả.
 

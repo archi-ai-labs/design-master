@@ -26,7 +26,7 @@ DESIGN.md của dự án ghi ngoại lệ thì ngoại lệ đó thắng, **tr�
 - [nên] Điều hướng: `<a href>` có URL thật, trông như link; làm việc tại chỗ: `<button>`, trông như nút; không đổi vai. _[máy kiểm]_ → `link-vs-button`
 - [nên] Hàng chỉ một việc chính: bấm cả hàng là làm, bỏ nút riêng; hover/focus thì nổi lên, hiện “Mở ›”. Nhiều việc thì giữ nút. → `row-opens-on-click`
 - **[bắt buộc]** Vùng cuộn bị cắt ở đáy: mũi tên ↓ trong vòng tròn viền, dính đáy, bấm thì cuộn, nhích vài lần rồi đứng, ẩn khi gần cuối. → `scroll-more-hint`
-- **[bắt buộc]** Phím tắt vẽ thành keycap (<kbd>), ở dòng gợi ý và tooltip, không gắn lên nút (trừ màn duyệt hàng loạt bằng phím). → `shortcut-as-keycap` _(câu chữ chưa duyệt)_
+- **[bắt buộc]** Phím tắt vẽ thành keycap (<kbd>), ở dòng gợi ý và tooltip, không gắn lên nút (trừ màn duyệt hàng loạt bằng phím). → `shortcut-as-keycap`
 - [nên] Tooltip trong nhóm nút chỉ chờ ở cái đầu, rê sang nút kế hiện ngay; focus phím hiện ngay; cảm ứng có cách khác để xem. → `tooltip-delay-group`
 - **[cố định]** Vùng bấm mọi nút, link, ô chọn ≥ 24×24 px (cảm ứng nhắm 44×44 pt); nới bằng lớp vô hình `::before`, không phóng to nút. → `touch-target-size`
 - **[cố định]** Focus bàn phím luôn có vòng rõ (`:focus-visible`); xoá outline phải có thay thế; header dính, lớp phủ không che hết. _[máy kiểm]_ → `visible-focus`
@@ -93,7 +93,7 @@ DESIGN.md của dự án ghi ngoại lệ thì ngoại lệ đó thắng, **tr�
 - **[bắt buộc]** Mỗi tab hay trang trả lời một câu hỏi riêng và chỉ hiện đúng thứ nó cần; không lặp nội dung của tab khác. → `tab-own-content`
 
 ## Bảng & số liệu
-- **[bắt buộc]** Số ước tính: một cách tính ở mọi chỗ; có lối mở “Cách tính” ghi từng bước với số thật, tính lại ra đúng kết quả. → `estimate-shows-method` _(câu chữ chưa duyệt)_
+- **[bắt buộc]** Số ước tính: một cách tính ở mọi chỗ; có lối mở “Cách tính” ghi từng bước với số thật, tính lại ra đúng kết quả. → `estimate-shows-method`
 - [nên] Trục biểu đồ cột bắt đầu từ 0; tên chuỗi ghi cạnh đường, cột; chú giải chỉ khi không đặt vừa. → `honest-charts`
 - [nên] Danh sách dài: “Xem thêm” hoặc phân trang, quay lại đúng chỗ; quá 50 dòng thì chia trang hoặc chỉ dựng phần đang thấy. → `long-lists`
 - [nên] Bảng: cột số canh phải, chữ số rộng đều; tiêu đề cột dính khi cuộn; cột đang sắp xếp có mũi tên chỉ chiều. → `readable-tables`

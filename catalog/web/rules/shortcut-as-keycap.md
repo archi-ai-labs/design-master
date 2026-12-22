@@ -11,7 +11,7 @@ quote: "k cần chữ o ở link nữa nhìn khó quá"
 components: [button, popover]
 interaction: static
 related: [external-link-marked, recognizable-icons, tooltip-delay-group]
-status: draft
+status: approved
 review_note: ""
 sources: []
 ---

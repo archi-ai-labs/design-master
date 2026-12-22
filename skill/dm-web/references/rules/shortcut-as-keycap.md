@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # shortcut-as-keycap — Phím tắt vẽ thành phím, để ở dòng gợi ý
-Điều khiển & nhận biết · Hướng dẫn sử dụng (usage guideline) · bắt buộc · người dùng đặt ra, câu chữ chưa duyệt
+Điều khiển & nhận biết · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
 > Phím tắt hiện dạng phím bàn phím: chữ trong ô bo góc có viền (<kbd>), không viết trơn kiểu “O: Tronscan”. Phím nằm ở dòng gợi ý và tooltip, không gắn lên nút hay chip; riêng màn duyệt hàng loạt bằng phím thì hiện ngay trên nút.
 

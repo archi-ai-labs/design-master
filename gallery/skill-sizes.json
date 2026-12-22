@@ -8,8 +8,8 @@
  },
  "perTask": {
   "file": "references/RULES.md",
-  "bytes": 20699,
-  "chars": 16580,
+  "bytes": 20641,
+  "chars": 16534,
   "lines": 144
  },
  "motion": {
@@ -20,8 +20,8 @@
  },
  "rules": {
   "count": 103,
-  "bytes": 1167653,
-  "chars": 1021934
+  "bytes": 1167545,
+  "chars": 1021854
  },
  "effects": {
   "count": 53,
@@ -245,9 +245,9 @@
    "detailChars": 6779
   },
   "estimate-shows-method": {
-   "index": 178,
-   "detail": 5899,
-   "detailChars": 5058
+   "index": 155,
+   "detail": 5845,
+   "detailChars": 5018
   },
   "example-placeholder": {
    "index": 166,
@@ -690,9 +690,9 @@
    "detailChars": 15335
   },
   "shortcut-as-keycap": {
-   "index": 176,
-   "detail": 6133,
-   "detailChars": 5496
+   "index": 153,
+   "detail": 6079,
+   "detailChars": 5456
   },
   "sidebar-app-nav": {
    "index": 141,
