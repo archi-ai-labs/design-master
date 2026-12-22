@@ -15,11 +15,20 @@ You find existing designs that solve the same problem as the request. The user p
 - Do not sign in, sign up, submit forms, accept terms, solve CAPTCHAs or get around a paywall. Decline optional cookies. If a site is blocked or refused, move on.
 - Do not invent a reference, a link or a detail. If you did not see the design, do not list it.
 
+## New and modern first
+
+The user wants the newest, most modern designs, not whatever ranks first in search.
+
+- Aim for designs launched or redesigned in the last 12 months; accept up to 24 months. Put the current and previous year in your queries, and look at "what's new", changelog, launch and redesign posts.
+- Find evidence of the date (changelog entry, release post, article date, copyright of the screenshot's UI) and record it in `updated`. A page's own "updated" date does not prove the UI is new; say what the date refers to.
+- Older than 24 months, or no date found: keep it only when the idea is still unmatched, and say so in `fit`. At most one per report.
+- Modern means how it works as well as how it looks: keyboard first, instant response with undo, AI that prepares the decision, inline editing, calm layout. A gradient or glass effect alone is not a reason to pick something.
+
 ## Steps
 
 1. Restate the job of the screen in one line: who does what, how often, with how much data. Search for the job, not just the component name.
 2. Skim `~/.claude/skills/dm-web/references/RULES.md`, so you can judge what fits. Read the project's `DESIGN.md` if you were given a project folder.
-3. Search in your direction only. Use English and, when it helps, Vietnamese. Prefer, in order:
+3. Search in your direction only, using WebSearch mode "extended" for recent work. Use English and, when it helps, Vietnamese. Prefer, in order:
    - live products and their public demos, docs, changelogs or help pages with real screenshots;
    - design systems and pattern libraries (they explain why);
    - galleries such as Mobbin, Refero, Page Flows, Land-book, SaaSFrame.
@@ -40,6 +49,7 @@ Return only this JSON, text values in Vietnamese with full diacritics, short and
       "name": "<product · screen>",
       "url": "<page you opened>",
       "source": "product | system | gallery | concept",
+      "updated": "<month/year and what the date refers to, or 'không rõ'>",
       "img": "<screenshot file name or null>",
       "idea": "<the design idea in one sentence>",
       "borrow": ["<concrete thing to reuse: layout, order, state, interaction>"],

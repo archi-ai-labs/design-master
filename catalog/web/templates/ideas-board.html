@@ -9,7 +9,9 @@
   1. Chép file này vào dự án, vd. design-review/2026-12-22-ideas-review-queue.html (ảnh ở design-review/shots/).
   2. Chỉ sửa khối <script id="board" type="application/json">. Mỗi mẫu lấy từ kết quả của agent design-researcher:
      id (R1, R2…), direction, name, url, source ("product" | "system" | "gallery" | "concept"), img (đường dẫn ảnh hoặc null),
-     idea (một câu), borrow (những thứ cụ thể nên lấy), conflicts ([{ "rule", "note" }]), fit (vì sao hợp hay chưa hợp).
+     updated (tháng/năm và ngày đó nói về gì, hoặc "không rõ"), idea (một câu), borrow (những thứ cụ thể nên lấy), conflicts ([{ "rule", "note" }]), fit (vì sao hợp hay chưa hợp).
+     "sketches": 2–3 phác thảo đặt trên các mẫu: id (A, B, C), name, src (file HTML cạnh trang này, vd. "sketches/review-queue-a.html"),
+     idea (một câu), from (ý lấy từ mẫu nào: ["R1: nút dính đáy"]), tradeoff (được gì, mất gì).
      "suggest": { "ids": ["R1", "R3"], "why": "…" } là đề xuất của Claude. "not_found": những gì chưa tìm được và vì sao.
   3. Người dùng chọn Lấy / Bỏ, ghi chú, bấm "Chép kết quả" và dán lại cho Claude.
   Ảnh chụp là của sản phẩm người khác: chỉ để tham khảo nội bộ, không commit vào repo công khai.
@@ -37,6 +39,8 @@
   .shot img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .body { padding: 14px 16px; display: grid; gap: 10px; align-content: start; flex: 1; font-size: 14px; }
   .body p { margin: 0; }
+  .sk { margin-bottom: 20px; }
+  .sk iframe { display: block; width: 100%; height: 620px; border: 0; border-bottom: 1px solid var(--line); background: #fff; }
   .src { font-size: 13px; color: var(--ink-2); }
   .conf { padding: 8px 12px; border-left: 3px solid var(--warn); }
   .conf code { font-size: 12px; }
@@ -65,6 +69,7 @@
   "date": "22/12/2026",
   "suggest": { "ids": ["R1"], "why": "Gần nhất với việc cần làm: xử lý từng mục rồi tự sang mục kế." },
   "not_found": [],
+  "sketches": [],
   "refs": [
     {
       "id": "R1", "direction": "Cùng loại sản phẩm", "name": "Ví dụ · Hàng chờ duyệt", "url": "https://example.com/", "source": "product", "img": null,
@@ -82,6 +87,7 @@
   <h1 id="title"></h1>
   <p class="lead" id="lead"></p>
   <div id="suggest"></div>
+  <div id="sketches"></div>
   <main id="refs"></main>
   <div id="missing"></div>
 </div>
@@ -99,7 +105,8 @@ const KEY = "ideas:" + B.id;
 const SOURCE = { product: "Sản phẩm thật", system: "Design system", gallery: "Thư viện mẫu", concept: "Bản ý tưởng, chưa phải sản phẩm thật" };
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { /* không đọc được thì bắt đầu lại */ }
-const state = Object.fromEntries(B.refs.map((r) => [r.id, saved[r.id] || { d: "", note: "" }]));
+const SK = B.sketches || [], ALL = [...SK, ...B.refs];
+const state = Object.fromEntries(ALL.map((r) => [r.id, saved[r.id] || { d: "", note: "" }]));
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* vẫn chọn được, chỉ không nhớ */ } };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const link = (u) => (/^https?:\/\//.test(u) ? esc(u) : "#");
@@ -107,36 +114,49 @@ const list = (xs) => `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 
 document.title = "Mẫu thiết kế: " + B.title;
 document.getElementById("title").textContent = "Mẫu thiết kế: " + B.title;
-document.getElementById("lead").textContent = `${B.request} · ${B.date}. Chọn Lấy cho mẫu bạn thích, ghi rõ thích điểm nào, rồi bấm Chép kết quả và dán lại cho Claude.`;
+document.getElementById("lead").textContent = `${B.request} · ${B.date}. Chọn Lấy cho phác thảo và mẫu bạn thích, ghi rõ thích điểm nào, rồi bấm Chép kết quả và dán lại cho Claude.`;
 if (B.suggest?.ids?.length) document.getElementById("suggest").innerHTML = `<div class="box"><b>Claude đề xuất: ${B.suggest.ids.map(esc).join(", ")}</b><br>${esc(B.suggest.why)}</div>`;
 if (B.not_found?.length) document.getElementById("missing").innerHTML = `<div class="box"><b>Chưa tìm được</b>${list(B.not_found)}</div>`;
 
+const decide = (r) => `<div class="decide">
+    <div class="seg" role="group" aria-label="Quyết định cho ${esc(r.id)}">
+      <button type="button" class="take" data-id="${esc(r.id)}" data-d="take"><span aria-hidden="true">✓</span> Lấy</button><button type="button" class="skip" data-id="${esc(r.id)}" data-d="skip"><span aria-hidden="true">✕</span> Bỏ</button>
+    </div>
+    <textarea rows="1" data-note="${esc(r.id)}" aria-label="Ghi chú cho ${esc(r.id)}" placeholder="VD: thích cách tự sang mục kế">${esc(state[r.id].note)}</textarea>
+  </div>`;
+const sketch = (r) => `<article class="card sk" id="c-${esc(r.id)}" aria-labelledby="h-${esc(r.id)}">
+  <iframe src="${esc(r.src)}" title="Phác thảo ${esc(r.id)}: ${esc(r.name)}"></iframe>
+  <div class="body">
+    <div><h3 id="h-${esc(r.id)}">Phác thảo ${esc(r.id)} · ${esc(r.name)}</h3>
+      <span class="src">Bấm vào khung rồi dùng thử · <a href="${esc(r.src)}" target="_blank" rel="noopener">Mở toàn màn hình</a></span></div>
+    <p><b>${esc(r.idea)}</b></p>
+    <div>Lấy ý từ:${list(r.from || [])}</div>
+    <p>${esc(r.tradeoff)}</p>
+  </div>
+  ${decide(r)}
+</article>`;
+if (SK.length) document.getElementById("sketches").innerHTML = `<h2>Phác thảo</h2>${SK.map(sketch).join("")}`;
 const card = (r) => `<article class="card" id="c-${esc(r.id)}" aria-labelledby="h-${esc(r.id)}">
   <div class="shot">${r.img
     // lint-ui-allow image-dimensions ảnh do Claude điền, chưa biết kích thước; khung .shot đã giữ chỗ bằng aspect-ratio
     ? `<a href="${esc(r.img)}" target="_blank" rel="noopener" aria-label="Xem ảnh lớn: ${esc(r.name)}"><img src="${esc(r.img)}" alt="Ảnh chụp ${esc(r.name)}"></a>` : "Chưa chụp được, mở link để xem"}</div>
   <div class="body">
     <div><h3 id="h-${esc(r.id)}">${esc(r.id)} · ${esc(r.name)}</h3>
-      <span class="src">${esc(SOURCE[r.source] || r.source)} · <a href="${link(r.url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌐</span> Mở mẫu <span aria-hidden="true">↗</span></a></span></div>
+      <span class="src">${esc(SOURCE[r.source] || r.source)}${r.updated ? ` · ${esc(r.updated)}` : ""} · <a href="${link(r.url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌐</span> Mở mẫu <span aria-hidden="true">↗</span></a></span></div>
     <p><b>${esc(r.idea)}</b></p>
     <div>Nên lấy:${list(r.borrow || [])}</div>
     <p>${esc(r.fit)}</p>
     ${(r.conflicts || []).length ? `<div class="conf">Phải đổi cho đúng quy tắc của bạn:<ul>${r.conflicts.map((c) => `<li>${esc(c.note)} <code>${esc(c.rule)}</code></li>`).join("")}</ul></div>` : ""}
   </div>
-  <div class="decide">
-    <div class="seg" role="group" aria-label="Quyết định cho ${esc(r.id)}">
-      <button type="button" class="take" data-id="${esc(r.id)}" data-d="take"><span aria-hidden="true">✓</span> Lấy</button><button type="button" class="skip" data-id="${esc(r.id)}" data-d="skip"><span aria-hidden="true">✕</span> Bỏ</button>
-    </div>
-    <textarea rows="1" data-note="${esc(r.id)}" aria-label="Ghi chú cho ${esc(r.id)}" placeholder="VD: thích cách tự sang mục kế">${esc(state[r.id].note)}</textarea>
-  </div>
+  ${decide(r)}
 </article>`;
 document.getElementById("refs").innerHTML = [...new Set(B.refs.map((r) => r.direction))]
   .map((d) => `<section><h2>${esc(d)}</h2><div class="grid">${B.refs.filter((r) => r.direction === d).map(card).join("")}</div></section>`).join("") || "<p>Chưa có mẫu nào.</p>";
 
-const pick = (d) => B.refs.filter((r) => state[r.id].d === d);
+const pick = (d) => ALL.filter((r) => state[r.id].d === d);
 function sync() {
   for (const b of document.querySelectorAll("[data-d]")) b.setAttribute("aria-pressed", state[b.dataset.id].d === b.dataset.d);
-  for (const r of B.refs) document.getElementById("c-" + r.id).classList.toggle("d-take", state[r.id].d === "take");
+  for (const r of ALL) document.getElementById("c-" + r.id).classList.toggle("d-take", state[r.id].d === "take");
   const open = pick("").length;
   document.getElementById("count").innerHTML = `${open ? `<span class="pend">◷ ${open} chưa chọn</span> · ` : ""}✓ ${pick("take").length} lấy · ✕ ${pick("skip").length} bỏ`;
 }

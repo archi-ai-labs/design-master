@@ -1,6 +1,6 @@
 ---
 name: dm-web
-description: Quy tắc giao diện của người dùng + chuyển động đã duyệt, cho mọi dự án. Mặc định làm thẳng; "/dm-web review <việc>" thì tư vấn trước (trang HTML hiện tại cạnh đề xuất để người dùng duyệt rồi mới sửa); "/dm-web check <file>" chỉ liệt kê lỗi; "/dm-web init" lập DESIGN.md cho dự án; "/dm-web ideas <yêu cầu>" cho agent đi tìm thiết kế tương tự làm mẫu. Dùng khi dựng, sửa, review bất kỳ màn hình, form, dropdown, dialog, bộ lọc, banner, nút, icon, điều hướng; và khi cần animation, transition, microinteraction, chuyển trang (React + motion/react) hoặc người dùng nói "hiệu ứng", "motion", "mượt hơn". Gồm ý nghĩa màu (đỏ chỉ cho lỗi/xoá, cam cho chờ), dropdown tự vẽ, icon thay chữ, form, xác nhận xoá/sửa, trợ năng, di động, hiệu năng; chọn hiệu ứng theo loại hệ thống, Motion brief, lint-ui, motion-lint.
+description: Quy tắc giao diện của người dùng + chuyển động đã duyệt, cho mọi dự án. Mặc định làm thẳng; "/dm-web review <việc>" thì tư vấn trước (trang HTML hiện tại cạnh đề xuất để người dùng duyệt rồi mới sửa); "/dm-web check <file>" chỉ liệt kê lỗi; "/dm-web init" lập DESIGN.md cho dự án; "/dm-web ideas <yêu cầu>" cho agent đi tìm thiết kế mới, hiện đại tương tự rồi phác thảo 2–3 hướng để chọn. Dùng khi dựng, sửa, review bất kỳ màn hình, form, dropdown, dialog, bộ lọc, banner, nút, icon, điều hướng; và khi cần animation, transition, microinteraction, chuyển trang (React + motion/react) hoặc người dùng nói "hiệu ứng", "motion", "mượt hơn". Gồm ý nghĩa màu (đỏ chỉ cho lỗi/xoá, cam cho chờ), dropdown tự vẽ, icon thay chữ, form, xác nhận xoá/sửa, trợ năng, di động, hiệu năng; chọn hiệu ứng theo loại hệ thống, Motion brief, lint-ui, motion-lint.
 argument-hint: "[review | check | init | ideas] <việc cần làm>"
 hooks:
   UserPromptSubmit:
@@ -42,7 +42,7 @@ Tham số khi gọi: `$ARGUMENTS`. Từ đầu tiên là `review`, `check`, `ini
 | `/dm-web review <việc>` | **Tư vấn**: trang HTML hiện tại cạnh đề xuất, người dùng duyệt từng mục | Chỉ mục được duyệt |
 | `/dm-web check <file, thư mục>` | **Kiểm nhanh**: liệt kê lỗi theo quy tắc | Không |
 | `/dm-web init` | **Lập DESIGN.md** cho dự án | Chỉ tạo DESIGN.md |
-| `/dm-web ideas <yêu cầu>` | **Tìm mẫu**: agent tìm thiết kế tương tự, người dùng chọn mẫu | Không, tới khi chọn xong |
+| `/dm-web ideas <yêu cầu>` | **Tìm mẫu và phác thảo**: agent tìm thiết kế mới nhất, Claude phác thảo 2–3 hướng, người dùng chọn | Không, tới khi chọn xong |
 
 Không có tham số thì xét theo thứ tự, cái đầu tiên có thì thắng: lời người dùng có "tư vấn", "khảo sát", "review" → tư vấn; "tìm mẫu", "tìm ý tưởng", "thiết kế tương tự" → tìm mẫu; "làm luôn", "sửa luôn", "không cần duyệt" → làm luôn; DESIGN.md có `mode: review` (hoặc dòng `Chế độ mặc định: tư vấn`) → tư vấn; còn lại làm luôn. Chạy tư vấn thì câu trả lời đầu nói rõ vì sao.
 
@@ -59,12 +59,17 @@ Không có tham số thì xét theo thứ tự, cái đầu tiên có thì thắ
 
 **Lập DESIGN.md.** Quét CSS, Tailwind config, biến CSS, component dùng chung có sẵn; điền `references/templates/DESIGN.md` bằng giá trị thật đo được (không bịa token chưa có, chỗ chưa rõ ghi vào "Chưa rõ"). Mỗi component dùng chung: ghi id quy tắc nó phải theo và **chạy `lint-ui` + đọc "Cách kiểm" của các quy tắc đó trước khi ghi nó là chuẩn**; component trái quy tắc thì không ghi như chuẩn mà nêu trong "Chưa rõ" kèm id quy tắc, để người dùng quyết sửa hay ghi ngoại lệ. Hỏi người dùng loại hệ thống, nền tảng và chế độ mặc định nếu code không cho biết. Dự án chưa có logo và bảng màu: việc đầu tiên là đưa 2–3 hướng nhận diện để chọn (`brand-before-build`). Gửi bản nháp, người dùng duyệt rồi mới lưu ở gốc repo.
 
-**Tìm mẫu.** Chưa dựng gì.
+**Tìm mẫu và phác thảo.** Chưa đụng vào code của dự án. Gửi mẫu mà không có bản phác thảo là chưa xong việc.
 1. Tóm yêu cầu trong một câu: ai làm gì, bao lâu một lần, nhiều hay ít dữ liệu, loại hệ thống, nền tảng. Thiếu điều làm đổi hướng tìm thì hỏi một câu gộp.
-2. Chạy **3 agent `design-researcher` song song**, mỗi agent một hướng: (a) cùng loại sản phẩm; (b) cùng việc nhưng ở ngành khác; (c) cách làm khác hẳn hoặc đơn giản nhất. Việc nhỏ (một component) thì 2 agent. Đưa cho mỗi agent: câu tóm tắt, hướng của nó, thư mục dự án, thư mục ảnh `design-review/shots/` (tạo trước). Không đưa tên dự án hay khách hàng để tìm trên mạng. Máy chưa có agent này thì dùng agent thường, kèm nội dung `agents/design-researcher.md` của repo thư viện.
+2. Chạy **3 agent `design-researcher` song song**, mỗi agent một hướng: (a) cùng loại sản phẩm; (b) cùng việc nhưng ở ngành khác; (c) cách làm khác hẳn hoặc đơn giản nhất. **Ưu tiên thứ mới và hiện đại nhất**: ra mắt hoặc làm lại trong 12 tháng, tối đa 24 tháng, có bằng chứng ngày; cũ hơn chỉ giữ khi ý tưởng chưa có gì thay thế và phải ghi rõ. Việc nhỏ (một component) thì 2 agent. Đưa cho mỗi agent: câu tóm tắt, hướng của nó, thư mục dự án, thư mục ảnh `design-review/shots/` (tạo trước). Không đưa tên dự án hay khách hàng để tìm trên mạng. Máy chưa có agent này thì dùng agent thường, kèm nội dung `agents/design-researcher.md` của repo thư viện.
 3. Gộp kết quả: bỏ mẫu trùng ý, bỏ mẫu không có link; mở lại từng ảnh, ảnh không đúng thứ được mô tả thì bỏ ảnh; đối chiếu id quy tắc với RULES.md. Giữ khoảng 6–9 mẫu.
-4. Chép `references/templates/ideas-board.html` vào `design-review/<ngày>-ideas-<tên>.html`, chỉ điền khối JSON `board`, kèm đề xuất của mình trong `suggest`. Ảnh là của sản phẩm khác: không commit vào repo công khai.
-5. Gửi đường dẫn kèm một dòng đề xuất rồi **dừng**. Người dùng dán lại "Kết quả chọn mẫu" thì dựng theo mẫu **Lấy** và ghi chú của họ: mượn bố cục, thứ tự, cách tương tác; không chép logo, tranh, chữ hay cả bộ nhận diện. Quy tắc của người dùng và DESIGN.md luôn thắng mẫu.
+4. **Phác thảo 2–3 hướng** từ các mẫu, mỗi hướng một file HTML chạy được ở `design-review/sketches/<tên>-a.html`, `-b`, `-c`:
+   - khác nhau về **hướng** (bố cục, cách làm việc), không phải ba màu của một ý; luôn có một bản đơn giản nhất;
+   - cùng một nội dung thật của dự án ở cả ba bản; thao tác chính bấm được, gõ phím được, có trạng thái xong hết;
+   - theo RULES.md và token của DESIGN.md (chưa có thì để trung tính); chạy `lint-ui`, xem ở 390 px và 1440 px trước khi gửi;
+   - ghi rõ ý nào lấy từ mẫu nào (R1, R3…), ý nào là của mình.
+5. Chép `references/templates/ideas-board.html` vào `design-review/<ngày>-ideas-<tên>.html`, chỉ điền khối JSON `board`: phác thảo ở `sketches`, mẫu ở `refs`, đề xuất của mình ở `suggest`. Ảnh là của sản phẩm khác: không commit vào repo công khai.
+6. Gửi đường dẫn kèm một dòng đề xuất rồi **dừng**. Người dùng dán lại "Kết quả chọn mẫu" thì dựng theo phác thảo và mẫu **Lấy** cùng ghi chú của họ: mượn bố cục, thứ tự, cách tương tác; không chép logo, tranh, chữ hay cả bộ nhận diện. Quy tắc của người dùng và DESIGN.md luôn thắng mẫu.
 
 **Làm luôn.** Sửa thẳng theo bước 1–3; xong liệt kê những gì đã đổi kèm id quy tắc.
 
@@ -148,7 +153,7 @@ Người dùng **sửa lại thứ làm theo quy tắc**, **nêu sở thích ch�
 
 ## Tham chiếu
 - `references/RULES.md` — mọi quy tắc, một dòng mỗi quy tắc; `references/rules/<id>.md` — chi tiết + demo
-- `references/templates/consult-report.html` — trang tư vấn; `references/templates/ideas-board.html` — trang chọn mẫu; `references/templates/DESIGN.md` — mẫu DESIGN.md của dự án
+- `references/templates/consult-report.html` — trang tư vấn; `references/templates/ideas-board.html` — trang chọn phác thảo và mẫu; `references/templates/DESIGN.md` — mẫu DESIGN.md của dự án
 - `references/MOTION.md` — bảng lọc hiệu ứng; `references/effects/<id>.md` — chi tiết, so với bản thuần, code
 - `references/foundations/` — vì sao có chuyển động; direction, chống slop; hồ sơ hệ thống; a11y và hiệu năng
 - `references/tokens.ts`, `references/demo-kit.tsx` — tokens + personalities, class `k.*` của demo

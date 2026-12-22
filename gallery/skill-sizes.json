@@ -2,9 +2,9 @@
  "skill": "dm-web",
  "always": {
   "file": "SKILL.md",
-  "bytes": 20761,
-  "chars": 17214,
-  "lines": 156
+  "bytes": 21956,
+  "chars": 18145,
+  "lines": 161
  },
  "perTask": {
   "file": "references/RULES.md",
