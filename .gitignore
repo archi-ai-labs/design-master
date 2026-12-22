@@ -5,3 +5,4 @@ evals/runs
 .DS_Store
 .claude/settings.local.json
 .dm-owner
+design-review

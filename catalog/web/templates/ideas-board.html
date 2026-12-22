@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mẫu thiết kế để chọn</title>
+<!--
+  MẪU TRANG Ý TƯỞNG (/dm-web ideas). Cách dùng:
+  1. Chép file này vào dự án, vd. design-review/2026-12-22-ideas-review-queue.html (ảnh ở design-review/shots/).
+  2. Chỉ sửa khối <script id="board" type="application/json">. Mỗi mẫu lấy từ kết quả của agent design-researcher:
+     id (R1, R2…), direction, name, url, source ("product" | "system" | "gallery" | "concept"), img (đường dẫn ảnh hoặc null),
+     idea (một câu), borrow (những thứ cụ thể nên lấy), conflicts ([{ "rule", "note" }]), fit (vì sao hợp hay chưa hợp).
+     "suggest": { "ids": ["R1", "R3"], "why": "…" } là đề xuất của Claude. "not_found": những gì chưa tìm được và vì sao.
+  3. Người dùng chọn Lấy / Bỏ, ghi chú, bấm "Chép kết quả" và dán lại cho Claude.
+  Ảnh chụp là của sản phẩm người khác: chỉ để tham khảo nội bộ, không commit vào repo công khai.
+-->
+<style>
+  :root { --ink: #111; --ink-2: #5c5c5c; --line: #d9d9d9; --field: #8a8a8a; --wash: #f4f4f4; --warn: #8f5300; --warn-soft: #fdeccd; --good: #1b7a3a; --good-soft: #e3f3e8; --r: 10px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 400 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+  button, textarea { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px 140px; }
+  h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+  h2 { margin: 32px 0 12px; font-size: 18px; }
+  h3 { margin: 0; font-size: 16px; }
+  .lead { margin: 6px 0 0; color: var(--ink-2); max-width: 75ch; }
+  .box { margin: 20px 0 0; padding: 12px 16px; background: var(--wash); border-radius: var(--r); font-size: 14px; }
+  .box ul, .card ul { margin: 4px 0 0; padding-left: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+  .card { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+  .card.d-take { border-color: var(--good); }
+  .shot { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--wash); border-bottom: 1px solid var(--line); overflow: hidden; color: var(--ink-2); font-size: 14px; }
+  .shot a { display: block; width: 100%; height: 100%; min-height: 0; cursor: zoom-in; }
+  .shot a:focus-visible { outline-offset: -3px; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .body { padding: 14px 16px; display: grid; gap: 10px; align-content: start; flex: 1; font-size: 14px; }
+  .body p { margin: 0; }
+  .src { font-size: 13px; color: var(--ink-2); }
+  .conf { padding: 8px 12px; border-left: 3px solid var(--warn); }
+  .conf code { font-size: 12px; }
+  .decide { display: grid; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--line); }
+  .seg { display: inline-flex; justify-self: start; border: 1px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; padding: 6px 16px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--ink); }
+  .seg button:focus-visible { outline-offset: -3px; }
+  .seg [aria-pressed="true"].take { background: var(--good-soft); color: var(--good); font-weight: 700; }
+  .seg [aria-pressed="true"].skip { background: var(--wash); font-weight: 700; }
+  textarea { width: 100%; min-height: 38px; border: 1px solid var(--field); border-radius: 8px; padding: 6px 10px; resize: vertical; }
+  .bar { position: fixed; inset: auto 0 0; background: #fff; border-top: 1px solid var(--ink); padding-bottom: env(safe-area-inset-bottom); }
+  .bar .in { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: 14px; }
+  .pend { color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 2px 9px; font-weight: 700; }
+  .copy { margin-left: auto; border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 9px 16px; font-weight: 700; cursor: pointer; }
+  @media (max-width: 760px) { textarea { font-size: 16px; } .wrap { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<!-- ===== DỮ LIỆU: Claude chỉ sửa khối này ===== -->
+<script id="board" type="application/json">
+{
+  "id": "example-review-queue-2026-12-22",
+  "title": "Màn duyệt bài hàng loạt",
+  "request": "Duyệt nhiều bài liên tiếp, nhanh, dùng được bàn phím",
+  "date": "22/12/2026",
+  "suggest": { "ids": ["R1"], "why": "Gần nhất với việc cần làm: xử lý từng mục rồi tự sang mục kế." },
+  "not_found": [],
+  "refs": [
+    {
+      "id": "R1", "direction": "Cùng loại sản phẩm", "name": "Ví dụ · Hàng chờ duyệt", "url": "https://example.com/", "source": "product", "img": null,
+      "idea": "Danh sách bên trái, nội dung bên phải; quyết xong thì tự mở mục kế tiếp.",
+      "borrow": ["Tự sang mục kế sau khi quyết", "Đếm số mục còn lại ở đầu danh sách"],
+      "conflicts": [{ "rule": "red-means-danger", "note": "Đổi nhãn Chờ duyệt từ đỏ sang cam" }],
+      "fit": "Hợp khi mỗi mục cần đọc kỹ trước khi quyết."
+    }
+  ]
+}
+</script>
+<!-- ===== HẾT DỮ LIỆU ===== -->
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <div id="suggest"></div>
+  <main id="refs"></main>
+  <div id="missing"></div>
+</div>
+<div class="bar" role="region" aria-label="Kết quả chọn">
+  <div class="in">
+    <span id="count" role="status"></span>
+    <span id="copied" role="status"></span>
+    <button type="button" class="copy" id="copy">Chép kết quả</button>
+  </div>
+</div>
+
+<script>
+const B = JSON.parse(document.getElementById("board").textContent);
+const KEY = "ideas:" + B.id;
+const SOURCE = { product: "Sản phẩm thật", system: "Design system", gallery: "Thư viện mẫu", concept: "Bản ý tưởng, chưa phải sản phẩm thật" };
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { /* không đọc được thì bắt đầu lại */ }
+const state = Object.fromEntries(B.refs.map((r) => [r.id, saved[r.id] || { d: "", note: "" }]));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* vẫn chọn được, chỉ không nhớ */ } };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const link = (u) => (/^https?:\/\//.test(u) ? esc(u) : "#");
+const list = (xs) => `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+
+document.title = "Mẫu thiết kế: " + B.title;
+document.getElementById("title").textContent = "Mẫu thiết kế: " + B.title;
+document.getElementById("lead").textContent = `${B.request} · ${B.date}. Chọn Lấy cho mẫu bạn thích, ghi rõ thích điểm nào, rồi bấm Chép kết quả và dán lại cho Claude.`;
+if (B.suggest?.ids?.length) document.getElementById("suggest").innerHTML = `<div class="box"><b>Claude đề xuất: ${B.suggest.ids.map(esc).join(", ")}</b><br>${esc(B.suggest.why)}</div>`;
+if (B.not_found?.length) document.getElementById("missing").innerHTML = `<div class="box"><b>Chưa tìm được</b>${list(B.not_found)}</div>`;
+
+const card = (r) => `<article class="card" id="c-${esc(r.id)}" aria-labelledby="h-${esc(r.id)}">
+  <div class="shot">${r.img
+    // lint-ui-allow image-dimensions ảnh do Claude điền, chưa biết kích thước; khung .shot đã giữ chỗ bằng aspect-ratio
+    ? `<a href="${esc(r.img)}" target="_blank" rel="noopener" aria-label="Xem ảnh lớn: ${esc(r.name)}"><img src="${esc(r.img)}" alt="Ảnh chụp ${esc(r.name)}"></a>` : "Chưa chụp được, mở link để xem"}</div>
+  <div class="body">
+    <div><h3 id="h-${esc(r.id)}">${esc(r.id)} · ${esc(r.name)}</h3>
+      <span class="src">${esc(SOURCE[r.source] || r.source)} · <a href="${link(r.url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌐</span> Mở mẫu <span aria-hidden="true">↗</span></a></span></div>
+    <p><b>${esc(r.idea)}</b></p>
+    <div>Nên lấy:${list(r.borrow || [])}</div>
+    <p>${esc(r.fit)}</p>
+    ${(r.conflicts || []).length ? `<div class="conf">Phải đổi cho đúng quy tắc của bạn:<ul>${r.conflicts.map((c) => `<li>${esc(c.note)} <code>${esc(c.rule)}</code></li>`).join("")}</ul></div>` : ""}
+  </div>
+  <div class="decide">
+    <div class="seg" role="group" aria-label="Quyết định cho ${esc(r.id)}">
+      <button type="button" class="take" data-id="${esc(r.id)}" data-d="take"><span aria-hidden="true">✓</span> Lấy</button><button type="button" class="skip" data-id="${esc(r.id)}" data-d="skip"><span aria-hidden="true">✕</span> Bỏ</button>
+    </div>
+    <textarea rows="1" data-note="${esc(r.id)}" aria-label="Ghi chú cho ${esc(r.id)}" placeholder="VD: thích cách tự sang mục kế">${esc(state[r.id].note)}</textarea>
+  </div>
+</article>`;
+document.getElementById("refs").innerHTML = [...new Set(B.refs.map((r) => r.direction))]
+  .map((d) => `<section><h2>${esc(d)}</h2><div class="grid">${B.refs.filter((r) => r.direction === d).map(card).join("")}</div></section>`).join("") || "<p>Chưa có mẫu nào.</p>";
+
+const pick = (d) => B.refs.filter((r) => state[r.id].d === d);
+function sync() {
+  for (const b of document.querySelectorAll("[data-d]")) b.setAttribute("aria-pressed", state[b.dataset.id].d === b.dataset.d);
+  for (const r of B.refs) document.getElementById("c-" + r.id).classList.toggle("d-take", state[r.id].d === "take");
+  const open = pick("").length;
+  document.getElementById("count").innerHTML = `${open ? `<span class="pend">◷ ${open} chưa chọn</span> · ` : ""}✓ ${pick("take").length} lấy · ✕ ${pick("skip").length} bỏ`;
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-d]");
+  if (!b) return;
+  const s = state[b.dataset.id];
+  s.d = s.d === b.dataset.d ? "" : b.dataset.d;
+  save(); sync();
+});
+document.addEventListener("input", (ev) => {
+  const id = ev.target.dataset?.note;
+  if (id) { state[id].note = ev.target.value; save(); }
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  const line = (r) => `${r.id} ${r.name}${state[r.id].note ? ` (${state[r.id].note})` : ""}`;
+  const text = [`Kết quả chọn mẫu: ${B.title} (${B.id})`, `Lấy: ${pick("take").map(line).join("; ") || "không"}`, `Bỏ: ${pick("skip").map(line).join("; ") || "không"}`,
+    pick("").length ? `Chưa chọn: ${pick("").map(line).join("; ")}` : ""].filter(Boolean).join("\n");
+  const msg = document.getElementById("copied");
+  try { await navigator.clipboard.writeText(text); msg.textContent = "Đã chép. Dán vào cuộc trò chuyện với Claude."; }
+  catch { msg.textContent = ""; prompt("Chép đoạn này:", text); }
+});
+sync();
+</script>
+</body>
+</html>

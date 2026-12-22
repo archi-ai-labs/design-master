@@ -20,6 +20,7 @@ gallery/                 app Vite: trang chủ Sản phẩm; trong sản phẩm 
   skill-sizes.json       SINH TỰ ĐỘNG bởi build-skill: độ dài skill, đã cài chưa (tab Skill)
 skill/dm-web/            skill của sản phẩm Web UI (SKILL.md viết tay; references/ SINH TỰ ĐỘNG)
 skill/dm-video/          skill của sản phẩm Video (như trên)
+agents/                  agent đi kèm skill: design-researcher (tìm thiết kế tương tự làm mẫu, cho `/dm-web ideas`)
 scripts/                 validate · lint-ui · lint-motion · build-skill · feedback · report · nudge (hook) · check-sources
 evals/                   kịch bản + runner so sánh có/không skill (phần chuyển động)
 ```
@@ -59,6 +60,7 @@ ln -s "$PWD/skill/dm-web" ~/.claude/skills/dm-web
 ```bash
 git clone https://github.com/archi-ai-labs/design-master ~/design-master
 ln -s ~/design-master/skill/dm-web ~/.claude/skills/dm-web
+mkdir -p ~/.claude/agents && ln -s ~/design-master/agents/design-researcher.md ~/.claude/agents/design-researcher.md
 ```
 
 Không cần `npm install`: skill đã sinh sẵn trong repo. Cập nhật quy tắc mới: `git -C ~/design-master pull`.
