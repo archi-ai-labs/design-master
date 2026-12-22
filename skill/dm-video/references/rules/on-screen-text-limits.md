@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # on-screen-text-limits — Giới hạn chữ từng kiểu cảnh
-Chữ trên hình · Nội dung & chữ (content design) · bắt buộc · người dùng đặt ra, câu chữ chưa duyệt
+Chữ trên hình · Nội dung & chữ (content design) · bắt buộc
 
 > Chữ trên hình giữ trong mức tối đa: heading ≤ 6 từ (mọi kiểu cảnh), sub và body ≤ 12 từ, bullets 2–4 mục mỗi mục ≤ 5 từ, cta ≤ 4 từ, quote ≤ 20 từ.
 

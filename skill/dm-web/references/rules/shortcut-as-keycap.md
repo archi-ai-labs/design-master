@@ -1,9 +1,9 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
-# shortcut-as-keycap — Phím tắt vẽ thành phím, chỉ ở dòng gợi ý
-Điều khiển & nhận biết · Hướng dẫn sử dụng (usage guideline) · bắt buộc
+# shortcut-as-keycap — Phím tắt vẽ thành phím, để ở dòng gợi ý
+Điều khiển & nhận biết · Hướng dẫn sử dụng (usage guideline) · bắt buộc · người dùng đặt ra, câu chữ chưa duyệt
 
-> Phím tắt hiện dạng phím bàn phím: chữ trong ô bo góc có viền (<kbd>), không viết trơn kiểu “O: Tronscan”. Phím chỉ nằm ở dòng gợi ý phím tắt và tooltip, không gắn lên chính nút hay chip.
+> Phím tắt hiện dạng phím bàn phím: chữ trong ô bo góc có viền (<kbd>), không viết trơn kiểu “O: Tronscan”. Phím nằm ở dòng gợi ý và tooltip, không gắn lên nút hay chip; riêng màn duyệt hàng loạt bằng phím thì hiện ngay trên nút.
 
 Người dùng: “k cần chữ o ở link nữa nhìn khó quá”
 
@@ -13,7 +13,7 @@ Người dùng: “k cần chữ o ở link nữa nhìn khó quá”
 ## Quy tắc
 - Phím tắt hiện thành **keycap**: chữ hoặc ký hiệu trong ô bo góc nhỏ, có viền, đáy dày hơn một chút, dùng thẻ `<kbd>`.
 - Tổ hợp phím vẽ mỗi phím một ô: <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>T</kbd>.
-- Keycap chỉ ở **dòng gợi ý phím tắt** (chân panel, chân trang) và **tooltip** của nút. Không gắn keycap lên chính nút hay chip.
+- Keycap ở **dòng gợi ý phím tắt** (chân panel, chân trang) và **tooltip** của nút. Không gắn keycap lên chính nút hay chip, trừ màn duyệt hàng loạt (xem Ngoại lệ).
 - Dòng gợi ý: keycap rồi tên việc, ngắn ("<kbd>O</kbd> Tronscan"). Không viết trơn "O: Tronscan".
 
 ## Vì sao
@@ -25,12 +25,13 @@ Người dùng: “k cần chữ o ở link nữa nhìn khó quá”
 **Tại sao khác:** Nút gọn lại, còn phím tắt nhìn là biết bấm phím, và chỉ nằm một chỗ.
 
 ## Ngoại lệ
+- **Màn duyệt hay xử lý hàng loạt**, nơi người dùng bấm phím lặp đi lặp lại cho từng mục: keycap hiện ngay trên nút của mục đang xử lý, sau tên việc ("Duyệt <kbd>D</kbd>"), và không cần dòng gợi ý lặp lại các phím đó. Link và nút ở màn khác vẫn không gắn phím.
 - Menu lệnh (menu bar của app desktop, command palette) hiện phím tắt canh phải trong từng dòng theo cách của hệ điều hành; giữ cách đó.
 
 ## Cách kiểm
 - Tìm chuỗi kiểu "X: " hay "(Ctrl+X)" viết trơn trong giao diện: thay bằng `<kbd>`.
-- Xem từng nút và chip: không có keycap nào gắn trên nút.
-- Mỗi phím tắt có ở dòng gợi ý hoặc trong tooltip của nút tương ứng.
+- Xem từng nút và chip: không có keycap nào gắn trên nút, trừ nút xử lý mục ở màn duyệt hàng loạt.
+- Mỗi phím tắt có ở dòng gợi ý, trong tooltip của nút tương ứng, hoặc trên nút ở màn duyệt hàng loạt.
 
 ## Code (`Right` là bản dùng; `Wrong` để nhận ra lỗi)
 ```tsx

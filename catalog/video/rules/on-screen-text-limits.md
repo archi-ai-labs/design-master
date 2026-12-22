@@ -12,7 +12,7 @@ components: [title, text, bullets, image, quote, outro, chapter, clip, screen]
 interaction: static
 demo: false
 related: [portrait-text-shorter, no-narration-on-screen]
-status: draft
+status: approved
 review_note: ""
 ---
 ## Quy tắc

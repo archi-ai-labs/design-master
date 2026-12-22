@@ -12,7 +12,7 @@ components: [narration, title, outro]
 interaction: static
 demo: false
 related: [scene-type-by-content]
-status: draft
+status: approved
 review_note: ""
 ---
 ## Quy tắc

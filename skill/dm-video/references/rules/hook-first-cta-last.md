@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # hook-first-cta-last — Cảnh đầu gây chú ý, cảnh cuối kêu gọi
-Kịch bản & lời đọc · Nội dung & chữ (content design) · nên · người dùng đặt ra, câu chữ chưa duyệt
+Kịch bản & lời đọc · Nội dung & chữ (content design) · nên
 
 > Cảnh đầu là câu mở gây chú ý (dưới 3 giây, ngược với thói quen người xem nhưng không ngược với thứ thương hiệu bán); cảnh cuối là lời kêu gọi.
 

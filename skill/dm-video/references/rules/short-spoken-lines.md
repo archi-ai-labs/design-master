@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # short-spoken-lines — Lời đọc mỗi cảnh 1–2 câu, viết để nói
-Kịch bản & lời đọc · Nội dung & chữ (content design) · nên · người dùng đặt ra, câu chữ chưa duyệt
+Kịch bản & lời đọc · Nội dung & chữ (content design) · nên
 
 > Lời đọc mỗi cảnh 1–2 câu ngắn (mỗi câu ≤ 15 từ), viết để nói (video dài 3–15 phút: 1–3 câu).
 

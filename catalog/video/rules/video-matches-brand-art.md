@@ -12,7 +12,7 @@ components: [title, text, bullets, image, quote, outro, chapter, captions]
 interaction: static
 demo: false
 related: [logo-on-title-and-outro, review-render-before-done]
-status: draft
+status: approved
 review_note: ""
 ---
 ## Quy tắc

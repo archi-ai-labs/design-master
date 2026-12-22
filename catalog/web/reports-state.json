@@ -219,5 +219,13 @@
   "r-mxmykogw-yp4o": {
     "status": "accepted",
     "resolved": "2026-12-14: thêm vào Lỗi thường gặp: lớp nền trang trí tràn ra ngoài phải pointer-events: none; đưa về nháp (hover-lift)"
+  },
+  "r-mxo4on9f-l9fs": {
+    "status": "accepted",
+    "resolved": "2026-12-22: giữ quy tắc, thêm ngoại lệ: màn duyệt hay xử lý hàng loạt bằng phím thì hiện phím ngay trên nút; đưa về nháp (shortcut-as-keycap)"
+  },
+  "r-mxsi72wj-fwu6": {
+    "status": "accepted",
+    "resolved": "2026-12-22: quy tắc nháp mới: số ước tính dùng một cách tính ở mọi chỗ, có nút Cách tính liệt kê từng bước nhân lại ra đúng kết quả (estimate-shows-method)"
   }
 }

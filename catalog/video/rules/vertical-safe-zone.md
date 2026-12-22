@@ -12,7 +12,7 @@ components: [captions, title, text, bullets, image, quote, outro, clip, screen]
 interaction: static
 demo: false
 related: [portrait-text-shorter, review-render-before-done]
-status: draft
+status: approved
 review_note: ""
 sources:
   - { title: "Lilach Bullock — Instagram Reels safe zone (tổng hợp; nêu Meta chỉ dặn chừa đầu, đáy, hai bên, không in số px cho Reels thường)", url: "https://www.lilachbullock.com/instagram-reels-safe-zone/" }

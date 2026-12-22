@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # logo-on-title-and-outro — Logo chỉ ở cảnh mở và cảnh kết
-Thương hiệu · Hướng dẫn sử dụng (usage guideline) · bắt buộc · người dùng đặt ra, câu chữ chưa duyệt
+Thương hiệu · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
 > Logo thương hiệu chỉ xuất hiện ở cảnh title và outro, không đặt logo nhỏ ở góc suốt video. Video mở bằng câu gây chú ý trước cảnh title thì logo hiện từ khung đầu tới hết cảnh title. brand.logo là null thì không có logo.
 
@@ -28,5 +28,5 @@ Logo ở cảnh mở và cảnh kết đủ để người xem nhận ra thươn
 - `brand.logo` là `null`: không có logo, không sao.
 
 ## Cách kiểm
-- Xem ảnh từng cảnh của bản xuất: logo chỉ thấy ở cảnh `title` và `outro`.
+- Xem ảnh từng cảnh của bản xuất: logo chỉ thấy ở cảnh `title` và `outro` (video mở bằng câu gây chú ý thì thêm các cảnh đứng trước `title`).
 - Video mở bằng câu gây chú ý: khung hình đầu tiên đã có logo, và logo ở lại tới hết cảnh `title`.

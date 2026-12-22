@@ -12,7 +12,7 @@ components: [narration, captions]
 interaction: static
 demo: false
 related: [long-video-chapters]
-status: draft
+status: approved
 review_note: ""
 ---
 ## Quy tắc

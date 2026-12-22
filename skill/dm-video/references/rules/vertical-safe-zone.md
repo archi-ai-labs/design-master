@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # vertical-safe-zone — Video dọc: chữ nằm ngoài vùng nút của Reels, Shorts, TikTok
-Chữ trên hình · Hướng dẫn sử dụng (usage guideline) · bắt buộc · người dùng đặt ra, câu chữ chưa duyệt
+Chữ trên hình · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
 > Video dọc 9:16 đăng Reels, Shorts, TikTok: phụ đề và chữ trên hình nằm ngoài vùng nút và chữ của ứng dụng (đáy, đầu, cột phải), nhưng không đẩy cao hơn mức cần.
 

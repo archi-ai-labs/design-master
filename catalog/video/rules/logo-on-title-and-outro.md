@@ -12,7 +12,7 @@ components: [title, outro]
 interaction: static
 demo: false
 related: [review-render-before-done]
-status: draft
+status: approved
 review_note: ""
 ---
 ## Quy tắc
@@ -33,5 +33,5 @@ Logo ở cảnh mở và cảnh kết đủ để người xem nhận ra thươn
 - `brand.logo` là `null`: không có logo, không sao.
 
 ## Cách kiểm
-- Xem ảnh từng cảnh của bản xuất: logo chỉ thấy ở cảnh `title` và `outro`.
+- Xem ảnh từng cảnh của bản xuất: logo chỉ thấy ở cảnh `title` và `outro` (video mở bằng câu gây chú ý thì thêm các cảnh đứng trước `title`).
 - Video mở bằng câu gây chú ý: khung hình đầu tiên đã có logo, và logo ở lại tới hết cảnh `title`.

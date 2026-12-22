@@ -1,7 +1,7 @@
 <!-- GENERATED bởi scripts/build-skill.ts từ catalog/ — KHÔNG sửa tay. Sửa catalog rồi chạy `npm run skill`. -->
 
 # video-matches-brand-art — Khung, nhãn, nền trong video cùng kiểu vẽ với nhân vật
-Thương hiệu · Hướng dẫn sử dụng (usage guideline) · bắt buộc · người dùng đặt ra, câu chữ chưa duyệt
+Thương hiệu · Hướng dẫn sử dụng (usage guideline) · bắt buộc
 
 > Khung, nhãn, nền, phụ đề trong video vẽ cùng kiểu với nhân vật và với hình trên web của thương hiệu. Nhân vật vẽ chì thì khung cũng nét chì, không dùng khối màu phẳng.
 
