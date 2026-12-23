@@ -69,7 +69,7 @@ Không có tham số thì xét theo thứ tự, cái đầu tiên có thì thắ
    - theo RULES.md và token của DESIGN.md (chưa có thì để trung tính); chạy `lint-ui`, xem ở 390 px và 1440 px trước khi gửi;
    - ghi rõ ý nào lấy từ mẫu nào (R1, R3…), ý nào là của mình.
 5. Chép `references/templates/ideas-board.html` vào `design-review/<ngày>-ideas-<tên>.html`, chỉ điền khối JSON `board`: phác thảo ở `sketches`, mẫu ở `refs`, đề xuất của mình ở `suggest`. Ảnh là của sản phẩm khác: không commit vào repo công khai.
-6. Gửi đường dẫn kèm một dòng đề xuất rồi **dừng**. Người dùng dán lại "Kết quả chọn mẫu" thì dựng theo phác thảo và mẫu **Lấy** cùng ghi chú của họ: mượn bố cục, thứ tự, cách tương tác; không chép logo, tranh, chữ hay cả bộ nhận diện. Quy tắc của người dùng và DESIGN.md luôn thắng mẫu.
+6. **Gộp thành một file** bằng `node <đường-dẫn-skill>/scripts/bundle-board.mjs <trang>`, mở file `-single.html` xem đủ phác thảo và ảnh, rồi gửi đúng file đó (khung xem trước không tải được file nằm cạnh, gửi trang gốc thì bị trống). Kèm một dòng đề xuất rồi **dừng**. Người dùng dán lại "Kết quả chọn mẫu" thì dựng theo phác thảo và mẫu **Lấy** cùng ghi chú của họ: mượn bố cục, thứ tự, cách tương tác; không chép logo, tranh, chữ hay cả bộ nhận diện. Quy tắc của người dùng và DESIGN.md luôn thắng mẫu.
 
 **Làm luôn.** Sửa thẳng theo bước 1–3; xong liệt kê những gì đã đổi kèm id quy tắc.
 
@@ -157,5 +157,6 @@ Người dùng **sửa lại thứ làm theo quy tắc**, **nêu sở thích ch�
 - `references/MOTION.md` — bảng lọc hiệu ứng; `references/effects/<id>.md` — chi tiết, so với bản thuần, code
 - `references/foundations/` — vì sao có chuyển động; direction, chống slop; hồ sơ hệ thống; a11y và hiệu năng
 - `references/tokens.ts`, `references/demo-kit.tsx` — tokens + personalities, class `k.*` của demo
+- `scripts/bundle-board.mjs` — gộp trang chọn mẫu thành một file để gửi
 - `scripts/lint-ui.ts` — lint quy tắc UI; `scripts/lint-motion.ts` — motion-lint
 - `scripts/report.mjs` — ghi góp ý về thư viện (`add`), xem góp ý (`list`), đường dẫn repo (`root`)

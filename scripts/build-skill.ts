@@ -188,6 +188,8 @@ function webExtras(dir: string, REF: string) {
   cpSync(join(ROOT, "scripts/nudge.mjs"), join(dir, "scripts/nudge.mjs"));
   // Cổng lint: PostToolUse lint file vừa sửa, Stop chặn khi còn lỗi (hook khai trong SKILL.md)
   cpSync(join(ROOT, "scripts/gate.mjs"), join(dir, "scripts/gate.mjs"));
+  // bundle-board: gộp trang chọn mẫu thành một file trước khi gửi (SKILL.md, "Tìm mẫu và phác thảo")
+  cpSync(join(ROOT, "scripts/bundle-board.mjs"), join(dir, "scripts/bundle-board.mjs"));
   // lint-ui: kiểm bằng máy các quy tắc UI dò được trong code (SKILL.md bước 3)
   if (existsSync(join(ROOT, "scripts/lint-ui.ts"))) cpSync(join(ROOT, "scripts/lint-ui.ts"), join(dir, "scripts/lint-ui.ts"));
   // Dùng chung, copy MỘT lần: demo trong rules/ và effects/ import ../tokens và ../demo-kit

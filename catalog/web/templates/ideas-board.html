@@ -13,7 +13,8 @@
      "sketches": 2–3 phác thảo đặt trên các mẫu: id (A, B, C), name, src (file HTML cạnh trang này, vd. "sketches/review-queue-a.html"),
      idea (một câu), from (ý lấy từ mẫu nào: ["R1: nút dính đáy"]), tradeoff (được gì, mất gì).
      "suggest": { "ids": ["R1", "R3"], "why": "…" } là đề xuất của Claude. "not_found": những gì chưa tìm được và vì sao.
-  3. Người dùng chọn Lấy / Bỏ, ghi chú, bấm "Chép kết quả" và dán lại cho Claude.
+  3. Gộp thành một file rồi mới gửi: node <skill>/scripts/bundle-board.mjs <file này>. Khung xem trước không tải được file nằm cạnh, gửi thẳng file này thì phác thảo và ảnh bị trống.
+  4. Người dùng chọn Lấy / Bỏ, ghi chú, bấm "Chép kết quả" và dán lại cho Claude.
   Ảnh chụp là của sản phẩm người khác: chỉ để tham khảo nội bộ, không commit vào repo công khai.
 -->
 <style>
@@ -34,13 +35,20 @@
   .card { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
   .card.d-take { border-color: var(--good); }
   .shot { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--wash); border-bottom: 1px solid var(--line); overflow: hidden; color: var(--ink-2); font-size: 14px; }
-  .shot a { display: block; width: 100%; height: 100%; min-height: 0; cursor: zoom-in; }
-  .shot a:focus-visible { outline-offset: -3px; }
+  .shot button { display: block; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .shot button:focus-visible { outline-offset: -3px; }
   .shot img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .body { padding: 14px 16px; display: grid; gap: 10px; align-content: start; flex: 1; font-size: 14px; }
   .body p { margin: 0; }
   .sk { margin-bottom: 20px; }
   .sk iframe { display: block; width: 100%; height: 620px; border: 0; border-bottom: 1px solid var(--line); background: #fff; }
+  .zoom { padding: 4px 0; border: 0; background: none; text-decoration: underline; cursor: pointer; }
+  .big { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; }
+  .big[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .big header { display: flex; align-items: center; gap: 16px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+  .big header button { margin-left: auto; border: 1px solid var(--ink); border-radius: 8px; background: #fff; padding: 8px 16px; cursor: pointer; }
+  .big iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .big img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .src { font-size: 13px; color: var(--ink-2); }
   .conf { padding: 8px 12px; border-left: 3px solid var(--warn); }
   .conf code { font-size: 12px; }
@@ -99,6 +107,8 @@
   </div>
 </div>
 
+<dialog class="big" id="big" aria-labelledby="big-h"><header><b id="big-h"></b><button type="button" id="big-x">Đóng</button></header><div id="big-in"></div></dialog>
+
 <script>
 const B = JSON.parse(document.getElementById("board").textContent);
 const KEY = "ideas:" + B.id;
@@ -118,6 +128,8 @@ document.getElementById("lead").textContent = `${B.request} · ${B.date}. Chọn
 if (B.suggest?.ids?.length) document.getElementById("suggest").innerHTML = `<div class="box"><b>Claude đề xuất: ${B.suggest.ids.map(esc).join(", ")}</b><br>${esc(B.suggest.why)}</div>`;
 if (B.not_found?.length) document.getElementById("missing").innerHTML = `<div class="box"><b>Chưa tìm được</b>${list(B.not_found)}</div>`;
 
+// File đã gộp mang phác thảo trong r.html; file chưa gộp thì trỏ tới r.src
+const frame = (r) => `<iframe ${r.html ? `srcdoc="${esc(r.html)}"` : `src="${esc(r.src)}"`} title="Phác thảo ${esc(r.id)}: ${esc(r.name)}"></iframe>`;
 const decide = (r) => `<div class="decide">
     <div class="seg" role="group" aria-label="Quyết định cho ${esc(r.id)}">
       <button type="button" class="take" data-id="${esc(r.id)}" data-d="take"><span aria-hidden="true">✓</span> Lấy</button><button type="button" class="skip" data-id="${esc(r.id)}" data-d="skip"><span aria-hidden="true">✕</span> Bỏ</button>
@@ -125,10 +137,10 @@ const decide = (r) => `<div class="decide">
     <textarea rows="1" data-note="${esc(r.id)}" aria-label="Ghi chú cho ${esc(r.id)}" placeholder="VD: thích cách tự sang mục kế">${esc(state[r.id].note)}</textarea>
   </div>`;
 const sketch = (r) => `<article class="card sk" id="c-${esc(r.id)}" aria-labelledby="h-${esc(r.id)}">
-  <iframe src="${esc(r.src)}" title="Phác thảo ${esc(r.id)}: ${esc(r.name)}"></iframe>
+  ${frame(r)}
   <div class="body">
     <div><h3 id="h-${esc(r.id)}">Phác thảo ${esc(r.id)} · ${esc(r.name)}</h3>
-      <span class="src">Bấm vào khung rồi dùng thử · <a href="${esc(r.src)}" target="_blank" rel="noopener">Mở toàn màn hình</a></span></div>
+      <span class="src">Bấm vào khung rồi dùng thử · <button type="button" class="zoom" data-big="${esc(r.id)}">Xem toàn màn hình</button></span></div>
     <p><b>${esc(r.idea)}</b></p>
     <div>Lấy ý từ:${list(r.from || [])}</div>
     <p>${esc(r.tradeoff)}</p>
@@ -139,7 +151,7 @@ if (SK.length) document.getElementById("sketches").innerHTML = `<h2>Phác thảo
 const card = (r) => `<article class="card" id="c-${esc(r.id)}" aria-labelledby="h-${esc(r.id)}">
   <div class="shot">${r.img
     // lint-ui-allow image-dimensions ảnh do Claude điền, chưa biết kích thước; khung .shot đã giữ chỗ bằng aspect-ratio
-    ? `<a href="${esc(r.img)}" target="_blank" rel="noopener" aria-label="Xem ảnh lớn: ${esc(r.name)}"><img src="${esc(r.img)}" alt="Ảnh chụp ${esc(r.name)}"></a>` : "Chưa chụp được, mở link để xem"}</div>
+    ? `<button type="button" data-big="${esc(r.id)}" aria-label="Xem ảnh lớn: ${esc(r.name)}"><img src="${esc(r.img)}" alt="Ảnh chụp ${esc(r.name)}"></button>` : "Chưa chụp được, mở link để xem"}</div>
   <div class="body">
     <div><h3 id="h-${esc(r.id)}">${esc(r.id)} · ${esc(r.name)}</h3>
       <span class="src">${esc(SOURCE[r.source] || r.source)}${r.updated ? ` · ${esc(r.updated)}` : ""} · <a href="${link(r.url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌐</span> Mở mẫu <span aria-hidden="true">↗</span></a></span></div>
@@ -167,6 +179,18 @@ document.addEventListener("click", (ev) => {
   s.d = s.d === b.dataset.d ? "" : b.dataset.d;
   save(); sync();
 });
+const big = document.getElementById("big"), bigIn = document.getElementById("big-in");
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-big]");
+  if (!b) return;
+  const r = ALL.find((x) => x.id === b.dataset.big);
+  document.getElementById("big-h").textContent = `${r.id} · ${r.name}`;
+  // lint-ui-allow image-dimensions ảnh phóng to vừa khung hộp thoại, không đẩy nội dung nào
+  bigIn.innerHTML = r.img ? `<img src="${esc(r.img)}" alt="Ảnh chụp ${esc(r.name)}">` : frame(r);
+  big.showModal();
+});
+document.getElementById("big-x").addEventListener("click", () => big.close());
+big.addEventListener("close", () => { bigIn.innerHTML = ""; });
 document.addEventListener("input", (ev) => {
   const id = ev.target.dataset?.note;
   if (id) { state[id].note = ev.target.value; save(); }
